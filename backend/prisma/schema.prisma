@@ -49,12 +49,15 @@ model ContratoObra {
   status    StatusContratoObra @default(ATIVO)
   // RF32 — gestor operacional que delibera os apontamentos deste contrato
   gestorResponsavelId String?  @map("gestor_responsavel_id")
+  // RN31 — percentual de comissão pactuado no contrato (ex.: 5.2500 = 5,25%)
+  percentualComissao  Decimal  @default(0) @map("percentual_comissao") @db.Decimal(7, 4)
   createdAt DateTime           @default(now()) @map("created_at")
   updatedAt DateTime           @updatedAt @map("updated_at")
 
   gestorResponsavel Usuario? @relation(fields: [gestorResponsavelId], references: [id], onDelete: SetNull)
   apontamentos      Rvt[]
   reembolsos        SolicitacaoReembolso[]
+  diarias           DiariaTecnica[]
 
   @@index([gestorResponsavelId])
 
@@ -83,8 +86,10 @@ model Rvt {
   evidencias RvtEvidencia[]
   historico  RvtHistorico[]
   reembolsos SolicitacaoReembolso[]
+  diaria     DiariaTecnica?
 
   @@index([colaboradorId, dataJornada])
+  @@index([dataJornada, status])
   @@map("rvts")
 }
 
@@ -154,6 +159,12 @@ model Usuario {
   contratosGeridos  ContratoObra[]
   reembolsosSolicitados SolicitacaoReembolso[] @relation("ReembolsosSolicitados")
   reembolsosDeliberados SolicitacaoReembolso[] @relation("ReembolsosDeliberados")
+  tabelasDiariaCriadas   TabelaDiariaTecnica[]
+  diariasDecididas       DiariaTecnica[]
+  fechamentosGerados     FechamentoFinanceiro[] @relation("FechamentosGerados")
+  fechamentosHomologados FechamentoFinanceiro[] @relation("FechamentosHomologados")
+  fechamentosEstornados  FechamentoFinanceiro[] @relation("FechamentosEstornados")
+  eventosFinanceiros     EventoFinanceiro[]
 
   @@map("usuarios")
 }
@@ -245,4 +256,154 @@ model SolicitacaoReembolso {
   @@index([status, createdAt])
   @@index([rvtId])
   @@map("solicitacoes_reembolso")
+}
+
+// ---------------------------------------------------------------------------
+// CAR-03 · Fechamento de diárias e comissões (RF05, RF06, RF21, RF27)
+// Valores monetários em centavos inteiros (RNF06); horas em Decimal(4,2).
+// ---------------------------------------------------------------------------
+
+// RF27 / RN25 — valor nominal de uma categoria de diária em um período de
+// vigência. Atualizar um valor = cadastrar nova vigência; as antigas ficam
+// preservadas porque diárias e fechamentos guardam o valor aplicado.
+model TabelaDiariaTecnica {
+  id              String    @id @default(uuid())
+  categoria       String    @db.VarChar(80)
+  valorCentavos   Int       @map("valor_centavos")
+  // Jornada que corresponde a uma diária integral (proporcionalidade)
+  horasReferencia Decimal   @default(8) @map("horas_referencia") @db.Decimal(4, 2)
+  vigenciaInicio  DateTime  @map("vigencia_inicio") @db.Date
+  // null = vigente por tempo indeterminado
+  vigenciaFim     DateTime? @map("vigencia_fim") @db.Date
+  criadoPorId     String    @map("criado_por_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  criadoPor Usuario         @relation(fields: [criadoPorId], references: [id], onDelete: Restrict)
+  diarias   DiariaTecnica[]
+
+  @@index([categoria, vigenciaInicio])
+  @@map("tabela_diarias_tecnicas")
+}
+
+enum StatusDiaria {
+  APROVADA
+  GLOSADA
+}
+
+// Decisão do Administrador Financeiro sobre a diária gerada por um RVT
+// homologado. Guarda o valor calculado para a memória de cálculo.
+model DiariaTecnica {
+  id                  String       @id @default(uuid())
+  rvtId               String       @unique @map("rvt_id")
+  colaboradorId       String       @map("colaborador_id")
+  contratoId          String       @map("contrato_id")
+  dataJornada         DateTime     @map("data_jornada") @db.Date
+  tabelaId            String?      @map("tabela_id")
+  status              StatusDiaria
+  horasHomologadas    Decimal      @map("horas_homologadas") @db.Decimal(4, 2)
+  horasReferencia     Decimal?     @map("horas_referencia") @db.Decimal(4, 2)
+  valorDiariaCentavos Int?         @map("valor_diaria_centavos")
+  valorCentavos       Int          @map("valor_centavos")
+  // Obrigatória na glosa
+  justificativa       String?      @db.Text
+  decididoPorId       String       @map("decidido_por_id")
+  decididoEm          DateTime     @default(now()) @map("decidido_em")
+
+  rvt         Rvt                  @relation(fields: [rvtId], references: [id], onDelete: Restrict)
+  contrato    ContratoObra         @relation(fields: [contratoId], references: [id], onDelete: Restrict)
+  tabela      TabelaDiariaTecnica? @relation(fields: [tabelaId], references: [id], onDelete: Restrict)
+  decididoPor Usuario              @relation(fields: [decididoPorId], references: [id], onDelete: Restrict)
+
+  @@index([dataJornada, status])
+  @@index([colaboradorId, dataJornada])
+  @@map("diarias_tecnicas")
+}
+
+enum StatusFechamento {
+  PREVIA
+  HOMOLOGADO
+  ESTORNADO
+}
+
+enum TipoItemFechamento {
+  DIARIA
+  COMISSAO
+  REEMBOLSO
+}
+
+// RF05 / RF06 / RF21 — lote quinzenal. Só pode haver um lote ativo
+// (PREVIA ou HOMOLOGADO) por quinzena; estornados ficam no histórico.
+model FechamentoFinanceiro {
+  id                      String           @id @default(uuid())
+  codigo                  String           @unique @db.VarChar(32)
+  ano                     Int
+  mes                     Int
+  quinzena                Int
+  versao                  Int
+  periodoInicio           DateTime         @map("periodo_inicio") @db.Date
+  periodoFim              DateTime         @map("periodo_fim") @db.Date
+  status                  StatusFechamento @default(PREVIA)
+  totalDiariasCentavos    Int              @map("total_diarias_centavos")
+  totalComissoesCentavos  Int              @map("total_comissoes_centavos")
+  totalReembolsosCentavos Int              @map("total_reembolsos_centavos")
+  totalGeralCentavos      Int              @map("total_geral_centavos")
+  // SHA-256 dos itens: a homologação recusa prévia desatualizada
+  hashItens               String           @map("hash_itens") @db.VarChar(64)
+  geradoPorId             String           @map("gerado_por_id")
+  geradoEm                DateTime         @default(now()) @map("gerado_em")
+  homologadoPorId         String?          @map("homologado_por_id")
+  homologadoEm            DateTime?        @map("homologado_em")
+  estornadoPorId          String?          @map("estornado_por_id")
+  estornadoEm             DateTime?        @map("estornado_em")
+  justificativaEstorno    String?          @map("justificativa_estorno") @db.Text
+
+  geradoPor     Usuario          @relation("FechamentosGerados", fields: [geradoPorId], references: [id], onDelete: Restrict)
+  homologadoPor Usuario?         @relation("FechamentosHomologados", fields: [homologadoPorId], references: [id], onDelete: Restrict)
+  estornadoPor  Usuario?         @relation("FechamentosEstornados", fields: [estornadoPorId], references: [id], onDelete: Restrict)
+  itens         FechamentoItem[]
+
+  @@unique([ano, mes, quinzena, versao])
+  @@index([status, periodoInicio, periodoFim])
+  @@map("fechamentos_financeiros")
+}
+
+// Fotografia imutável de cada linha do lote, com a memória de cálculo.
+model FechamentoItem {
+  id             String             @id @default(uuid())
+  fechamentoId   String             @map("fechamento_id")
+  tipo           TipoItemFechamento
+  // Colaborador (diárias/comissões) ou conta solicitante (reembolsos)
+  beneficiario   String             @db.VarChar(254)
+  contratoId     String             @map("contrato_id")
+  contratoCodigo String             @map("contrato_codigo") @db.VarChar(64)
+  rvtId          String?            @map("rvt_id")
+  reembolsoId    String?            @map("reembolso_id")
+  referencia     DateTime?          @db.Date
+  descricao      String             @db.VarChar(255)
+  memoria        Json
+  valorCentavos  Int                @map("valor_centavos")
+
+  fechamento FechamentoFinanceiro @relation(fields: [fechamentoId], references: [id], onDelete: Cascade)
+
+  @@index([fechamentoId, tipo])
+  @@map("fechamento_itens")
+}
+
+// RN17 — trilha de auditoria do módulo financeiro, gravada na mesma
+// transação da mutação. Nunca é atualizada ou removida.
+model EventoFinanceiro {
+  id             String   @id @default(uuid())
+  entidade       String   @db.VarChar(40)
+  entidadeId     String   @map("entidade_id")
+  acao           String   @db.VarChar(40)
+  autorUsuarioId String   @map("autor_usuario_id")
+  justificativa  String?  @db.Text
+  dados          Json?
+  ocorridoEm     DateTime @default(now()) @map("ocorrido_em")
+
+  autor Usuario @relation(fields: [autorUsuarioId], references: [id], onDelete: Restrict)
+
+  @@index([entidade, entidadeId, ocorridoEm])
+  @@map("eventos_financeiros")
 }

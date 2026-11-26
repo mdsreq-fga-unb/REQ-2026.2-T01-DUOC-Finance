@@ -14,6 +14,7 @@ import {
   TipoEventoRvt,
 } from '../generated/prisma/client.js';
 import type { ReadStream } from 'node:fs';
+import { garantirPeriodoAberto } from '../fechamento/periodo-fechado.util.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CriarRvtDto } from './dto/criar-rvt.dto.js';
 import type { DeliberarRvtDto } from './dto/deliberar-rvt.dto.js';
@@ -284,6 +285,8 @@ export class RvtService {
           'Selecione um contrato de obra ativo para registrar o apontamento (RN04).',
         );
       }
+      // RF06 — quinzena homologada não recebe novos apontamentos
+      await garantirPeriodoAberto(tx, dataJornada, 'O apontamento');
 
       await this.garantirSaldoDiario(
         tx,
@@ -336,6 +339,7 @@ export class RvtService {
         },
       });
       garantirAlteravelPeloAutor(atual, autor.colaboradorId, agora);
+      await garantirPeriodoAberto(tx, atual.dataJornada, 'O apontamento');
 
       const alteracoes: Record<string, { de: unknown; para: unknown }> = {};
       const horasAtuais = Number(atual.horasTrabalhadas);
@@ -414,10 +418,12 @@ export class RvtService {
             colaboradorId: true,
             status: true,
             janelaRetificacaoInicio: true,
+            dataJornada: true,
             evidencias: { where: { id: evidenciaId } },
           },
         });
         garantirAlteravelPeloAutor(atual, autor.colaboradorId, agora);
+        await garantirPeriodoAberto(tx, atual.dataJornada, 'O apontamento');
         if (atual.status !== StatusRvt.PENDENTE) {
           throw new UnprocessableEntityException(
             'Reenvie o apontamento rejeitado antes de alterar os anexos.',
@@ -491,6 +497,7 @@ export class RvtService {
         select: {
           colaboradorId: true,
           status: true,
+          dataJornada: true,
           contrato: { select: { gestorResponsavelId: true } },
         },
       });
@@ -509,6 +516,7 @@ export class RvtService {
           'Somente apontamentos pendentes de homologação podem ser deliberados.',
         );
       }
+      await garantirPeriodoAberto(tx, atual.dataJornada, 'O apontamento');
 
       const rejeitar = dto.decisao === 'REJEITAR';
       return tx.rvt.update({
@@ -551,6 +559,7 @@ export class RvtService {
         colaboradorId: true,
         status: true,
         janelaRetificacaoInicio: true,
+        dataJornada: true,
         _count: { select: { evidencias: true } },
       },
     });
@@ -561,6 +570,7 @@ export class RvtService {
     }
     // Inclui a trava da janela de cinco dias úteis (RN02)
     garantirAlteravelPeloAutor(rvt, colaboradorId, agora);
+    await garantirPeriodoAberto(this.prisma, rvt.dataJornada, 'O apontamento');
     if (rvt._count.evidencias + arquivos.length > MAX_EVIDENCIAS_POR_RVT) {
       throw new UnprocessableEntityException(
         `Cada apontamento aceita no máximo ${MAX_EVIDENCIAS_POR_RVT} evidências.`,
@@ -718,21 +728,25 @@ export class RvtService {
       );
     }
 
-    const resultado = await this.prisma.rvt.updateMany({
-      where: { id: rvtId, status: StatusRvt.PENDENTE },
-      data: {
-        status: decisao,
-        justificativaRejeicao:
-          decisao === 'REJEITADO' ? motivo : null,
-      },
+    const resultado = await this.emTransacaoSerializavel(async (tx) => {
+      const existente = await tx.rvt.findUnique({
+        where: { id: rvtId },
+        select: { dataJornada: true },
+      });
+      if (!existente) throw new NotFoundException('Apontamento não encontrado.');
+      await garantirPeriodoAberto(tx, existente.dataJornada, 'O apontamento');
+
+      return tx.rvt.updateMany({
+        where: { id: rvtId, status: StatusRvt.PENDENTE },
+        data: {
+          status: decisao,
+          justificativaRejeicao:
+            decisao === 'REJEITADO' ? motivo : null,
+        },
+      });
     });
 
     if (resultado.count === 0) {
-      const existente = await this.prisma.rvt.findUnique({
-        where: { id: rvtId },
-        select: { id: true },
-      });
-      if (!existente) throw new NotFoundException('Apontamento não encontrado.');
       throw new ConflictException(
         'Somente apontamentos pendentes podem ser decididos.',
       );

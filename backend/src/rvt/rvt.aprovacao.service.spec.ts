@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { EvidenciasStorageService } from './evidencias/evidencias-storage.service.js';
@@ -15,7 +16,12 @@ function criarService() {
       findUnique: vi.fn(),
       findUniqueOrThrow: vi.fn(),
     },
+    fechamentoFinanceiro: { findFirst: vi.fn().mockResolvedValue(null) },
+    $transaction: vi.fn(),
   };
+  prisma.$transaction.mockImplementation((operacao: (tx: unknown) => unknown) =>
+    operacao(prisma),
+  );
 
   const service = new RvtService(
     prisma as unknown as PrismaService,
@@ -104,6 +110,7 @@ describe('RvtService.decidir', () => {
 
   it('homologa somente um RVT pendente', async () => {
     const { prisma, service } = criarService();
+    prisma.rvt.findUnique.mockResolvedValue({ dataJornada: rvt.dataJornada });
     prisma.rvt.updateMany.mockResolvedValue({ count: 1 });
     prisma.rvt.findUniqueOrThrow.mockResolvedValue({
       ...rvt,
@@ -124,6 +131,7 @@ describe('RvtService.decidir', () => {
 
   it('rejeita e salva a justificativa sem espaços extras', async () => {
     const { prisma, service } = criarService();
+    prisma.rvt.findUnique.mockResolvedValue({ dataJornada: rvt.dataJornada });
     prisma.rvt.updateMany.mockResolvedValue({ count: 1 });
     prisma.rvt.findUniqueOrThrow.mockResolvedValue({
       ...rvt,
@@ -149,21 +157,32 @@ describe('RvtService.decidir', () => {
 
   it('retorna 404 quando o RVT não existe', async () => {
     const { prisma, service } = criarService();
-    prisma.rvt.updateMany.mockResolvedValue({ count: 0 });
     prisma.rvt.findUnique.mockResolvedValue(null);
 
     await expect(
       service.decidir(rvt.id, 'HOMOLOGADO'),
     ).rejects.toBeInstanceOf(NotFoundException);
+    expect(prisma.rvt.updateMany).not.toHaveBeenCalled();
   });
 
   it('impede decidir um RVT que já não está pendente', async () => {
     const { prisma, service } = criarService();
     prisma.rvt.updateMany.mockResolvedValue({ count: 0 });
-    prisma.rvt.findUnique.mockResolvedValue({ id: rvt.id });
+    prisma.rvt.findUnique.mockResolvedValue({ dataJornada: rvt.dataJornada });
 
     await expect(
       service.decidir(rvt.id, 'HOMOLOGADO'),
     ).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it('trava a decisão de RVT em quinzena com fechamento homologado (RF06)', async () => {
+    const { prisma, service } = criarService();
+    prisma.rvt.findUnique.mockResolvedValue({ dataJornada: rvt.dataJornada });
+    prisma.fechamentoFinanceiro.findFirst.mockResolvedValue({ codigo: 'FEC-2026-11-Q2-V1' });
+
+    await expect(
+      service.decidir(rvt.id, 'HOMOLOGADO'),
+    ).rejects.toBeInstanceOf(UnprocessableEntityException);
+    expect(prisma.rvt.updateMany).not.toHaveBeenCalled();
   });
 });

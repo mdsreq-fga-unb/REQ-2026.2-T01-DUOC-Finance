@@ -57,6 +57,7 @@ const menuItems: (NavItem & { papeis: readonly Papel[] })[] = [
     title: 'Aprovação de Diárias',
     path: '/diarias/aprovacao',
     papeis: PERMISSOES.aprovacaoDiarias,
+    badge: 'RF27',
   },
   {
     iconName: ClipboardCheck,
@@ -90,6 +91,7 @@ const menuItems: (NavItem & { papeis: readonly Papel[] })[] = [
     title: 'Fechamento',
     path: '/fechamento',
     papeis: PERMISSOES.fechamento,
+    badge: 'RF05',
   },
   {
     iconName: ShieldCheck,
