@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ClipboardList, FileClock, Plus } from 'lucide-react'
 import Button from '../components/ui/Button'
+import PainelAdiantamentos from '../components/adiantamentos/PainelAdiantamentos'
+import { useAuth } from '../auth/AuthContext'
 import { ReembolsosApi } from '../services/reembolsos.service'
 import type { ReembolsoApi, StatusReembolso } from '../types/reembolso-api'
 
@@ -16,6 +18,7 @@ const classeSelect = 'w-full h-11 rounded-lg border border-border bg-surface px-
 function dinheiro(c:number) {return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100)}
 function dataBR(s:string) {return s.split('-').reverse().join('/')}
 export default function ReembolsoHistoricoPage() {
+  const { usuario } = useAuth()
   const [registros,setRegistros] = useState<ReembolsoApi[]>([])
   const [carregando,setCarregando] = useState(true)
   const [erro,setErro] = useState('')
@@ -75,6 +78,7 @@ export default function ReembolsoHistoricoPage() {
       </tbody></table></div>}
       {!carregando && <p className="border-t border-border px-5 py-3 text-xs text-muted">{filtrados.length} de {registros.length} solicitações exibidas</p>}
     </section>
+    {usuario?.papel === 'TECNICO_CAMPO' && <PainelAdiantamentos/>}
     {detalhe && <section className="rounded-xl border border-border bg-surface p-6 space-y-3 text-sm"><h2 className="text-lg font-semibold">{detalhe.codigo} · {nomes[detalhe.status]}</h2><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p><button className="text-primary font-semibold underline disabled:opacity-50" disabled={baixando===detalhe.id} onClick={()=>void baixar(detalhe)}>{baixando===detalhe.id?'Baixando...':'Baixar comprovante fiscal'}</button></section>}
   </div>
 }
