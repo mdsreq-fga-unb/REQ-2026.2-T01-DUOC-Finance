@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ClipboardList, FileClock, Plus } from 'lucide-react'
 import Button from '../components/ui/Button'
 import PainelAdiantamentos from '../components/adiantamentos/PainelAdiantamentos'
+import NotificacoesFinanceiras from '../components/adiantamentos/NotificacoesFinanceiras'
 import { useAuth } from '../auth/AuthContext'
 import { ReembolsosApi } from '../services/reembolsos.service'
 import type { ReembolsoApi, StatusReembolso } from '../types/reembolso-api'
@@ -63,6 +64,7 @@ export default function ReembolsoHistoricoPage() {
       </div>
       <Link to="/reembolsos/solicitar"><Button><Plus className="h-4 w-4"/> Solicitar reembolso</Button></Link>
     </header>
+    <NotificacoesFinanceiras/>
     {erro && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{erro} <button className="underline ml-2" onClick={()=>{setCarregando(true);setErro('');setTentativa(n=>n+1)}}>Tentar novamente</button></div>}
     <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-xs">
       <div className="px-5 py-5 border-b border-border"><h2 className="flex items-center gap-2 text-lg font-semibold"><ClipboardList className="h-5 w-5 text-primary"/> Minhas solicitações</h2></div>

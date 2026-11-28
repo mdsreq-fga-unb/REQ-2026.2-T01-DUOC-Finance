@@ -227,6 +227,7 @@ model SolicitacaoReembolso {
   parecer           String?          @db.Text
   deliberadoPorId   String?          @map("deliberado_por_id")
   deliberadoEm      DateTime?        @map("deliberado_em")
+  notificacaoLidaEm DateTime? @map("notificacao_lida_em")
 
   // Guardar apenas metadados e referência privada ao arquivo, nunca URL pública.
   comprovanteNomeOriginal String     @map("comprovante_nome_original") @db.VarChar(255)
@@ -268,6 +269,7 @@ model SolicitacaoAdiantamento {
   parecer          String?           @db.Text
   deliberadoPorId  String?           @map("deliberado_por_id")
   deliberadoEm     DateTime?         @map("deliberado_em")
+  notificacaoLidaEm DateTime? @map("notificacao_lida_em")
   createdAt        DateTime          @default(now()) @map("created_at")
   updatedAt        DateTime          @updatedAt @map("updated_at")
 
