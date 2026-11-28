@@ -1,0 +1,41 @@
+import { Body, Controller, Get, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
+import { JwtAuthGuard, type UsuarioAutenticado } from '../auth/jwt-auth.guard.js';
+import { Role } from '../auth/role.enum.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { RolesGuard } from '../auth/roles.guard.js';
+import { UsuarioDaSessao } from '../auth/usuario-autenticado.decorator.js';
+import { AdiantamentosService } from './adiantamentos.service.js';
+import { CriarAdiantamentoValidationPipe, type CriarAdiantamentoDto } from './dto/criar-adiantamento.dto.js';
+import { DeliberarAdiantamentoValidationPipe } from './dto/deliberar-adiantamento.dto.js';
+import type { DeliberarReembolsoDto } from './dto/deliberar-reembolso.dto.js';
+
+@Controller('adiantamentos')
+@UseGuards(JwtAuthGuard, RolesGuard)
+export class AdiantamentosController {
+  constructor(private readonly service: AdiantamentosService) {}
+
+  @Post()
+  @Roles(Role.TECNICO_CAMPO)
+  criar(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string },
+    @Body(CriarAdiantamentoValidationPipe) dto: CriarAdiantamentoDto) {
+    return this.service.criar(usuario.usuarioId, dto);
+  }
+
+  @Get('meus')
+  @Roles(Role.TECNICO_CAMPO)
+  listarMeus(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string }) {
+    return this.service.listarMeus(usuario.usuarioId);
+  }
+
+  @Get()
+  @Roles(Role.ADMIN_FINANCEIRO)
+  listarAdministrativo() { return this.service.listarAdministrativo(); }
+
+  @Post(':id/deliberacao')
+  @Roles(Role.ADMIN_FINANCEIRO)
+  deliberar(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string },
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(DeliberarAdiantamentoValidationPipe) dto: DeliberarReembolsoDto) {
+    return this.service.deliberar(usuario.usuarioId, id, dto);
+  }
+}
