@@ -55,6 +55,7 @@ model ContratoObra {
   gestorResponsavel Usuario? @relation(fields: [gestorResponsavelId], references: [id], onDelete: SetNull)
   apontamentos      Rvt[]
   reembolsos        SolicitacaoReembolso[]
+  adiantamentos     SolicitacaoAdiantamento[]
 
   @@index([gestorResponsavelId])
 
@@ -154,6 +155,8 @@ model Usuario {
   contratosGeridos  ContratoObra[]
   reembolsosSolicitados SolicitacaoReembolso[] @relation("ReembolsosSolicitados")
   reembolsosDeliberados SolicitacaoReembolso[] @relation("ReembolsosDeliberados")
+  adiantamentosSolicitados SolicitacaoAdiantamento[] @relation("AdiantamentosSolicitados")
+  adiantamentosDeliberados SolicitacaoAdiantamento[] @relation("AdiantamentosDeliberados")
 
   @@map("usuarios")
 }
@@ -245,4 +248,35 @@ model SolicitacaoReembolso {
   @@index([status, createdAt])
   @@index([rvtId])
   @@map("solicitacoes_reembolso")
+}
+
+// CAR-04 · Adiantamentos operacionais (RF28/RF29)
+enum StatusAdiantamento {
+  PENDENTE
+  APROVADO
+  REJEITADO
+}
+
+model SolicitacaoAdiantamento {
+  id               String            @id @default(uuid())
+  codigo           String            @unique @db.VarChar(32)
+  solicitanteId    String            @map("solicitante_id")
+  contratoId       String            @map("contrato_id")
+  justificativa    String            @db.Text
+  valorCentavos    Int               @map("valor_centavos")
+  status           StatusAdiantamento @default(PENDENTE)
+  parecer          String?           @db.Text
+  deliberadoPorId  String?           @map("deliberado_por_id")
+  deliberadoEm     DateTime?         @map("deliberado_em")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  solicitante   Usuario      @relation("AdiantamentosSolicitados", fields: [solicitanteId], references: [id], onDelete: Restrict)
+  deliberadoPor Usuario?     @relation("AdiantamentosDeliberados", fields: [deliberadoPorId], references: [id], onDelete: Restrict)
+  contrato      ContratoObra @relation(fields: [contratoId], references: [id], onDelete: Restrict)
+
+  @@index([solicitanteId, createdAt])
+  @@index([contratoId, status])
+  @@index([status, createdAt])
+  @@map("solicitacoes_adiantamento")
 }
