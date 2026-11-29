@@ -117,6 +117,45 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-223:START -->
+??? info "PR #223 — Implementa Trilha de Auditoria e ajustes quanto a conexão das apis e estrutura visual da aplicação (Szervinsk • 2026-11-29)"
+
+    - **Pull Request:** [#223](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223) • **Issues:** #212 • **Requisitos:** `CAR-07`, `CAR-08`, `RF14`, `RF15`, `RF16`, `RF24`, `RNF07`, `RNF19`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 4 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/01-tela-de-trilha-de-auditoria.png" alt="Tela de Trilha de Auditoria">
+        <span class="req-evidence-media-caption">Tela de Trilha de Auditoria (<code>pr-223/01-tela-de-trilha-de-auditoria.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/02-filtros-e-exportacao-csv-json.png" alt="Filtros e exportação CSV/JSON">
+        <span class="req-evidence-media-caption">Filtros e exportação CSV/JSON (<code>pr-223/02-filtros-e-exportacao-csv-json.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/03-bloqueio-rbac-403.png" alt="Bloqueio RBAC 403">
+        <span class="req-evidence-media-caption">Bloqueio RBAC 403 (<code>pr-223/03-bloqueio-rbac-403.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/04-nova-organizacao-do-sidebar.png" alt="Nova organização do Sidebar">
+        <span class="req-evidence-media-caption">Nova organização do Sidebar (<code>pr-223/04-nova-organizacao-do-sidebar.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/05-testes-frontend-lint.png" alt="Testes frontend lint">
+        <span class="req-evidence-media-caption">Testes frontend lint (<code>pr-223/05-testes-frontend-lint.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/06-testes-backend-lint.png" alt="Testes backend lint">
+        <span class="req-evidence-media-caption">Testes backend lint (<code>pr-223/06-testes-backend-lint.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/07-suites-de-testes-da-trilha-de-auditoria-e-rbac.png" alt="Suítes de testes da Trilha de Auditoria e RBAC">
+        <span class="req-evidence-media-caption">Suítes de testes da Trilha de Auditoria e RBAC (<code>pr-223/07-suites-de-testes-da-trilha-de-auditoria-e-rbac.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-223:END -->
+
 <!-- PR-221:START -->
 ??? info "PR #221 — Feat/210 adiantamentos operacionais (Gustavo2703 • 2026-11-29)"
 
