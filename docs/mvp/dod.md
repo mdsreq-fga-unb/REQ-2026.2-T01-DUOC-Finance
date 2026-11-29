@@ -97,7 +97,9 @@ Para evitar qualquer ambiguidade, **nenhum requisito fora do Incremento 1 possui
 | :--- | :---: | :--- |
 | **Incremento 2 em Desenvolvimento (6 RFs):** [`RF07`](../requisitos/index.md#rf07), [`RF08`](../requisitos/index.md#rf08), [`RF28`](../requisitos/index.md#rf28), [`RF29`](../requisitos/index.md#rf29), [`RF32`](../requisitos/index.md#rf32), [`RF35`](../requisitos/index.md#rf35) | **DoD Pendente (Em Execução)** | Implementação das rotas e telas de deliberação/reembolsos, testes automatizados, PR revisado e homologação em UAT. |
 | **Prontos para Dev (12 RFs):** [`RF05`](../requisitos/index.md#rf05), [`RF06`](../requisitos/index.md#rf06), [`RF27`](../requisitos/index.md#rf27), [`RF09`](../requisitos/index.md#rf09)–[`RF11`](../requisitos/index.md#rf11), [`RF33`](../requisitos/index.md#rf33), [`RF34`](../requisitos/index.md#rf34), [`RF37`](../requisitos/index.md#rf37)–[`RF40`](../requisitos/index.md#rf40) | **DoD Não Iniciado** | Aguardando início da codificação nos próximos ciclos do Incremento 2/3. |
-| **Aguardando Ciclo (3 RFs) e Pós-MVP (9 RFs)** | **DoD Não Iniciado** | Itens fora do ciclo atual (`RF14`, `RF25`, `RF26` e `Release 2`). |
+| **RF14 — Gerenciar perfis de acesso** | **Implementação parcial; DoD pendente** | [Issue #181](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/181) e [PR #185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185). Embora esteja ligado à Issue #181, o PR #185 não lista RF14 entre os requisitos rastreados; ele serve aqui como evidência parcial de gestão de papéis e proteção de telas. Não comprova o atendimento integral das rotas de API. A descrição também aponta telas provisórias de aprovação e reembolso, remapeamento de contas antigas e validação com a DUOC ainda pendentes. |
+| **RF24 — Renovação periódica de senhas (Pós-MVP)** | **Implementação parcial; DoD pendente** | [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra expiração em 90 dias, troca obrigatória e revogação de sessões. Os testes apresentados não comprovam a restrição de reutilização das últimas cinco senhas. |
+| **RF25, RF26 e demais itens Pós-MVP (8 RFs)** | **DoD Não Iniciado** | Itens ainda fora do ciclo atual ou da Release 2 em andamento. |
 | **RNFs de Ciclos Futuros / Produção (`RNF05`, `RNF06`, `RNF08`–`RNF12`, `RNF15`–`RNF19`, `RNF01`)** | **DoD Não Iniciado** | Verificação condicionada à entrega do motor financeiro, auditoria e infraestrutura de produção (*Cutover*). |
 
 ---
@@ -242,4 +244,5 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
+| `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.0` | 17/11/2026 | Desmembramento do DoD em documento próprio com evidências visuais em blocos expansíveis (largura total) e status explícito dos demais incrementos. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
