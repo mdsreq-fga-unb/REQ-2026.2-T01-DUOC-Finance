@@ -117,6 +117,45 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-221:START -->
+??? info "PR #221 — Feat/210 adiantamentos operacionais (Gustavo2703 • 2026-11-29)"
+
+    - **Pull Request:** [#221](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/221) • **Issues:** #210 • **Requisitos:** `CAR-03`, `CAR-04`, `RF07`, `RF08`, `RF28`, `RF29`, `RNF06`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 8 aceito(s), 8 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/01-01-adiantamento-pendente-postgresql.png" alt="01-adiantamento-pendente-postgresql">
+        <span class="req-evidence-media-caption">01-adiantamento-pendente-postgresql (<code>pr-221/01-01-adiantamento-pendente-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/02-02-gestao-adiantamentos.png" alt="02-gestao-adiantamentos">
+        <span class="req-evidence-media-caption">02-gestao-adiantamentos (<code>pr-221/02-02-gestao-adiantamentos.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/03-03-deliberacoes-postgresql.png" alt="03-deliberacoes-postgresql">
+        <span class="req-evidence-media-caption">03-deliberacoes-postgresql (<code>pr-221/03-03-deliberacoes-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/04-04-leitura-notificacoes-adiantamentos-postgresql.png" alt="04-leitura-notificacoes-adiantamentos-postgresql">
+        <span class="req-evidence-media-caption">04-leitura-notificacoes-adiantamentos-postgresql (<code>pr-221/04-04-leitura-notificacoes-adiantamentos-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/05-05-notificacao-reembolso-nao-lida.png" alt="05-notificacao-reembolso-nao-lida">
+        <span class="req-evidence-media-caption">05-notificacao-reembolso-nao-lida (<code>pr-221/05-05-notificacao-reembolso-nao-lida.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/06-06-notificacao-reembolso-lida.png" alt="06-notificacao-reembolso-lida">
+        <span class="req-evidence-media-caption">06-notificacao-reembolso-lida (<code>pr-221/06-06-notificacao-reembolso-lida.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/07-07-leitura-notificacoes-reembolsos-postgresql.png" alt="07-leitura-notificacoes-reembolsos-postgresql">
+        <span class="req-evidence-media-caption">07-leitura-notificacoes-reembolsos-postgresql (<code>pr-221/07-07-leitura-notificacoes-reembolsos-postgresql.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-221:END -->
+
 <!-- PR-216:START -->
 ??? info "PR #216 — Docs/193 reconciliacao rastreabilidade (Gustavo2703 • 2026-11-29)"
 
