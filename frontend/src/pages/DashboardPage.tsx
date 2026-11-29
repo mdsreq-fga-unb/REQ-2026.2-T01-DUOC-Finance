@@ -10,6 +10,7 @@ const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 export default function DashboardPage() {
   const navigate = useNavigate()
   const { usuario } = useAuth()
+  const podeVerIndicadores = possuiPapel(usuario?.papel, PERMISSOES.contratos)
   const [indicadores, setIndicadores] = useState<Indicadores | null>(null)
   const [erro, setErro] = useState('')
   const [inicio, setInicio] = useState('')
@@ -18,12 +19,13 @@ export default function DashboardPage() {
   const [carregando, setCarregando] = useState(false)
 
   useEffect(() => {
+    if (!podeVerIndicadores) return
     let ativo = true
     ContratosApi.indicadores()
       .then((dados) => { if (ativo) setIndicadores(dados) })
       .catch((falha) => { if (ativo) setErro(falha instanceof Error ? falha.message : 'Não foi possível carregar os indicadores.') })
     return () => { ativo = false }
-  }, [])
+  }, [podeVerIndicadores])
 
   async function filtrarIndicadores(novoInicio = inicio, novoFim = fim, novoStatus = statusFiltro) {
     setCarregando(true)
@@ -57,26 +59,28 @@ export default function DashboardPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
-          <span className="text-xs font-semibold text-muted uppercase tracking-wider">
-            Colaboradores Ativos
-          </span>
-          <p className="text-3xl font-bold text-primary mt-2">{indicadores?.colaboradoresAtivos ?? '—'}</p>
+      {podeVerIndicadores && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
+            <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+              Colaboradores Ativos
+            </span>
+            <p className="text-3xl font-bold text-primary mt-2">{indicadores?.colaboradoresAtivos ?? '—'}</p>
+          </div>
+          <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
+            <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+              Apontamentos e Reembolsos Pendentes
+            </span>
+            <p className="text-3xl font-bold text-gold mt-2">{indicadores ? indicadores.apontamentosPendentes + indicadores.reembolsosPendentes : '—'}</p>
+          </div>
+          <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
+            <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+              Obras em Andamento
+            </span>
+            <p className="text-3xl font-bold text-dark mt-2">{indicadores?.obrasEmAndamento ?? '—'}</p>
+          </div>
         </div>
-        <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
-          <span className="text-xs font-semibold text-muted uppercase tracking-wider">
-            Apontamentos e Reembolsos Pendentes
-          </span>
-          <p className="text-3xl font-bold text-gold mt-2">{indicadores ? indicadores.apontamentosPendentes + indicadores.reembolsosPendentes : '—'}</p>
-        </div>
-        <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
-          <span className="text-xs font-semibold text-muted uppercase tracking-wider">
-            Obras em Andamento
-          </span>
-          <p className="text-3xl font-bold text-dark mt-2">{indicadores?.obrasEmAndamento ?? '—'}</p>
-        </div>
-      </div>
+      )}
 
       {erro && <div role="alert" className="rounded-lg border border-primary/20 bg-primary-light p-4 text-sm text-primary">{erro}</div>}
 
