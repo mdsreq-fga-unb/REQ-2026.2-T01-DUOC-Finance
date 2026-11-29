@@ -1,7 +1,8 @@
 import {
-  BadRequestException, ConflictException, Injectable, NotFoundException, UnprocessableEntityException,
+  BadRequestException, ConflictException, Injectable, NotFoundException, Optional, UnprocessableEntityException,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { Prisma, StatusContratoObra, StatusReembolso } from '../generated/prisma/client.js';
 import type { UsuarioAutenticado } from '../auth/jwt-auth.guard.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -53,6 +54,7 @@ export class ReembolsosService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: ComprovanteStorageService,
+    @Optional() private readonly auditoria?: AuditoriaService,
   ) {}
 
   /** RF07 — grava solicitação e comprovante; o solicitante vem exclusivamente da sessão JWT. */
@@ -203,6 +205,18 @@ export class ReembolsosService {
     if (resultado.count !== 1) throw new ConflictException('Outra decisão já foi registrada.');
     const atualizado = await this.prisma.solicitacaoReembolso.findUniqueOrThrow({
       where: { id }, include: INCLUDE_REEMBOLSO,
+    });
+    await this.auditoria?.registrar({
+      modulo: 'REEMBOLSOS',
+      acao: dto.decisao === 'APROVAR' ? 'REEMBOLSO_APROVADO' : 'REEMBOLSO_REJEITADO',
+      entidade: 'SolicitacaoReembolso',
+      entidadeId: id,
+      registro: `Deliberação ${atualizado.codigo}`,
+      antes: 'PENDENTE',
+      depois: atualizado.status,
+      motivo: dto.parecer,
+      autorId: usuarioId,
+      metadados: { valorCentavos: atualizado.valorCentavos },
     });
     return respostaReembolso(atualizado);
   }

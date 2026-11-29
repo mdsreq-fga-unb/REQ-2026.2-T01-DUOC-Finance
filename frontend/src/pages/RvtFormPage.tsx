@@ -67,7 +67,15 @@ interface FotoSelecionada {
   previewUrl?: string;
 }
 
-export default function RvtFormPage() {
+export default function RvtFormPage({
+  emModal = false,
+  onConcluir,
+  onCancelar,
+}: {
+  emModal?: boolean
+  onConcluir?: () => void
+  onCancelar?: () => void
+} = {}) {
   const navigate = useNavigate();
   const toast = useToast();
 
@@ -367,7 +375,8 @@ export default function RvtFormPage() {
       } else {
         toast.success("Apontamento enviado para homologação da supervisão.");
       }
-      navigate("/rvt/historico");
+      if (onConcluir) onConcluir();
+      else navigate("/rvt/historico");
     } catch (err: unknown) {
       // O rascunho continua salvo: nada é perdido se o envio falhar
       toast.error(err instanceof Error ? err.message : "Erro ao enviar o apontamento.");
@@ -410,7 +419,8 @@ export default function RvtFormPage() {
             : "Retificação salva. O apontamento segue pendente de homologação."
         );
       }
-      navigate("/rvt/historico");
+      if (onConcluir) onConcluir();
+      else navigate("/rvt/historico");
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Erro ao salvar a retificação.");
     } finally {
@@ -427,8 +437,9 @@ export default function RvtFormPage() {
       : "Retificar Apontamento";
 
   return (
-    <div className="space-y-5 sm:space-y-6 pb-4 sm:pb-12 max-w-3xl mx-auto">
+    <div className={emModal ? "space-y-5" : "space-y-5 sm:space-y-6 pb-4 sm:pb-12 max-w-3xl mx-auto"}>
       {/* Cabeçalho */}
+      {!emModal && (
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
         <div className="flex items-center gap-3">
           <Link
@@ -460,6 +471,7 @@ export default function RvtFormPage() {
           </p>
         )}
       </div>
+      )}
 
       {/* RF35 / RN02 — trava, parecer da rejeição e prazo */}
       {original && motivoTrava && (
@@ -839,7 +851,7 @@ export default function RvtFormPage() {
           <Button
             type="button"
             variant="ghost"
-            onClick={() => navigate("/rvt/historico")}
+            onClick={() => (onCancelar ? onCancelar() : navigate("/rvt/historico"))}
             disabled={isSubmitting}
             className="hidden sm:inline-flex"
           >
