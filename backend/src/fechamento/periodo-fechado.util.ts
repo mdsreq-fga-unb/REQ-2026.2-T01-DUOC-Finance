@@ -18,7 +18,7 @@ export interface ConsultaFechamentos {
 
 /**
  * RF06 — depois da homologação a quinzena fica travada: nenhum RVT,
- * diária ou reembolso com data no período pode ser criado ou alterado.
+ * presença, comissão ou reembolso do período pode ser criado ou alterado.
  * Só o estorno (RF21) reabre o período. Deve rodar dentro da mesma
  * transação serializável da mutação para não haver janela de corrida.
  */

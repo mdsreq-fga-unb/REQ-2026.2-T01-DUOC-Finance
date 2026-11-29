@@ -1,173 +1,165 @@
 import { BadRequestException, Injectable, PipeTransform } from '@nestjs/common';
 import {
-  decimalParaInteiro,
-  inteiroParaDecimal,
-  validarPercentual,
-} from '../calculo-financeiro.util.js';
-import {
-  CATEGORIA_MAX_CARACTERES,
+  COMISSAO_MAX_CENTAVOS,
   JUSTIFICATIVA_MAX_CARACTERES,
   JUSTIFICATIVA_MIN_CARACTERES,
-  MAX_RVTS_POR_DECISAO,
-  VALOR_DIARIA_MAX_CENTAVOS,
+  MAX_DIAS_QUINZENA,
+  MAX_PRESENCAS_POR_OPERACAO,
+  VALOR_DIA_MAX_CENTAVOS,
 } from '../fechamento.constants.js';
 import { validarPeriodo, type PeriodoQuinzenal } from '../periodo-quinzenal.util.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 function objeto(corpo: unknown): Record<string, unknown> {
   return (typeof corpo === 'object' && corpo !== null ? corpo : {}) as Record<string, unknown>;
-}
-
-function dataValida(valor: unknown): valor is string {
-  if (typeof valor !== 'string' || !DATA.test(valor)) return false;
-  const data = new Date(`${valor}T00:00:00.000Z`);
-  return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(valor);
 }
 
 function falhar(erros: string[]): void {
   if (erros.length > 0) throw new BadRequestException(erros);
 }
 
-function textoJustificativa(valor: unknown, erros: string[], contexto: string): string {
-  if (valor !== undefined && typeof valor !== 'string') {
-    erros.push('justificativa deve ser um texto.');
-    return '';
+function inteiroNaFaixa(valor: unknown, minimo: number, maximo: number): valor is number {
+  return typeof valor === 'number' && Number.isInteger(valor) && valor >= minimo && valor <= maximo;
+}
+
+function periodoDoCorpo(dados: Record<string, unknown>, erros: string[]): PeriodoQuinzenal | null {
+  try {
+    return validarPeriodo(dados.ano, dados.mes, dados.quinzena);
+  } catch (erro) {
+    erros.push((erro as Error).message);
+    return null;
   }
-  const texto = typeof valor === 'string' ? valor.trim() : '';
+}
+
+/** Texto aparado; vazio vira undefined. Não exige tamanho mínimo. */
+function textoOpcional(valor: unknown, erros: string[], campo: string): string | undefined {
+  if (valor === undefined || valor === null) return undefined;
+  if (typeof valor !== 'string') {
+    erros.push(`${campo} deve ser um texto.`);
+    return undefined;
+  }
+  const texto = valor.trim();
+  if (texto.length > JUSTIFICATIVA_MAX_CARACTERES) {
+    erros.push(`${campo} deve ter no máximo ${JUSTIFICATIVA_MAX_CARACTERES} caracteres.`);
+  }
+  return texto || undefined;
+}
+
+function textoJustificativa(valor: unknown, erros: string[], contexto: string): string {
+  const texto = textoOpcional(valor, erros, 'justificativa') ?? '';
   if (texto.length < JUSTIFICATIVA_MIN_CARACTERES) {
     erros.push(`${contexto} exige justificativa com ao menos ${JUSTIFICATIVA_MIN_CARACTERES} caracteres.`);
-  }
-  if (texto.length > JUSTIFICATIVA_MAX_CARACTERES) {
-    erros.push(`justificativa deve ter no máximo ${JUSTIFICATIVA_MAX_CARACTERES} caracteres.`);
   }
   return texto;
 }
 
 // ---------------------------------------------------------------------------
-// RF27 — nova vigência da tabela de diárias
+// Valores do cargo (feedback da cliente: Cargo → valor_diaria, valor_dia_mes)
 // ---------------------------------------------------------------------------
 
-export interface CriarVigenciaDiariaDto {
-  categoria: string;
-  valorCentavos: number;
-  /** Decimal com 2 casas, ex.: "8.00" */
-  horasReferencia: string;
-  vigenciaInicio: string;
-  vigenciaFim?: string;
+export interface AtualizarValoresCargoDto {
+  valorDiariaCentavos?: number;
+  valorDiaMesCentavos?: number;
 }
 
-export function validarCriarVigencia(corpo: unknown): CriarVigenciaDiariaDto {
+export function validarValoresCargo(corpo: unknown): AtualizarValoresCargoDto {
   const dados = objeto(corpo);
   const erros: string[] = [];
-
-  const categoria = typeof dados.categoria === 'string' ? dados.categoria.trim().replace(/\s+/g, ' ') : '';
-  if (categoria.length < 2 || categoria.length > CATEGORIA_MAX_CARACTERES) {
-    erros.push(`categoria deve ter entre 2 e ${CATEGORIA_MAX_CARACTERES} caracteres.`);
-  }
-
-  const valor = dados.valorCentavos;
-  if (typeof valor !== 'number' || !Number.isInteger(valor) || valor <= 0 || valor > VALOR_DIARIA_MAX_CENTAVOS) {
-    erros.push('valorCentavos deve ser um inteiro positivo de centavos (RNF06).');
-  }
-
-  let horasReferencia = '8.00';
-  if (dados.horasReferencia !== undefined) {
-    try {
-      const centi = decimalParaInteiro(dados.horasReferencia as string, 2);
-      if (centi <= 0n || centi > 2400n) throw new RangeError();
-      horasReferencia = inteiroParaDecimal(centi, 2);
-    } catch {
-      erros.push('horasReferencia deve estar entre 0,01 e 24 horas, com até 2 casas.');
+  const dto: AtualizarValoresCargoDto = {};
+  for (const campo of ['valorDiariaCentavos', 'valorDiaMesCentavos'] as const) {
+    if (dados[campo] === undefined) continue;
+    if (!inteiroNaFaixa(dados[campo], 0, VALOR_DIA_MAX_CENTAVOS)) {
+      erros.push(`${campo} deve ser um inteiro de centavos entre 0 e ${VALOR_DIA_MAX_CENTAVOS}.`);
+    } else {
+      dto[campo] = dados[campo];
     }
   }
-
-  if (!dataValida(dados.vigenciaInicio)) {
-    erros.push('vigenciaInicio deve ser uma data válida (AAAA-MM-DD).');
+  if (erros.length === 0 && Object.keys(dto).length === 0) {
+    erros.push('Informe valorDiariaCentavos e/ou valorDiaMesCentavos.');
   }
-  const fim = dados.vigenciaFim;
-  if (fim !== undefined && fim !== null && fim !== '') {
-    if (!dataValida(fim)) {
-      erros.push('vigenciaFim deve ser uma data válida (AAAA-MM-DD).');
-    } else if (dataValida(dados.vigenciaInicio) && fim < dados.vigenciaInicio) {
-      erros.push('vigenciaFim não pode ser anterior a vigenciaInicio.');
-    }
-  }
-
   falhar(erros);
-  return {
-    categoria,
-    valorCentavos: valor as number,
-    horasReferencia,
-    vigenciaInicio: dados.vigenciaInicio as string,
-    ...(typeof fim === 'string' && fim ? { vigenciaFim: fim } : {}),
-  };
+  return dto;
 }
 
 // ---------------------------------------------------------------------------
-// Aprovação / glosa de diárias
+// Confirmação / correção de presença
 // ---------------------------------------------------------------------------
 
-export interface DecidirDiariasDto {
-  rvtIds: string[];
-  decisao: 'APROVAR' | 'GLOSAR';
-  categoria?: string;
+export interface ItemPresencaDto {
+  colaboradorId: string;
+  dias: number;
+  /** Obrigatória (≥ 15 caracteres) quando dias difere da sugestão */
   justificativa?: string;
 }
 
-export function validarDecidirDiarias(corpo: unknown): DecidirDiariasDto {
+export interface ConfirmarPresencasDto {
+  periodo: PeriodoQuinzenal;
+  itens: ItemPresencaDto[];
+}
+
+export function validarConfirmarPresencas(corpo: unknown): ConfirmarPresencasDto {
   const dados = objeto(corpo);
   const erros: string[] = [];
+  const periodo = periodoDoCorpo(dados, erros);
 
-  const ids = Array.isArray(dados.rvtIds) ? dados.rvtIds : null;
-  if (!ids || ids.length === 0 || ids.length > MAX_RVTS_POR_DECISAO) {
-    erros.push(`rvtIds deve listar de 1 a ${MAX_RVTS_POR_DECISAO} apontamentos.`);
-  } else if (!ids.every((id) => typeof id === 'string' && UUID.test(id))) {
-    erros.push('rvtIds deve conter apenas UUIDs.');
-  }
-
-  const decisao = dados.decisao;
-  if (decisao !== 'APROVAR' && decisao !== 'GLOSAR') {
-    erros.push('decisao deve ser APROVAR ou GLOSAR.');
-  }
-
-  let categoria: string | undefined;
-  let justificativa: string | undefined;
-  if (decisao === 'APROVAR') {
-    categoria = typeof dados.categoria === 'string' ? dados.categoria.trim() : '';
-    if (!categoria) erros.push('Informe a categoria de diária a aplicar (RF27).');
-  } else if (decisao === 'GLOSAR') {
-    justificativa = textoJustificativa(dados.justificativa, erros, 'A glosa da diária');
+  const brutos = Array.isArray(dados.itens) ? dados.itens : null;
+  const itens: ItemPresencaDto[] = [];
+  if (!brutos || brutos.length === 0 || brutos.length > MAX_PRESENCAS_POR_OPERACAO) {
+    erros.push(`itens deve listar de 1 a ${MAX_PRESENCAS_POR_OPERACAO} colaboradores.`);
+  } else {
+    const vistos = new Set<string>();
+    brutos.forEach((bruto, i) => {
+      const item = objeto(bruto);
+      const id = item.colaboradorId;
+      if (typeof id !== 'string' || !UUID.test(id)) {
+        erros.push(`itens[${i}].colaboradorId deve ser um UUID.`);
+        return;
+      }
+      if (vistos.has(id)) {
+        erros.push(`itens[${i}].colaboradorId repetido.`);
+        return;
+      }
+      vistos.add(id);
+      if (!inteiroNaFaixa(item.dias, 0, MAX_DIAS_QUINZENA)) {
+        erros.push(`itens[${i}].dias deve ser um inteiro entre 0 e ${MAX_DIAS_QUINZENA}.`);
+        return;
+      }
+      const justificativa = textoOpcional(item.justificativa, erros, `itens[${i}].justificativa`);
+      itens.push({ colaboradorId: id, dias: item.dias, ...(justificativa ? { justificativa } : {}) });
+    });
   }
 
   falhar(erros);
-  return {
-    rvtIds: [...new Set(ids as string[])],
-    decisao: decisao as DecidirDiariasDto['decisao'],
-    ...(categoria ? { categoria } : {}),
-    ...(justificativa ? { justificativa } : {}),
-  };
+  return { periodo: periodo!, itens };
 }
 
 // ---------------------------------------------------------------------------
-// Percentual de comissão do contrato (RN31)
+// Comissão livre por colaborador e quinzena
 // ---------------------------------------------------------------------------
 
-export interface AtualizarComissaoDto {
-  percentual: string;
+export interface LancarComissaoDto {
+  periodo: PeriodoQuinzenal;
+  colaboradorId: string;
+  valorCentavos: number;
 }
 
-export function validarAtualizarComissao(corpo: unknown): AtualizarComissaoDto {
+export function validarLancarComissao(corpo: unknown): LancarComissaoDto {
   const dados = objeto(corpo);
-  try {
-    if (typeof dados.percentual !== 'string' && typeof dados.percentual !== 'number') {
-      throw new RangeError();
-    }
-    return { percentual: validarPercentual(dados.percentual) };
-  } catch {
-    throw new BadRequestException(['percentual deve estar entre 0 e 100, com até 4 casas decimais.']);
+  const erros: string[] = [];
+  const periodo = periodoDoCorpo(dados, erros);
+  if (typeof dados.colaboradorId !== 'string' || !UUID.test(dados.colaboradorId)) {
+    erros.push('colaboradorId deve ser um UUID.');
   }
+  if (!inteiroNaFaixa(dados.valorCentavos, 0, COMISSAO_MAX_CENTAVOS)) {
+    erros.push(`valorCentavos deve ser um inteiro de centavos entre 0 e ${COMISSAO_MAX_CENTAVOS}.`);
+  }
+  falhar(erros);
+  return {
+    periodo: periodo!,
+    colaboradorId: dados.colaboradorId as string,
+    valorCentavos: dados.valorCentavos as number,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -175,12 +167,10 @@ export function validarAtualizarComissao(corpo: unknown): AtualizarComissaoDto {
 // ---------------------------------------------------------------------------
 
 export function validarPeriodoDto(corpo: unknown): PeriodoQuinzenal {
-  const dados = objeto(corpo);
-  try {
-    return validarPeriodo(dados.ano, dados.mes, dados.quinzena);
-  } catch (erro) {
-    throw new BadRequestException([(erro as Error).message]);
-  }
+  const erros: string[] = [];
+  const periodo = periodoDoCorpo(objeto(corpo), erros);
+  falhar(erros);
+  return periodo!;
 }
 
 export interface HomologarFechamentoDto {
@@ -217,9 +207,9 @@ function pipe<T>(validar: (corpo: unknown) => T) {
   return Pipe;
 }
 
-export const CriarVigenciaPipe = pipe(validarCriarVigencia);
-export const DecidirDiariasPipe = pipe(validarDecidirDiarias);
-export const AtualizarComissaoPipe = pipe(validarAtualizarComissao);
+export const ValoresCargoPipe = pipe(validarValoresCargo);
+export const ConfirmarPresencasPipe = pipe(validarConfirmarPresencas);
+export const LancarComissaoPipe = pipe(validarLancarComissao);
 export const PeriodoPipe = pipe(validarPeriodoDto);
 export const HomologarPipe = pipe(validarHomologar);
 export const EstornarPipe = pipe(validarEstornar);

@@ -1,17 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
-  categoriasAplicaveis,
   descreverMemoria,
   deslocarQuinzena,
   formatarCentavos,
-  formatarPercentual,
-  normalizarPercentual,
   periodoQuinzenal,
   quinzenaParaConferencia,
   reaisParaCentavos,
 } from './fechamento'
 
-describe('valores monetários (RNF06)', () => {
+describe('valores monetários em centavos inteiros', () => {
   it.each([
     [9838400, 'R$ 98.384,00'],
     [23438, 'R$ 234,38'],
@@ -45,28 +42,21 @@ describe('valores monetários (RNF06)', () => {
   })
 })
 
-describe('percentual de comissão', () => {
-  it('formata e normaliza', () => {
-    expect(formatarPercentual('5.2500')).toBe('5,25%')
-    expect(formatarPercentual('0.0000')).toBe('0%')
-    expect(normalizarPercentual('5,25')).toBe('5.25')
-    expect(normalizarPercentual('100')).toBe('100')
-    expect(normalizarPercentual('100,01')).toBeNull()
-    expect(normalizarPercentual('1,23456')).toBeNull()
-  })
-})
-
-describe('memória de cálculo', () => {
-  it('descreve diária, comissão e reembolso', () => {
+describe('memória de cálculo (regras da cliente)', () => {
+  it('descreve diarista/PJ, CLT, comissão e reembolso', () => {
+    expect(
+      descreverMemoria({ tipo: 'DIARIA', memoria: { tipoContrato: 'DIARISTA', valorDiariaCentavos: 15000, presenca: 4 } }),
+    ).toBe('R$ 150,00 × 4 dias de presença')
+    expect(
+      descreverMemoria({ tipo: 'DIARIA', memoria: { tipoContrato: 'PJ', valorDiariaCentavos: 30000, presenca: 1 } }),
+    ).toBe('R$ 300,00 × 1 dia de presença')
     expect(
       descreverMemoria({
         tipo: 'DIARIA',
-        memoria: { valorDiariaCentavos: 25000, horasHomologadas: '7.50', horasReferencia: '8.00', quantidadeDiarias: '0.9375' },
+        memoria: { tipoContrato: 'CLT', valorDiaMesCentavos: 20000, diasUteis: 10, ausencias: 2, presenca: 8 },
       }),
-    ).toBe('R$ 250,00 × 7,5 h ÷ 8 h = 0,9375 diária')
-    expect(
-      descreverMemoria({ tipo: 'COMISSAO', memoria: { percentual: '5.0000', baseDiariasCentavos: 60938, diariasNaBase: 3 } }),
-    ).toBe('5% × R$ 609,38 (3 diárias)')
+    ).toBe('R$ 200,00 × 10 dias úteis − R$ 200,00 × 2 ausências (presença 8)')
+    expect(descreverMemoria({ tipo: 'COMISSAO', memoria: {} })).toBe('Valor lançado pelo Administrador Financeiro')
     expect(
       descreverMemoria({ tipo: 'REEMBOLSO', memoria: { codigo: 'DES-1', categoria: 'Combustível', comprovanteSha256: 'abcdef0123' } }),
     ).toBe('DES-1 · Combustível · comprovante abcdef01')
@@ -84,15 +74,5 @@ describe('quinzenas', () => {
     const dez2 = periodoQuinzenal(2026, 12, 2)
     expect(deslocarQuinzena(dez2, 1)).toMatchObject({ ano: 2027, mes: 1, quinzena: 1 })
     expect(deslocarQuinzena(periodoQuinzenal(2027, 1, 1), -1)).toMatchObject({ ano: 2026, mes: 12, quinzena: 2, fim: '2026-12-31' })
-  })
-
-  it('lista só categorias vigentes em todas as datas selecionadas (RN25)', () => {
-    const vigencias = [
-      { categoria: 'Técnico', vigenciaInicio: '2026-01-01', vigenciaFim: '2026-11-04' },
-      { categoria: 'Técnico', vigenciaInicio: '2026-11-05', vigenciaFim: null },
-      { categoria: 'Auxiliar', vigenciaInicio: '2026-11-10', vigenciaFim: null },
-    ]
-    expect(categoriasAplicaveis(vigencias, ['2026-11-03', '2026-11-12'])).toEqual(['Técnico'])
-    expect(categoriasAplicaveis(vigencias, ['2026-11-12'])).toEqual(['Auxiliar', 'Técnico'])
   })
 })

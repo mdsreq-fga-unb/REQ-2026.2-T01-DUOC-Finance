@@ -15,69 +15,52 @@ import { Roles } from '../auth/roles.decorator.js';
 import { RolesGuard } from '../auth/roles.guard.js';
 import { UsuarioDaSessao } from '../auth/usuario-autenticado.decorator.js';
 import {
-  AtualizarComissaoPipe,
-  CriarVigenciaPipe,
-  DecidirDiariasPipe,
+  ConfirmarPresencasPipe,
   PeriodoPipe,
-  type AtualizarComissaoDto,
-  type CriarVigenciaDiariaDto,
-  type DecidirDiariasDto,
+  ValoresCargoPipe,
+  type AtualizarValoresCargoDto,
+  type ConfirmarPresencasDto,
 } from './dto/fechamento.dto.js';
 import type { PeriodoQuinzenal } from './periodo-quinzenal.util.js';
 import { DiariasService } from './diarias.service.js';
 
 type Sessao = UsuarioAutenticado & { usuarioId: string };
 
-/** CAR-03 · RF27 e aprovação de diárias — exclusivo do ADMIN_FINANCEIRO */
+/** CAR-03 · Valores por cargo e presença da quinzena — exclusivo do ADMIN_FINANCEIRO */
 @Controller('diarias')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(Role.ADMIN_FINANCEIRO)
 export class DiariasController {
   constructor(private readonly service: DiariasService) {}
 
-  /** RF27 — histórico de vigências por categoria */
-  @Get('tabela')
-  listarTabela() {
-    return this.service.listarTabela();
+  /** valor_diaria (diarista/PJ) e valor_dia_mes (CLT) de cada cargo */
+  @Get('cargos')
+  listarCargos() {
+    return this.service.listarCargos();
   }
 
-  /** RF27 — nova vigência (encerra a vigência aberta anterior da categoria) */
-  @Post('tabela')
-  criarVigencia(
+  @Patch('cargos/:cargoId')
+  atualizarValoresCargo(
     @UsuarioDaSessao() usuario: Sessao,
-    @Body(CriarVigenciaPipe) dto: CriarVigenciaDiariaDto,
+    @Param('cargoId', new ParseUUIDPipe()) cargoId: string,
+    @Body(ValoresCargoPipe) dto: AtualizarValoresCargoDto,
   ) {
-    return this.service.criarVigencia(usuario.usuarioId, dto);
+    return this.service.atualizarValoresCargo(usuario.usuarioId, cargoId, dto);
   }
 
-  /** RN31 — percentuais de comissão pactuados por contrato */
-  @Get('comissoes')
-  listarComissoes() {
-    return this.service.listarComissoes();
-  }
-
-  @Patch('comissoes/:contratoId')
-  atualizarComissao(
-    @UsuarioDaSessao() usuario: Sessao,
-    @Param('contratoId', new ParseUUIDPipe()) contratoId: string,
-    @Body(AtualizarComissaoPipe) dto: AtualizarComissaoDto,
-  ) {
-    return this.service.atualizarComissao(usuario.usuarioId, contratoId, dto);
-  }
-
-  /** RVTs homologados da quinzena com a decisão de diária de cada um */
+  /** Presença sugerida pelos RVTs homologados e a confirmada, por colaborador */
   @Get('aprovacao')
-  listarParaAprovacao(@Query(PeriodoPipe) periodo: PeriodoQuinzenal) {
-    return this.service.listarParaAprovacao(periodo);
+  listarPresencas(@Query(PeriodoPipe) periodo: PeriodoQuinzenal) {
+    return this.service.listarPresencas(periodo);
   }
 
-  /** Aprova (categoria vigente, RN25) ou glosa (justificativa) em lote */
-  @Post('decisoes')
-  decidir(
+  /** Confirma a presença sugerida ou a corrige com justificativa, em lote */
+  @Post('presencas')
+  confirmarPresencas(
     @UsuarioDaSessao() usuario: Sessao,
-    @Body(DecidirDiariasPipe) dto: DecidirDiariasDto,
+    @Body(ConfirmarPresencasPipe) dto: ConfirmarPresencasDto,
   ) {
-    return this.service.decidir(
+    return this.service.confirmarPresencas(
       { usuarioId: usuario.usuarioId, colaboradorId: usuario.colaboradorId || undefined },
       dto,
     );

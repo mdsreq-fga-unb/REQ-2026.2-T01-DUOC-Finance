@@ -15,6 +15,9 @@ import ReembolsoHistoricoPage from '../pages/ReembolsoHistoricoPage'
 import ReembolsosAdminPage from '../pages/ReembolsosAdminPage'
 import ReembolsoDeliberacaoPage from '../pages/ReembolsoDeliberacaoPage'
 import TrocarSenhaPage from '../pages/TrocarSenhaPage'
+import ContratosPage from '../pages/ContratosPage'
+import AuditoriaPage from '../pages/AuditoriaPage'
+import ConfiguracoesPage from '../pages/ConfiguracoesPage'
 import DiariasAprovacaoPage from '../pages/DiariasAprovacaoPage'
 import FechamentoPage from '../pages/FechamentoPage'
 import PrivateRoute from '../components/auth/PrivateRoute'
@@ -98,6 +101,19 @@ export default function AppRoutes() {
 
           <Route element={<RoleRoute permitidos={PERMISSOES.gestaoAcessos} />}>
             <Route path="acessos" element={<GestaoAcessosPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permitidos={PERMISSOES.auditoria} />}>
+            <Route path="auditoria" element={<AuditoriaPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permitidos={PERMISSOES.configuracoes} />}>
+            <Route path="configuracoes" element={<ConfiguracoesPage />} />
+            <Route path="perfil" element={<ConfiguracoesPage abaInicial="perfil" />} />
+          </Route>
+
+          <Route element={<RoleRoute permitidos={PERMISSOES.contratos} />}>
+            <Route path="contratos" element={<ContratosPage />} />
           </Route>
 
           {/* CAR-03 / RF05 · RF06 · RF21 — prévia, homologação e estorno */}

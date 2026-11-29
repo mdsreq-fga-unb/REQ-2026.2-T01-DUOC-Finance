@@ -1,8 +1,10 @@
--- CAR-03 · Tabela de diárias (RF27), aprovação de diárias, prévia/homologação
--- (RF05/RF06) e estorno (RF21) do fechamento quinzenal. Valores em centavos
--- inteiros (RNF06); trilha em eventos_financeiros (RN17).
--- CreateEnum
-CREATE TYPE "StatusDiaria" AS ENUM ('APROVADA', 'GLOSADA');
+-- CAR-03 · Fechamento quinzenal (RF05, RF06, RF21, RF27).
+-- Regras da cliente (27/11/2026): diarista e PJ = valor_diaria × presença;
+-- CLT = valor_dia_mes × dias úteis − valor_dia_mes × ausências; comissão é um
+-- valor livre por colaborador e quinzena. Valores em centavos inteiros, sem
+-- arredondamento. Trilha em eventos_financeiros (RN17).
+-- Roda depois da alinhamento_der: usa os nomes do DER (usuario, colaborador,
+-- cargo, apontamentos).
 
 -- CreateEnum
 CREATE TYPE "StatusFechamento" AS ENUM ('PREVIA', 'HOMOLOGADO', 'ESTORNADO');
@@ -11,41 +13,37 @@ CREATE TYPE "StatusFechamento" AS ENUM ('PREVIA', 'HOMOLOGADO', 'ESTORNADO');
 CREATE TYPE "TipoItemFechamento" AS ENUM ('DIARIA', 'COMISSAO', 'REEMBOLSO');
 
 -- AlterTable
-ALTER TABLE "contratos_obra" ADD COLUMN     "percentual_comissao" DECIMAL(7,4) NOT NULL DEFAULT 0;
+ALTER TABLE "cargo" ADD COLUMN     "valor_dia_mes_centavos" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "valor_diaria_centavos" INTEGER NOT NULL DEFAULT 0;
 
 -- CreateTable
-CREATE TABLE "tabela_diarias_tecnicas" (
+CREATE TABLE "presencas_quinzenais" (
     "id" TEXT NOT NULL,
-    "categoria" VARCHAR(80) NOT NULL,
-    "valor_centavos" INTEGER NOT NULL,
-    "horas_referencia" DECIMAL(4,2) NOT NULL DEFAULT 8,
-    "vigencia_inicio" DATE NOT NULL,
-    "vigencia_fim" DATE,
-    "criado_por_id" TEXT NOT NULL,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMP(3) NOT NULL,
+    "id_colab" TEXT NOT NULL,
+    "ano" INTEGER NOT NULL,
+    "mes" INTEGER NOT NULL,
+    "quinzena" INTEGER NOT NULL,
+    "dias_sugeridos" INTEGER NOT NULL,
+    "dias" INTEGER NOT NULL,
+    "justificativa" TEXT,
+    "confirmado_por_id" TEXT NOT NULL,
+    "confirmado_em" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT "tabela_diarias_tecnicas_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "presencas_quinzenais_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "diarias_tecnicas" (
+CREATE TABLE "comissoes_quinzenais" (
     "id" TEXT NOT NULL,
-    "rvt_id" TEXT NOT NULL,
-    "colaborador_id" TEXT NOT NULL,
-    "contrato_id" TEXT NOT NULL,
-    "data_jornada" DATE NOT NULL,
-    "tabela_id" TEXT,
-    "status" "StatusDiaria" NOT NULL,
-    "horas_homologadas" DECIMAL(4,2) NOT NULL,
-    "horas_referencia" DECIMAL(4,2),
-    "valor_diaria_centavos" INTEGER,
+    "id_colab" TEXT NOT NULL,
+    "ano" INTEGER NOT NULL,
+    "mes" INTEGER NOT NULL,
+    "quinzena" INTEGER NOT NULL,
     "valor_centavos" INTEGER NOT NULL,
-    "justificativa" TEXT,
-    "decidido_por_id" TEXT NOT NULL,
-    "decidido_em" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "lancado_por_id" TEXT NOT NULL,
+    "lancado_em" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT "diarias_tecnicas_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "comissoes_quinzenais_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -81,9 +79,9 @@ CREATE TABLE "fechamento_itens" (
     "fechamento_id" TEXT NOT NULL,
     "tipo" "TipoItemFechamento" NOT NULL,
     "beneficiario" VARCHAR(254) NOT NULL,
-    "contrato_id" TEXT NOT NULL,
-    "contrato_codigo" VARCHAR(64) NOT NULL,
-    "rvt_id" TEXT,
+    "id_colab" TEXT,
+    "contrato_id" TEXT,
+    "contrato_codigo" VARCHAR(64),
     "reembolso_id" TEXT,
     "referencia" DATE,
     "descricao" VARCHAR(255) NOT NULL,
@@ -108,16 +106,16 @@ CREATE TABLE "eventos_financeiros" (
 );
 
 -- CreateIndex
-CREATE INDEX "tabela_diarias_tecnicas_categoria_vigencia_inicio_idx" ON "tabela_diarias_tecnicas"("categoria", "vigencia_inicio");
+CREATE INDEX "presencas_quinzenais_ano_mes_quinzena_idx" ON "presencas_quinzenais"("ano", "mes", "quinzena");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "diarias_tecnicas_rvt_id_key" ON "diarias_tecnicas"("rvt_id");
+CREATE UNIQUE INDEX "presencas_quinzenais_id_colab_ano_mes_quinzena_key" ON "presencas_quinzenais"("id_colab", "ano", "mes", "quinzena");
 
 -- CreateIndex
-CREATE INDEX "diarias_tecnicas_data_jornada_status_idx" ON "diarias_tecnicas"("data_jornada", "status");
+CREATE INDEX "comissoes_quinzenais_ano_mes_quinzena_idx" ON "comissoes_quinzenais"("ano", "mes", "quinzena");
 
 -- CreateIndex
-CREATE INDEX "diarias_tecnicas_colaborador_id_data_jornada_idx" ON "diarias_tecnicas"("colaborador_id", "data_jornada");
+CREATE UNIQUE INDEX "comissoes_quinzenais_id_colab_ano_mes_quinzena_key" ON "comissoes_quinzenais"("id_colab", "ano", "mes", "quinzena");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "fechamentos_financeiros_codigo_key" ON "fechamentos_financeiros"("codigo");
@@ -135,75 +133,61 @@ CREATE INDEX "fechamento_itens_fechamento_id_tipo_idx" ON "fechamento_itens"("fe
 CREATE INDEX "eventos_financeiros_entidade_entidade_id_ocorrido_em_idx" ON "eventos_financeiros"("entidade", "entidade_id", "ocorrido_em");
 
 -- CreateIndex
-CREATE INDEX "rvts_data_jornada_status_idx" ON "rvts"("data_jornada", "status");
+CREATE INDEX "apontamentos_data_status_idx" ON "apontamentos"("data", "status");
 
 -- AddForeignKey
-ALTER TABLE "tabela_diarias_tecnicas" ADD CONSTRAINT "tabela_diarias_tecnicas_criado_por_id_fkey" FOREIGN KEY ("criado_por_id") REFERENCES "usuarios"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "presencas_quinzenais" ADD CONSTRAINT "presencas_quinzenais_id_colab_fkey" FOREIGN KEY ("id_colab") REFERENCES "colaborador"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "diarias_tecnicas" ADD CONSTRAINT "diarias_tecnicas_rvt_id_fkey" FOREIGN KEY ("rvt_id") REFERENCES "rvts"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "presencas_quinzenais" ADD CONSTRAINT "presencas_quinzenais_confirmado_por_id_fkey" FOREIGN KEY ("confirmado_por_id") REFERENCES "usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "diarias_tecnicas" ADD CONSTRAINT "diarias_tecnicas_contrato_id_fkey" FOREIGN KEY ("contrato_id") REFERENCES "contratos_obra"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "comissoes_quinzenais" ADD CONSTRAINT "comissoes_quinzenais_id_colab_fkey" FOREIGN KEY ("id_colab") REFERENCES "colaborador"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "diarias_tecnicas" ADD CONSTRAINT "diarias_tecnicas_tabela_id_fkey" FOREIGN KEY ("tabela_id") REFERENCES "tabela_diarias_tecnicas"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "comissoes_quinzenais" ADD CONSTRAINT "comissoes_quinzenais_lancado_por_id_fkey" FOREIGN KEY ("lancado_por_id") REFERENCES "usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "diarias_tecnicas" ADD CONSTRAINT "diarias_tecnicas_decidido_por_id_fkey" FOREIGN KEY ("decidido_por_id") REFERENCES "usuarios"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "fechamentos_financeiros" ADD CONSTRAINT "fechamentos_financeiros_gerado_por_id_fkey" FOREIGN KEY ("gerado_por_id") REFERENCES "usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "fechamentos_financeiros" ADD CONSTRAINT "fechamentos_financeiros_gerado_por_id_fkey" FOREIGN KEY ("gerado_por_id") REFERENCES "usuarios"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "fechamentos_financeiros" ADD CONSTRAINT "fechamentos_financeiros_homologado_por_id_fkey" FOREIGN KEY ("homologado_por_id") REFERENCES "usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "fechamentos_financeiros" ADD CONSTRAINT "fechamentos_financeiros_homologado_por_id_fkey" FOREIGN KEY ("homologado_por_id") REFERENCES "usuarios"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "fechamentos_financeiros" ADD CONSTRAINT "fechamentos_financeiros_estornado_por_id_fkey" FOREIGN KEY ("estornado_por_id") REFERENCES "usuarios"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "fechamentos_financeiros" ADD CONSTRAINT "fechamentos_financeiros_estornado_por_id_fkey" FOREIGN KEY ("estornado_por_id") REFERENCES "usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "fechamento_itens" ADD CONSTRAINT "fechamento_itens_fechamento_id_fkey" FOREIGN KEY ("fechamento_id") REFERENCES "fechamentos_financeiros"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "eventos_financeiros" ADD CONSTRAINT "eventos_financeiros_autor_usuario_id_fkey" FOREIGN KEY ("autor_usuario_id") REFERENCES "usuarios"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "eventos_financeiros" ADD CONSTRAINT "eventos_financeiros_autor_usuario_id_fkey" FOREIGN KEY ("autor_usuario_id") REFERENCES "usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 
 -- ---------------------------------------------------------------------------
 -- Integridade de domínio (não expressável no schema Prisma)
 -- ---------------------------------------------------------------------------
 
-ALTER TABLE "contratos_obra"
-  ADD CONSTRAINT "contratos_obra_percentual_comissao_check"
-    CHECK ("percentual_comissao" >= 0 AND "percentual_comissao" <= 100);
+ALTER TABLE "cargo"
+  ADD CONSTRAINT "cargo_valores_check"
+    CHECK ("valor_diaria_centavos" >= 0 AND "valor_dia_mes_centavos" >= 0);
 
-ALTER TABLE "tabela_diarias_tecnicas"
-  ADD CONSTRAINT "tabela_diarias_tecnicas_valor_check"
-    CHECK ("valor_centavos" > 0),
-  ADD CONSTRAINT "tabela_diarias_tecnicas_horas_referencia_check"
-    CHECK ("horas_referencia" > 0 AND "horas_referencia" <= 24),
-  ADD CONSTRAINT "tabela_diarias_tecnicas_vigencia_check"
-    CHECK ("vigencia_fim" IS NULL OR "vigencia_fim" >= "vigencia_inicio"),
-  ADD CONSTRAINT "tabela_diarias_tecnicas_categoria_check"
-    CHECK (length(btrim("categoria")) > 0);
-
--- Diária aprovada carrega a memória de cálculo; glosa exige justificativa
--- e não gera valor a pagar.
-ALTER TABLE "diarias_tecnicas"
-  ADD CONSTRAINT "diarias_tecnicas_aprovada_check"
+-- Presença: até 16 dias numa quinzena; corrigir a sugestão exige justificativa.
+ALTER TABLE "presencas_quinzenais"
+  ADD CONSTRAINT "presencas_quinzenais_periodo_check"
+    CHECK ("quinzena" IN (1, 2) AND "mes" BETWEEN 1 AND 12),
+  ADD CONSTRAINT "presencas_quinzenais_dias_check"
+    CHECK ("dias" BETWEEN 0 AND 16 AND "dias_sugeridos" BETWEEN 0 AND 16),
+  ADD CONSTRAINT "presencas_quinzenais_justificativa_check"
     CHECK (
-      "status" <> 'APROVADA'
-      OR (
-        "tabela_id" IS NOT NULL
-        AND "horas_referencia" > 0
-        AND "valor_diaria_centavos" > 0
-        AND "valor_centavos" >= 0
-      )
-    ),
-  ADD CONSTRAINT "diarias_tecnicas_glosa_check"
-    CHECK (
-      "status" <> 'GLOSADA'
-      OR ("valor_centavos" = 0 AND length(btrim(COALESCE("justificativa", ''))) >= 15)
+      "dias" = "dias_sugeridos"
+      OR length(btrim(COALESCE("justificativa", ''))) >= 15
     );
+
+ALTER TABLE "comissoes_quinzenais"
+  ADD CONSTRAINT "comissoes_quinzenais_periodo_check"
+    CHECK ("quinzena" IN (1, 2) AND "mes" BETWEEN 1 AND 12),
+  ADD CONSTRAINT "comissoes_quinzenais_valor_check"
+    CHECK ("valor_centavos" >= 0);
 
 ALTER TABLE "fechamentos_financeiros"
   ADD CONSTRAINT "fechamentos_financeiros_quinzena_check"
@@ -234,6 +218,16 @@ ALTER TABLE "fechamentos_financeiros"
       )
     );
 
+-- Diária e comissão são por colaborador; reembolso aponta a solicitação.
+ALTER TABLE "fechamento_itens"
+  ADD CONSTRAINT "fechamento_itens_valor_check"
+    CHECK ("valor_centavos" >= 0),
+  ADD CONSTRAINT "fechamento_itens_vinculo_check"
+    CHECK (
+      ("tipo" IN ('DIARIA', 'COMISSAO') AND "id_colab" IS NOT NULL)
+      OR ("tipo" = 'REEMBOLSO' AND "reembolso_id" IS NOT NULL)
+    );
+
 -- Um único lote ativo (prévia ou homologado) por quinzena; os estornados
 -- permanecem preservados no histórico com versões anteriores. Feito por
 -- trigger (e não índice parcial) porque o Prisma não modela índices
@@ -259,10 +253,6 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER "fechamentos_financeiros_quinzena_ativa"
   BEFORE INSERT OR UPDATE OF "status", "ano", "mes", "quinzena" ON "fechamentos_financeiros"
   FOR EACH ROW EXECUTE FUNCTION "fechamentos_financeiros_quinzena_ativa"();
-
-ALTER TABLE "fechamento_itens"
-  ADD CONSTRAINT "fechamento_itens_valor_check"
-    CHECK ("valor_centavos" >= 0);
 
 -- ---------------------------------------------------------------------------
 -- Imutabilidade no próprio banco (RN17 / RF06 / RF21)

@@ -5,6 +5,7 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -16,16 +17,18 @@ import { UsuarioDaSessao } from '../auth/usuario-autenticado.decorator.js';
 import {
   EstornarPipe,
   HomologarPipe,
+  LancarComissaoPipe,
   PeriodoPipe,
   type EstornarFechamentoDto,
   type HomologarFechamentoDto,
+  type LancarComissaoDto,
 } from './dto/fechamento.dto.js';
 import { FechamentoService } from './fechamento.service.js';
 import type { PeriodoQuinzenal } from './periodo-quinzenal.util.js';
 
 type Sessao = UsuarioAutenticado & { usuarioId: string };
 
-/** CAR-03 · RF05 / RF06 / RF21 — exclusivo do ADMIN_FINANCEIRO */
+/** CAR-03 · RF05 / RF06 / RF21 e comissões — exclusivo do ADMIN_FINANCEIRO */
 @Controller('fechamentos')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(Role.ADMIN_FINANCEIRO)
@@ -41,6 +44,18 @@ export class FechamentoController {
   @Get('quinzena')
   consultarQuinzena(@Query(PeriodoPipe) periodo: PeriodoQuinzenal) {
     return this.service.consultarQuinzena(periodo);
+  }
+
+  /** Comissão livre do colaborador na quinzena (valor decidido pelo chefe) */
+  @Put('comissoes')
+  lancarComissao(
+    @UsuarioDaSessao() usuario: Sessao,
+    @Body(LancarComissaoPipe) dto: LancarComissaoDto,
+  ) {
+    return this.service.lancarComissao(
+      { usuarioId: usuario.usuarioId, colaboradorId: usuario.colaboradorId || undefined },
+      dto,
+    );
   }
 
   @Get(':id')

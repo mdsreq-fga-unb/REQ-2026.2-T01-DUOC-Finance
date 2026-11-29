@@ -1,13 +1,12 @@
 import { AuthApi, ErroAuth } from './auth.service'
 import type {
-  ContratoComissao,
-  CriarVigenciaDados,
-  DecidirDiariasDados,
+  CargoValores,
+  ComissaoQuinzena,
   FechamentoDetalhe,
-  FilaDiarias,
+  FilaPresencas,
+  ItemPresenca,
   PainelQuinzena,
   Quinzena,
-  VigenciaDiaria,
 } from '../types/fechamento'
 
 /** CAR-03 — API real (sem modo local): valores financeiros nunca vêm do navegador. */
@@ -40,33 +39,30 @@ function query(ano: number, mes: number, quinzena: Quinzena): string {
 }
 
 export const DiariasApi = {
-  tabela() {
-    return enviar<VigenciaDiaria[]>('/api/diarias/tabela')
+  cargos() {
+    return enviar<CargoValores[]>('/api/diarias/cargos')
   },
-  criarVigencia(dados: CriarVigenciaDados) {
-    return enviar<VigenciaDiaria>('/api/diarias/tabela', json('POST', dados))
+  atualizarValoresCargo(
+    cargoId: string,
+    valores: { valorDiariaCentavos?: number; valorDiaMesCentavos?: number },
+  ) {
+    return enviar<CargoValores>(`/api/diarias/cargos/${encodeURIComponent(cargoId)}`, json('PATCH', valores))
   },
-  comissoes() {
-    return enviar<ContratoComissao[]>('/api/diarias/comissoes')
+  presencas(ano: number, mes: number, quinzena: Quinzena) {
+    return enviar<FilaPresencas>(`/api/diarias/aprovacao?${query(ano, mes, quinzena)}`)
   },
-  atualizarComissao(contratoId: string, percentual: string) {
-    return enviar<ContratoComissao>(
-      `/api/diarias/comissoes/${encodeURIComponent(contratoId)}`,
-      json('PATCH', { percentual }),
-    )
-  },
-  fila(ano: number, mes: number, quinzena: Quinzena) {
-    return enviar<FilaDiarias>(`/api/diarias/aprovacao?${query(ano, mes, quinzena)}`)
-  },
-  decidir(dados: DecidirDiariasDados) {
-    return enviar<{ processados: number; valorTotalCentavos: number }>(
-      '/api/diarias/decisoes',
-      json('POST', dados),
-    )
+  confirmarPresencas(ano: number, mes: number, quinzena: Quinzena, itens: ItemPresenca[]) {
+    return enviar<{ processados: number }>('/api/diarias/presencas', json('POST', { ano, mes, quinzena, itens }))
   },
 }
 
 export const FechamentoApi = {
+  lancarComissao(ano: number, mes: number, quinzena: Quinzena, colaboradorId: string, valorCentavos: number) {
+    return enviar<ComissaoQuinzena>(
+      '/api/fechamentos/comissoes',
+      json('PUT', { ano, mes, quinzena, colaboradorId, valorCentavos }),
+    )
+  },
   quinzena(ano: number, mes: number, quinzena: Quinzena) {
     return enviar<PainelQuinzena>(`/api/fechamentos/quinzena?${query(ano, mes, quinzena)}`)
   },

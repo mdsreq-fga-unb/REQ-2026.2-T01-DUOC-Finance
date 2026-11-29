@@ -17,13 +17,13 @@ const HASH = 'a'.repeat(64);
 const OUTROS_PAPEIS = ['ADMIN_SISTEMA', 'GESTOR_OBRAS', 'TECNICO_CAMPO'];
 
 /** Todas as rotas do módulo: [método, caminho, corpo] */
+const PERIODO = { ano: 2026, mes: 11, quinzena: 1 };
 const ROTAS: [string, string, object?][] = [
-  ['get', '/api/diarias/tabela'],
-  ['post', '/api/diarias/tabela', { categoria: 'Técnico', valorCentavos: 25000, vigenciaInicio: '2026-11-01' }],
-  ['get', '/api/diarias/comissoes'],
-  ['patch', `/api/diarias/comissoes/${ID}`, { percentual: '5' }],
+  ['get', '/api/diarias/cargos'],
+  ['patch', `/api/diarias/cargos/${ID}`, { valorDiariaCentavos: 15000 }],
   ['get', '/api/diarias/aprovacao?ano=2026&mes=11&quinzena=1'],
-  ['post', '/api/diarias/decisoes', { rvtIds: [ID], decisao: 'APROVAR', categoria: 'Técnico' }],
+  ['post', '/api/diarias/presencas', { ...PERIODO, itens: [{ colaboradorId: ID, dias: 4 }] }],
+  ['put', '/api/fechamentos/comissoes', { ...PERIODO, colaboradorId: ID, valorCentavos: 50000 }],
   ['get', '/api/fechamentos'],
   ['get', '/api/fechamentos/quinzena?ano=2026&mes=11&quinzena=1'],
   ['get', `/api/fechamentos/${ID}`],
@@ -37,14 +37,13 @@ describe('Fechamento e diárias (HTTP · RBAC)', () => {
   let papelAtual = 'ADMIN_FINANCEIRO';
   const findSessao = vi.fn();
   const diarias = {
-    listarTabela: vi.fn(),
-    criarVigencia: vi.fn(),
-    listarComissoes: vi.fn(),
-    atualizarComissao: vi.fn(),
-    listarParaAprovacao: vi.fn(),
-    decidir: vi.fn(),
+    listarCargos: vi.fn(),
+    atualizarValoresCargo: vi.fn(),
+    listarPresencas: vi.fn(),
+    confirmarPresencas: vi.fn(),
   };
   const fechamento = {
+    lancarComissao: vi.fn(),
     listar: vi.fn(),
     consultarQuinzena: vi.fn(),
     detalhar: vi.fn(),
@@ -146,17 +145,31 @@ describe('Fechamento e diárias (HTTP · RBAC)', () => {
     expect(fechamento.gerarPrevia).not.toHaveBeenCalled();
   });
 
-  it('recusa valor de diária fracionado (centavos inteiros, RNF06)', async () => {
-    await chamar('post', '/api/diarias/tabela', {
-      categoria: 'Técnico',
-      valorCentavos: 250.5,
-      vigenciaInicio: '2026-11-01',
-    }).expect(400);
-    expect(diarias.criarVigencia).not.toHaveBeenCalled();
+  it('recusa valor do cargo fracionado ou negativo (centavos inteiros)', async () => {
+    await chamar('patch', `/api/diarias/cargos/${ID}`, { valorDiariaCentavos: 150.5 }).expect(400);
+    await chamar('patch', `/api/diarias/cargos/${ID}`, { valorDiaMesCentavos: -1 }).expect(400);
+    await chamar('patch', `/api/diarias/cargos/${ID}`, {}).expect(400);
+    expect(diarias.atualizarValoresCargo).not.toHaveBeenCalled();
   });
 
-  it('exige justificativa na glosa', async () => {
-    await chamar('post', '/api/diarias/decisoes', { rvtIds: [ID], decisao: 'GLOSAR' }).expect(400);
-    expect(diarias.decidir).not.toHaveBeenCalled();
+  it('recusa presença fora de 0 a 16 dias', async () => {
+    await chamar('post', '/api/diarias/presencas', { ...PERIODO, itens: [{ colaboradorId: ID, dias: 17 }] }).expect(400);
+    await chamar('post', '/api/diarias/presencas', { ...PERIODO, itens: [{ colaboradorId: ID, dias: 2.5 }] }).expect(400);
+    await chamar('post', '/api/diarias/presencas', { ...PERIODO, itens: [] }).expect(400);
+    expect(diarias.confirmarPresencas).not.toHaveBeenCalled();
+  });
+
+  it('recusa comissão fracionada ou negativa', async () => {
+    await chamar('put', '/api/fechamentos/comissoes', { ...PERIODO, colaboradorId: ID, valorCentavos: 10.5 }).expect(400);
+    await chamar('put', '/api/fechamentos/comissoes', { ...PERIODO, colaboradorId: ID, valorCentavos: -1 }).expect(400);
+    expect(fechamento.lancarComissao).not.toHaveBeenCalled();
+  });
+
+  it('passa a conta da sessão e o período ao lançar comissão', async () => {
+    await chamar('put', '/api/fechamentos/comissoes', { ...PERIODO, colaboradorId: ID, valorCentavos: 50000 }).expect(200);
+    expect(fechamento.lancarComissao).toHaveBeenCalledWith(
+      { usuarioId: 'admin-1', colaboradorId: undefined },
+      expect.objectContaining({ colaboradorId: ID, valorCentavos: 50000, periodo: expect.objectContaining(PERIODO) }),
+    );
   });
 });

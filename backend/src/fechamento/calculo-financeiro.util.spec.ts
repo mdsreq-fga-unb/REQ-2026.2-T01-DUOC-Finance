@@ -1,246 +1,206 @@
 import {
-  calcularComissao,
+  calcularDiariaColaborador,
   calcularHashItens,
-  calcularValorDiaria,
   consolidarFechamento,
-  decimalParaInteiro,
-  dividirArredondandoBancario,
+  contarDiasUteis,
+  ehDiaUtil,
   formatarCentavos,
-  inteiroParaDecimal,
-  validarPercentual,
-  type DiariaParaConsolidar,
+  somarCentavos,
+  type ColaboradorParaConsolidar,
   type ReembolsoParaConsolidar,
 } from './calculo-financeiro.util.js';
 
-describe('aritmética inteira (RNF06)', () => {
-  it('converte decimais exatos sem ponto flutuante', () => {
-    expect(decimalParaInteiro('7.5', 2)).toBe(750n);
-    expect(decimalParaInteiro(8, 2)).toBe(800n);
-    expect(decimalParaInteiro('0.10', 2)).toBe(10n);
-    expect(decimalParaInteiro({ toString: () => '12.3456' }, 4)).toBe(123456n);
-    expect(inteiroParaDecimal(750n, 2)).toBe('7.50');
-    expect(inteiroParaDecimal(5n, 4)).toBe('0.0005');
+describe('contarDiasUteis', () => {
+  it('conta segunda a sexta da quinzena, sem feriados', () => {
+    // 01/11/2026 é domingo: dias úteis 2–6 e 9–13
+    expect(contarDiasUteis('2026-11-01', '2026-11-15')).toBe(10);
+    // 16 a 30/11/2026: 16–20, 23–27 e 30
+    expect(contarDiasUteis('2026-11-16', '2026-11-30')).toBe(11);
   });
 
-  it('recusa valores com casas além da precisão em vez de arredondar escondido', () => {
-    expect(() => decimalParaInteiro('7.505', 2)).toThrow(RangeError);
-    expect(() => decimalParaInteiro('abc', 2)).toThrow(RangeError);
-    expect(() => decimalParaInteiro('1e3', 2)).toThrow(RangeError);
+  it('identifica fim de semana', () => {
+    expect(ehDiaUtil('2026-11-06')).toBe(true); // sexta
+    expect(ehDiaUtil('2026-11-07')).toBe(false); // sábado
+    expect(ehDiaUtil('2026-11-08')).toBe(false); // domingo
+  });
+});
+
+describe('calcularDiariaColaborador — regras da cliente', () => {
+  it('diarista: valor_diaria × presença', () => {
+    const r = calcularDiariaColaborador({
+      tipoContrato: 'DIARISTA',
+      valorDiariaCentavos: 15_000,
+      valorDiaMesCentavos: 99_999,
+      presenca: 4,
+      diasUteis: 10,
+    });
+    expect(r.valorCentavos).toBe(60_000);
+    expect(r.memoria).toMatchObject({ formula: 'valor_diaria × presença', valorDiariaCentavos: 15_000, presenca: 4 });
   });
 
-  it.each([
-    [125n, 10n, 12n], // 12,5 → par (12)
-    [135n, 10n, 14n], // 13,5 → par (14)
-    [126n, 10n, 13n],
-    [124n, 10n, 12n],
-    [-125n, 10n, -12n],
-    [0n, 7n, 0n],
-  ])('arredonda %s ÷ %s pelo padrão bancário = %s', (n, d, esperado) => {
-    expect(dividirArredondandoBancario(n, d)).toBe(esperado);
+  it('PJ usa a mesma fórmula do diarista', () => {
+    const r = calcularDiariaColaborador({
+      tipoContrato: 'PJ',
+      valorDiariaCentavos: 30_000,
+      valorDiaMesCentavos: 0,
+      presenca: 7,
+      diasUteis: 10,
+    });
+    expect(r.valorCentavos).toBe(210_000);
   });
 
+  it('CLT: valor_dia_mes × dias úteis − valor_dia_mes × ausências', () => {
+    const r = calcularDiariaColaborador({
+      tipoContrato: 'CLT',
+      valorDiariaCentavos: 99_999,
+      valorDiaMesCentavos: 20_000,
+      presenca: 8,
+      diasUteis: 10,
+    });
+    // 20.000 × 10 − 20.000 × 2
+    expect(r.valorCentavos).toBe(160_000);
+    expect(r.memoria).toMatchObject({ diasUteis: 10, presenca: 8, ausencias: 2 });
+  });
+
+  it('CLT sem ausências recebe a quinzena cheia e presença acima dos úteis não gera ausência negativa', () => {
+    const base = { tipoContrato: 'CLT' as const, valorDiariaCentavos: 0, valorDiaMesCentavos: 20_000, diasUteis: 10 };
+    expect(calcularDiariaColaborador({ ...base, presenca: 10 }).valorCentavos).toBe(200_000);
+    const r = calcularDiariaColaborador({ ...base, presenca: 12 });
+    expect(r.valorCentavos).toBe(200_000);
+    expect(r.memoria.ausencias).toBe(0);
+  });
+
+  it('nunca gera fração de centavo (não há arredondamento)', () => {
+    const r = calcularDiariaColaborador({
+      tipoContrato: 'DIARISTA',
+      valorDiariaCentavos: 12_345,
+      valorDiaMesCentavos: 0,
+      presenca: 3,
+      diasUteis: 10,
+    });
+    expect(r.valorCentavos).toBe(37_035);
+    expect(Number.isInteger(r.valorCentavos)).toBe(true);
+  });
+
+  it('recusa entradas fracionadas ou negativas', () => {
+    const base = { tipoContrato: 'DIARISTA' as const, valorDiaMesCentavos: 0, diasUteis: 10 };
+    expect(() => calcularDiariaColaborador({ ...base, valorDiariaCentavos: 100.5, presenca: 1 })).toThrow(RangeError);
+    expect(() => calcularDiariaColaborador({ ...base, valorDiariaCentavos: 100, presenca: -1 })).toThrow(RangeError);
+    expect(() => calcularDiariaColaborador({ ...base, valorDiariaCentavos: 100, presenca: 1.5 })).toThrow(RangeError);
+  });
+});
+
+describe('formatação e soma', () => {
   it('formata centavos em reais', () => {
-    expect(formatarCentavos(9838400)).toBe('R$ 98.384,00');
+    expect(formatarCentavos(123_456_789)).toBe('R$ 1.234.567,89');
     expect(formatarCentavos(5)).toBe('R$ 0,05');
+    expect(formatarCentavos(-25_000)).toBe('-R$ 250,00');
+  });
+
+  it('soma sem perder exatidão', () => {
+    expect(somarCentavos([1, 2, 3])).toBe(6);
+    expect(() => somarCentavos([Number.MAX_SAFE_INTEGER, 1])).toThrow(RangeError);
   });
 });
 
-/**
- * Casos no formato da planilha de diárias da DUOC:
- * valor da diária integral × horas homologadas ÷ jornada de referência.
- */
-describe('calcularValorDiaria (RN25 / RN31)', () => {
-  it.each([
-    // [descrição, valorDiária, horas, referência, valorEsperado, quantidade]
-    ['jornada integral', 25000, '8', '8', 25000, '1.0000'],
-    ['7h30 de 8h (empate ímpar sobe)', 25000, '7.5', '8', 23438, '0.9375'],
-    ['meia jornada com centavo ímpar (empate fica no par)', 25001, '4', '8', 12500, '0.5000'],
-    ['referência fracionada 8h48', 18000, '9', '8.8', 18409, '1.0227'],
-    ['dízima: R$ 333,33 por 6h15', 33333, '6.25', '8', 26041, '0.7812'],
-    ['quarto de hora com empate', 10000, '0.25', '8', 312, '0.0312'],
-    ['hora extra acima da referência', 20000, '12', '8', 30000, '1.5000'],
-    ['zero hora', 25000, '0', '8', 0, '0.0000'],
-  ])('%s', (_d, valorDiariaCentavos, horas, referencia, valor, quantidade) => {
-    expect(
-      calcularValorDiaria({
-        valorDiariaCentavos: valorDiariaCentavos as number,
-        horasHomologadas: horas as string,
-        horasReferencia: referencia as string,
-      }),
-    ).toEqual({ valorCentavos: valor, quantidadeDiarias: quantidade });
-  });
+const CARLINHOS: ColaboradorParaConsolidar = {
+  colaboradorId: 'colab-carlinhos',
+  nome: 'Carlinhos',
+  cargo: 'Pedreiro (Operacional)',
+  tipoContrato: 'DIARISTA',
+  valorDiariaCentavos: 15_000,
+  valorDiaMesCentavos: 0,
+  presenca: 4,
+  presencaConfirmada: true,
+};
 
-  it('aceita o Decimal do Prisma e número com 2 casas', () => {
-    const decimal = { toString: () => '7.50' };
-    expect(
-      calcularValorDiaria({ valorDiariaCentavos: 25000, horasHomologadas: decimal, horasReferencia: 8 })
-        .valorCentavos,
-    ).toBe(23438);
-  });
+const ANA: ColaboradorParaConsolidar = {
+  colaboradorId: 'colab-ana',
+  nome: 'Ana',
+  cargo: 'Técnica (Operacional)',
+  tipoContrato: 'CLT',
+  valorDiariaCentavos: 0,
+  valorDiaMesCentavos: 20_000,
+  presenca: 8,
+  presencaConfirmada: true,
+};
 
-  it('recusa entradas inválidas', () => {
-    const base = { valorDiariaCentavos: 25000, horasHomologadas: '8', horasReferencia: '8' };
-    expect(() => calcularValorDiaria({ ...base, valorDiariaCentavos: 0 })).toThrow(RangeError);
-    expect(() => calcularValorDiaria({ ...base, valorDiariaCentavos: 100.5 })).toThrow(RangeError);
-    expect(() => calcularValorDiaria({ ...base, horasReferencia: '0' })).toThrow(RangeError);
-    expect(() => calcularValorDiaria({ ...base, horasHomologadas: '-1' })).toThrow(RangeError);
-  });
-});
-
-describe('calcularComissao (RN31)', () => {
-  it.each([
-    [25000, '5', 1250],
-    [23438, '2.5', 586], // 585,95
-    [12345, '3.3333', 411], // 411,495885
-    [10050, '5', 502], // 502,5 → par
-    [10150, '5', 508], // 507,5 → par
-    [60938, '5', 3047], // 3.046,90
-    [99999, '0', 0],
-    [99999, '100', 99999],
-  ])('base %s × %s%% = %s centavos', (base, percentual, esperado) => {
-    expect(calcularComissao(base, percentual)).toBe(esperado);
-  });
-
-  it('valida percentual entre 0 e 100 com até 4 casas', () => {
-    expect(validarPercentual('5.25')).toBe('5.2500');
-    expect(() => validarPercentual('100.0001')).toThrow(RangeError);
-    expect(() => validarPercentual('-1')).toThrow(RangeError);
-    expect(() => validarPercentual('1.23456')).toThrow(RangeError);
-  });
-});
-
-function diaria(sobrescritas: Partial<DiariaParaConsolidar>): DiariaParaConsolidar {
-  return {
-    diariaId: 'd',
-    rvtId: 'rvt',
-    colaboradorId: 'colab-a',
-    contratoId: 'ctr-x',
-    contratoCodigo: 'OBR-X',
-    percentualComissao: '5',
-    dataJornada: '2026-11-03',
-    categoria: 'Técnico',
-    horasHomologadas: '8',
-    horasReferencia: '8',
-    valorDiariaCentavos: 25000,
-    valorCentavos: 25000,
-    ...sobrescritas,
-  };
-}
-
-/** Quinzena de referência: 2 colaboradores, 2 contratos, 1 reembolso aprovado */
-const DIARIAS: DiariaParaConsolidar[] = [
-  diaria({ rvtId: 'rvt-1', dataJornada: '2026-11-03' }),
-  diaria({ rvtId: 'rvt-2', dataJornada: '2026-11-04', horasHomologadas: '7.5', valorCentavos: 23438 }),
-  diaria({ rvtId: 'rvt-3', dataJornada: '2026-11-05', horasHomologadas: '4', valorCentavos: 12500 }),
-  diaria({
-    rvtId: 'rvt-4',
-    colaboradorId: 'colab-b',
-    contratoId: 'ctr-y',
-    contratoCodigo: 'OBR-Y',
-    percentualComissao: '0',
-    horasHomologadas: '9',
-    horasReferencia: '8.8',
-    valorDiariaCentavos: 18000,
-    valorCentavos: 18409,
-  }),
-];
-
-const REEMBOLSOS: ReembolsoParaConsolidar[] = [
-  {
-    reembolsoId: 'reb-1',
-    codigo: 'DES-1',
-    solicitante: 'colab-b@duoc.com.br',
-    contratoId: 'ctr-y',
-    contratoCodigo: 'OBR-Y',
-    dataDespesa: '2026-11-06',
-    categoria: 'Combustível',
-    valorAprovadoCentavos: 15990,
-    comprovanteHashSha256: 'a'.repeat(64),
-  },
-  {
-    reembolsoId: 'reb-2',
-    codigo: 'DES-2',
-    solicitante: 'colab-b@duoc.com.br',
-    contratoId: 'ctr-y',
-    contratoCodigo: 'OBR-Y',
-    dataDespesa: '2026-11-07',
-    categoria: 'Hospedagem',
-    valorAprovadoCentavos: null,
-    comprovanteHashSha256: 'b'.repeat(64),
-  },
-];
+const REEMBOLSO: ReembolsoParaConsolidar = {
+  reembolsoId: 'rb-1',
+  codigo: 'DES-0001',
+  solicitante: 'carlinhos@duoc.com.br',
+  contratoId: 'ctr-x',
+  contratoCodigo: 'OBR-X',
+  dataDespesa: '2026-11-04',
+  categoria: 'Material',
+  valorAprovadoCentavos: 15_990,
+  comprovanteHashSha256: 'c'.repeat(64),
+};
 
 describe('consolidarFechamento (RF05)', () => {
-  it('fecha os totais da quinzena de referência ao centavo', () => {
-    const { totais, itens, divergencias } = consolidarFechamento(DIARIAS, REEMBOLSOS);
-
-    expect(divergencias).toEqual([]);
-    expect(totais).toEqual({
-      diariasCentavos: 79347, // 250,00 + 234,38 + 125,00 + 184,09
-      comissoesCentavos: 3047, // 5% sobre 609,38
-      reembolsosCentavos: 15990,
-      geralCentavos: 98384,
-    });
-    expect(itens.map((i) => i.tipo)).toEqual([
-      'DIARIA',
-      'DIARIA',
-      'DIARIA',
-      'DIARIA',
-      'COMISSAO',
-      'REEMBOLSO',
-    ]);
-  });
-
-  it('expõe a memória de cálculo de cada linha', () => {
-    const { itens } = consolidarFechamento(DIARIAS, []);
-    const meiaJornada = itens.find((i) => i.rvtId === 'rvt-2');
-    expect(meiaJornada?.memoria).toMatchObject({
-      horasHomologadas: '7.50',
-      horasReferencia: '8.00',
-      valorDiariaCentavos: 25000,
-      quantidadeDiarias: '0.9375',
-    });
-    const comissao = itens.find((i) => i.tipo === 'COMISSAO');
-    expect(comissao).toMatchObject({
-      beneficiario: 'colab-a',
-      contratoCodigo: 'OBR-X',
-      valorCentavos: 3047,
-      memoria: { baseDiariasCentavos: 60938, percentual: '5.0000', diariasNaBase: 3 },
-    });
-  });
-
-  it('ignora reembolso sem valor aprovado ou sem comprovante (RN08)', () => {
-    const { itens } = consolidarFechamento([], [
-      ...REEMBOLSOS,
-      { ...REEMBOLSOS[0], reembolsoId: 'reb-3', comprovanteHashSha256: null },
-    ]);
-    expect(itens.map((i) => i.reembolsoId)).toEqual(['reb-1']);
-  });
-
-  it('aponta divergência entre o valor gravado e o recálculo', () => {
-    const { divergencias } = consolidarFechamento(
-      [diaria({ rvtId: 'rvt-9', horasHomologadas: '7.5', valorCentavos: 23437 })],
-      [],
+  it('monta diárias por colaborador, comissões lançadas e reembolsos, com totais exatos', () => {
+    const c = consolidarFechamento(
+      [CARLINHOS, ANA],
+      [
+        { colaboradorId: 'colab-marquinho', nome: 'Marquinho', valorCentavos: 50_000 },
+        { colaboradorId: 'colab-carlinhos', nome: 'Carlinhos', valorCentavos: 25_000 },
+      ],
+      [REEMBOLSO],
+      10,
     );
-    expect(divergencias).toHaveLength(1);
-    expect(divergencias[0]).toContain('rvt-9');
+
+    expect(c.itens.map((i) => [i.tipo, i.beneficiario, i.valorCentavos])).toEqual([
+      ['DIARIA', 'Ana', 160_000],
+      ['DIARIA', 'Carlinhos', 60_000],
+      ['COMISSAO', 'Carlinhos', 25_000],
+      ['COMISSAO', 'Marquinho', 50_000],
+      ['REEMBOLSO', 'carlinhos@duoc.com.br', 15_990],
+    ]);
+    expect(c.totais).toEqual({
+      diariasCentavos: 220_000,
+      comissoesCentavos: 75_000,
+      reembolsosCentavos: 15_990,
+      geralCentavos: 310_990,
+    });
   });
 
-  it('gera o mesmo hash independentemente da ordem de leitura', () => {
-    const a = consolidarFechamento(DIARIAS, REEMBOLSOS);
-    const b = consolidarFechamento([...DIARIAS].reverse(), [...REEMBOLSOS].reverse());
-    expect(a.hashItens).toMatch(/^[0-9a-f]{64}$/);
-    expect(b.hashItens).toBe(a.hashItens);
-    expect(calcularHashItens(a.itens)).toBe(a.hashItens);
+  it('congela na memória os valores do cargo usados', () => {
+    const [item] = consolidarFechamento([CARLINHOS], [], [], 10).itens;
+    expect(item.memoria).toMatchObject({
+      tipoContrato: 'DIARISTA',
+      valorDiariaCentavos: 15_000,
+      presenca: 4,
+      cargo: 'Pedreiro (Operacional)',
+      presencaConfirmada: true,
+    });
+    expect(item.colaboradorId).toBe('colab-carlinhos');
   });
 
-  it('muda o hash quando qualquer valor muda', () => {
-    const a = consolidarFechamento(DIARIAS, REEMBOLSOS);
-    const b = consolidarFechamento(DIARIAS, [{ ...REEMBOLSOS[0], valorAprovadoCentavos: 15991 }]);
-    expect(b.hashItens).not.toBe(a.hashItens);
+  it('omite presença zero, comissão zero e reembolso sem comprovante (RN08)', () => {
+    const c = consolidarFechamento(
+      [{ ...CARLINHOS, presenca: 0 }],
+      [{ colaboradorId: 'colab-x', nome: 'X', valorCentavos: 0 }],
+      [{ ...REEMBOLSO, comprovanteHashSha256: null }, { ...REEMBOLSO, reembolsoId: 'rb-2', valorAprovadoCentavos: null }],
+      10,
+    );
+    expect(c.itens).toEqual([]);
+    expect(c.totais.geralCentavos).toBe(0);
   });
 
-  it('retorna lote vazio zerado', () => {
-    expect(consolidarFechamento([], []).totais.geralCentavos).toBe(0);
+  it('gera o mesmo hash independentemente da ordem de entrada', () => {
+    const a = consolidarFechamento([CARLINHOS, ANA], [], [REEMBOLSO], 10);
+    const b = consolidarFechamento([ANA, CARLINHOS], [], [REEMBOLSO], 10);
+    expect(a.hashItens).toBe(b.hashItens);
+    expect(a.hashItens).toBe(calcularHashItens(a.itens));
+  });
+
+  it('muda o hash quando a presença, o valor do cargo ou a comissão mudam', () => {
+    const base = consolidarFechamento([CARLINHOS], [], [], 10).hashItens;
+    expect(consolidarFechamento([{ ...CARLINHOS, presenca: 5 }], [], [], 10).hashItens).not.toBe(base);
+    expect(consolidarFechamento([{ ...CARLINHOS, valorDiariaCentavos: 16_000 }], [], [], 10).hashItens).not.toBe(base);
+    expect(
+      consolidarFechamento([CARLINHOS], [{ colaboradorId: 'colab-carlinhos', nome: 'Carlinhos', valorCentavos: 1 }], [], 10)
+        .hashItens,
+    ).not.toBe(base);
   });
 });

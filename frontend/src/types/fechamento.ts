@@ -1,4 +1,4 @@
-/** CAR-03 · Contratos da API de diárias e fechamento (RF05, RF06, RF21, RF27) */
+/** CAR-03 · Contratos da API de presença, valores por cargo e fechamento (RF05, RF06, RF21, RF27) */
 
 export type Quinzena = 1 | 2
 
@@ -10,74 +10,75 @@ export interface PeriodoQuinzenal {
   fim: string
 }
 
-export interface VigenciaDiaria {
+export type TipoContrato = 'CLT' | 'DIARISTA' | 'PJ'
+
+/** valor_diaria (diarista/PJ) e valor_dia_mes (CLT) do cargo, em centavos */
+export interface CargoValores {
   id: string
-  categoria: string
-  valorCentavos: number
-  horasReferencia: number
-  vigenciaInicio: string
-  vigenciaFim: string | null
-  vigenteHoje: boolean
-  criadoPor: string
-  createdAt: string
+  funcao: string
+  setor: string
+  valorDiariaCentavos: number
+  valorDiaMesCentavos: number
+  colaboradoresAtivos: number
 }
 
-export interface CriarVigenciaDados {
-  categoria: string
-  valorCentavos: number
-  horasReferencia: string
-  vigenciaInicio: string
-  vigenciaFim?: string
-}
-
-export interface ContratoComissao {
-  id: string
-  codigo: string
-  nome: string
-  status: string
-  percentualComissao: string
-}
-
-export type StatusDiaria = 'APROVADA' | 'GLOSADA'
-
-export interface DiariaDecidida {
-  status: StatusDiaria
-  categoria: string | null
-  horasReferencia: number | null
-  valorDiariaCentavos: number | null
-  quantidadeDiarias: string | null
-  valorCentavos: number
+export interface PresencaRegistrada {
+  dias: number
+  diasSugeridos: number
   justificativa: string | null
-  decididoPor: string
-  decididoEm: string
+  confirmadoPor: string
+  confirmadoEm: string
 }
 
-export interface RvtDiaria {
-  rvtId: string
+export interface ColaboradorApurado {
   colaboradorId: string
-  contrato: { id: string; codigo: string; nome: string }
-  dataJornada: string
-  horasHomologadas: number
-  escopoExecutado: string
-  diaria: DiariaDecidida | null
+  nome: string
+  tipoContrato: TipoContrato
+  cargo: Omit<CargoValores, 'colaboradoresAtivos'>
+  datasRvt: string[]
+  diasRvt: number
+  diasRvtUteis: number
+  presencaSugerida: number
+  presenca: PresencaRegistrada | null
+  presencaDesatualizada: boolean
+  presencaUsada: number
+  semValorNoCargo: boolean
+  calculo: { valorCentavos: number; memoria: Record<string, string | number> }
 }
 
 export type StatusFechamento = 'PREVIA' | 'HOMOLOGADO' | 'ESTORNADO'
 
-export interface FilaDiarias {
-  periodo: PeriodoQuinzenal
-  fechamento: { id: string; codigo: string; status: StatusFechamento } | null
-  bloqueado: boolean
+export interface Pendencias {
   rvtsAguardandoGestor: number
-  apontamentos: RvtDiaria[]
-  categorias: VigenciaDiaria[]
+  presencasSemConfirmacao: number
+  rvtsSemColaborador: number
+  cargosSemValor: number
+  reembolsosPendentes: number
+  total: number
 }
 
-export interface DecidirDiariasDados {
-  rvtIds: string[]
-  decisao: 'APROVAR' | 'GLOSAR'
-  categoria?: string
+export interface FilaPresencas {
+  periodo: PeriodoQuinzenal
+  diasUteis: number
+  fechamento: { id: string; codigo: string; status: StatusFechamento } | null
+  bloqueado: boolean
+  pendencias: Pendencias
+  colaboradores: ColaboradorApurado[]
+}
+
+export interface ItemPresenca {
+  colaboradorId: string
+  dias: number
   justificativa?: string
+}
+
+export interface ComissaoQuinzena {
+  colaboradorId: string
+  nome: string
+  cargo: string
+  valorCentavos: number
+  lancadoPor: string | null
+  lancadoEm: string | null
 }
 
 export type TipoItemFechamento = 'DIARIA' | 'COMISSAO' | 'REEMBOLSO'
@@ -86,21 +87,19 @@ export interface ItemFechamento {
   id: string
   tipo: TipoItemFechamento
   beneficiario: string
-  contratoId: string
-  contratoCodigo: string
-  rvtId: string | null
+  colaboradorId: string | null
+  contratoId: string | null
+  contratoCodigo: string | null
   reembolsoId: string | null
   referencia: string | null
   descricao: string
-  memoria: Record<string, string | number>
+  memoria: Record<string, string | number | boolean>
   valorCentavos: number
 }
 
 export interface ResumoBeneficiario {
   beneficiario: string
-  diarias: number
-  horasHomologadas: string
-  quantidadeDiarias: string
+  presenca: number
   diariasCentavos: number
   comissoesCentavos: number
   reembolsosCentavos: number
@@ -149,18 +148,13 @@ export interface FechamentoDetalhe extends FechamentoResumo {
   eventos: EventoFechamento[]
 }
 
-export interface Pendencias {
-  rvtsAguardandoGestor: number
-  diariasSemDecisao: number
-  reembolsosPendentes: number
-  total: number
-}
-
 export interface PainelQuinzena {
   periodo: PeriodoQuinzenal
   rotulo: string
   encerrada: boolean
+  diasUteis: number
   pendencias: Pendencias
+  comissoes: ComissaoQuinzena[]
   ativo: FechamentoDetalhe | null
   historico: FechamentoResumo[]
 }

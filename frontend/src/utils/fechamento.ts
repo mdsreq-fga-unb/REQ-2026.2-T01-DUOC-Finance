@@ -1,12 +1,13 @@
 import type { PeriodoQuinzenal, Quinzena } from '../types/fechamento'
 
-/** RF21 — mesma régua do backend para estorno e glosa */
+/** RF21 — mesma régua do backend para estorno e correção de presença */
 export const JUSTIFICATIVA_MIN_CARACTERES = 15
 export const JUSTIFICATIVA_MAX_CARACTERES = 2000
 
 /**
- * Formata centavos inteiros em reais sem passar por ponto flutuante
- * (RNF06): 2343800 → "R$ 23.438,00".
+ * Formata centavos inteiros em reais sem passar por ponto flutuante:
+ * 2343800 → "R$ 23.438,00". Não há arredondamento: os valores já chegam
+ * em centavos inteiros.
  */
 export function formatarCentavos(centavos: number): string {
   const negativo = centavos < 0
@@ -26,31 +27,6 @@ export function reaisParaCentavos(texto: string): number | null {
   const [inteiro, fracao = ''] = limpo.replace(/\./g, '').split(',')
   const centavos = Number(inteiro) * 100 + Number(fracao.padEnd(2, '0'))
   return Number.isSafeInteger(centavos) ? centavos : null
-}
-
-/** "5.2500" → "5,25%" */
-export function formatarPercentual(percentual: string): string {
-  const [inteiro, fracao = ''] = percentual.split('.')
-  const casas = fracao.replace(/0+$/, '')
-  return `${inteiro}${casas ? `,${casas}` : ''}%`
-}
-
-/** "5,25" → "5.25"; null se não for número entre 0 e 100 com até 4 casas */
-export function normalizarPercentual(texto: string): string | null {
-  const limpo = texto.replace('%', '').trim().replace(',', '.')
-  if (!/^\d{1,3}(\.\d{1,4})?$/.test(limpo)) return null
-  return Number(limpo) <= 100 ? limpo : null
-}
-
-/** "7.50" → "7,5 h" */
-export function formatarHorasDecimal(horas: string | number): string {
-  const n = typeof horas === 'number' ? horas : Number(horas)
-  return `${n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} h`
-}
-
-/** "0.9375" → "0,9375" */
-export function formatarQuantidade(quantidade: string): string {
-  return quantidade.replace('.', ',')
 }
 
 export function formatarDataIso(data: string): string {
@@ -113,22 +89,6 @@ export function rotuloQuinzena(p: PeriodoQuinzenal): string {
   return `${p.quinzena}ª quinzena de ${MESES[p.mes - 1]}/${p.ano} · ${formatarDataIso(p.inicio)} a ${formatarDataIso(p.fim)}`
 }
 
-/** A vigência cobre a data? (datas ISO comparáveis como texto) */
-export function vigenciaCobre(v: { vigenciaInicio: string; vigenciaFim: string | null }, data: string): boolean {
-  return v.vigenciaInicio <= data && (v.vigenciaFim === null || data <= v.vigenciaFim)
-}
-
-/** Categorias com valor vigente em TODAS as datas informadas (RN25) */
-export function categoriasAplicaveis(
-  vigencias: readonly { categoria: string; vigenciaInicio: string; vigenciaFim: string | null }[],
-  datas: readonly string[],
-): string[] {
-  const categorias = [...new Set(vigencias.map((v) => v.categoria))]
-  return categorias
-    .filter((c) => datas.every((d) => vigencias.some((v) => v.categoria === c && vigenciaCobre(v, d))))
-    .sort((a, b) => a.localeCompare(b))
-}
-
 export const NOME_ACAO: Record<string, string> = {
   PREVIA_GERADA: 'Prévia gerada',
   PREVIA_ATUALIZADA: 'Prévia atualizada',
@@ -136,24 +96,29 @@ export const NOME_ACAO: Record<string, string> = {
   ESTORNADO: 'Fechamento estornado',
 }
 
-/** Memória de cálculo legível de uma linha do lote */
+export const NOME_TIPO_CONTRATO: Record<string, string> = {
+  CLT: 'CLT',
+  DIARISTA: 'Diarista',
+  PJ: 'Prestador (PJ)',
+}
+
+/** Memória de cálculo legível de uma linha do lote (regras da cliente) */
 export function descreverMemoria(item: {
   tipo: 'DIARIA' | 'COMISSAO' | 'REEMBOLSO'
-  memoria: Record<string, string | number>
+  memoria: Record<string, string | number | boolean>
 }): string {
   const m = item.memoria
   if (item.tipo === 'DIARIA') {
-    return (
-      `${formatarCentavos(Number(m.valorDiariaCentavos))} × ${formatarHorasDecimal(String(m.horasHomologadas))}` +
-      ` ÷ ${formatarHorasDecimal(String(m.horasReferencia))} = ${formatarQuantidade(String(m.quantidadeDiarias))} diária`
-    )
+    if (m.tipoContrato === 'CLT') {
+      const valor = formatarCentavos(Number(m.valorDiaMesCentavos))
+      return (
+        `${valor} × ${m.diasUteis} dias úteis − ${valor} × ${m.ausencias} ausência` +
+        `${Number(m.ausencias) === 1 ? '' : 's'} (presença ${m.presenca})`
+      )
+    }
+    return `${formatarCentavos(Number(m.valorDiariaCentavos))} × ${m.presenca} dia${Number(m.presenca) === 1 ? '' : 's'} de presença`
   }
-  if (item.tipo === 'COMISSAO') {
-    return (
-      `${formatarPercentual(String(m.percentual))} × ${formatarCentavos(Number(m.baseDiariasCentavos))}` +
-      ` (${m.diariasNaBase} diária${Number(m.diariasNaBase) === 1 ? '' : 's'})`
-    )
-  }
+  if (item.tipo === 'COMISSAO') return 'Valor lançado pelo Administrador Financeiro'
   return `${m.codigo} · ${m.categoria} · comprovante ${String(m.comprovanteSha256).slice(0, 8)}`
 }
 

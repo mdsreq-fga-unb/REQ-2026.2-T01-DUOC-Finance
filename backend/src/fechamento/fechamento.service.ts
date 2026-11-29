@@ -1,27 +1,26 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import {
-  Prisma,
-  StatusDiaria,
-  StatusFechamento,
-  StatusReembolso,
-  StatusRvt,
-  TipoItemFechamento,
-} from '../generated/prisma/client.js';
+import { Prisma, StatusFechamento, TipoItemFechamento } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
-  consolidarFechamento,
-  decimalParaInteiro,
-  inteiroParaDecimal,
-  somarCentavos,
-  type Consolidacao,
-} from './calculo-financeiro.util.js';
-import type { EstornarFechamentoDto, HomologarFechamentoDto } from './dto/fechamento.dto.js';
+  apurarQuinzena,
+  entradasDoLote,
+  type ComissaoApurada,
+  type Pendencias,
+} from './apuracao-quinzena.js';
+import { consolidarFechamento, somarCentavos, type Consolidacao } from './calculo-financeiro.util.js';
+import type {
+  EstornarFechamentoDto,
+  HomologarFechamentoDto,
+  LancarComissaoDto,
+} from './dto/fechamento.dto.js';
 import { ACAO, ENTIDADE } from './fechamento.constants.js';
+import { garantirPeriodoAberto } from './periodo-fechado.util.js';
 import {
   codigoFechamento,
   dataIso,
@@ -37,23 +36,15 @@ import { emTransacaoSerializavel } from './transacao.util.js';
 type Tx = Prisma.TransactionClient;
 type Cliente = Tx | PrismaService;
 
-export interface Pendencias {
-  /** RVTs aguardando o Gestor de Obras (RF32) */
-  rvtsAguardandoGestor: number;
-  /** RVTs homologados sem decisão de diária */
-  diariasSemDecisao: number;
-  /** Reembolsos aguardando deliberação (RF08) */
-  reembolsosPendentes: number;
-  total: number;
-}
+export type { Pendencias } from './apuracao-quinzena.js';
 
 export interface ItemFechamentoResposta {
   id: string;
   tipo: TipoItemFechamento;
   beneficiario: string;
-  contratoId: string;
-  contratoCodigo: string;
-  rvtId: string | null;
+  colaboradorId: string | null;
+  contratoId: string | null;
+  contratoCodigo: string | null;
   reembolsoId: string | null;
   referencia: string | null;
   descricao: string;
@@ -63,9 +54,8 @@ export interface ItemFechamentoResposta {
 
 export interface ResumoBeneficiario {
   beneficiario: string;
-  diarias: number;
-  horasHomologadas: string;
-  quantidadeDiarias: string;
+  /** Dias de presença usados nas diárias */
+  presenca: number;
   diariasCentavos: number;
   comissoesCentavos: number;
   reembolsosCentavos: number;
@@ -116,7 +106,11 @@ export interface QuinzenaResposta {
   periodo: PeriodoQuinzenal;
   rotulo: string;
   encerrada: boolean;
+  /** Dias úteis (seg–sex) usados no cálculo do CLT */
+  diasUteis: number;
   pendencias: Pendencias;
+  /** Comissão lançada por colaborador (ativos e quem já tem lançamento) */
+  comissoes: ComissaoApurada[];
   ativo: FechamentoDetalhe | null;
   /** Lotes estornados preservados (RF21) */
   historico: FechamentoResumo[];
@@ -137,6 +131,19 @@ type FechamentoComAutores = Prisma.FechamentoFinanceiroGetPayload<{ include: typ
 type FechamentoCompleto = Prisma.FechamentoFinanceiroGetPayload<{ include: typeof INCLUDE_DETALHE }>;
 
 const ORDEM_TIPO: Record<TipoItemFechamento, number> = { DIARIA: 0, COMISSAO: 1, REEMBOLSO: 2 };
+
+/** Texto legível das pendências que bloqueiam a homologação */
+export function descreverPendencias(p: Pendencias): string {
+  return [
+    p.rvtsAguardandoGestor && `${p.rvtsAguardandoGestor} RVT(s) aguardando o gestor`,
+    p.presencasSemConfirmacao && `${p.presencasSemConfirmacao} presença(s) sem confirmação`,
+    p.rvtsSemColaborador && `${p.rvtsSemColaborador} RVT(s) de conta sem colaborador cadastrado`,
+    p.cargosSemValor && `${p.cargosSemValor} colaborador(es) com cargo sem valor de diária`,
+    p.reembolsosPendentes && `${p.reembolsosPendentes} reembolso(s) sem deliberação`,
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
 
 function periodoDoLote(f: { ano: number; mes: number; quinzena: number }): PeriodoQuinzenal {
   return periodoQuinzenal(f.ano, f.mes, f.quinzena as Quinzena);
@@ -170,27 +177,20 @@ function mapearResumo(f: FechamentoComAutores): FechamentoResumo {
   };
 }
 
-/** Memória por pessoa: horas, frações de diária e totais exatos */
+/** Totais exatos por pessoa, com a presença usada nas diárias */
 export function resumirPorBeneficiario(
   itens: readonly Pick<ItemFechamentoResposta, 'tipo' | 'beneficiario' | 'memoria' | 'valorCentavos'>[],
 ): ResumoBeneficiario[] {
-  const grupos = new Map<
-    string,
-    { diarias: number; centiHoras: bigint; quantidade: bigint; valores: Record<TipoItemFechamento, number[]> }
-  >();
+  const grupos = new Map<string, { presenca: number; valores: Record<TipoItemFechamento, number[]> }>();
   for (const item of itens) {
     const g = grupos.get(item.beneficiario) ?? {
-      diarias: 0,
-      centiHoras: 0n,
-      quantidade: 0n,
+      presenca: 0,
       valores: { DIARIA: [], COMISSAO: [], REEMBOLSO: [] },
     };
     g.valores[item.tipo].push(item.valorCentavos);
     if (item.tipo === 'DIARIA') {
-      const memoria = item.memoria as Record<string, string>;
-      g.diarias += 1;
-      g.centiHoras += decimalParaInteiro(memoria.horasHomologadas, 2);
-      g.quantidade += decimalParaInteiro(memoria.quantidadeDiarias, 4);
+      const memoria = item.memoria as Record<string, unknown>;
+      g.presenca += Number(memoria.presenca ?? 0);
     }
     grupos.set(item.beneficiario, g);
   }
@@ -201,9 +201,7 @@ export function resumirPorBeneficiario(
       const reembolsosCentavos = somarCentavos(g.valores.REEMBOLSO);
       return {
         beneficiario,
-        diarias: g.diarias,
-        horasHomologadas: inteiroParaDecimal(g.centiHoras, 2),
-        quantidadeDiarias: inteiroParaDecimal(g.quantidade, 4),
+        presenca: g.presenca,
         diariasCentavos,
         comissoesCentavos,
         reembolsosCentavos,
@@ -237,29 +235,31 @@ export class FechamentoService {
 
   /** Painel da quinzena: lote ativo, pendências e versões estornadas */
   async consultarQuinzena(periodo: PeriodoQuinzenal): Promise<QuinzenaResposta> {
-    const [lotes, pendencias] = await Promise.all([
+    const [lotes, apuracao] = await Promise.all([
       this.prisma.fechamentoFinanceiro.findMany({
         where: { ano: periodo.ano, mes: periodo.mes, quinzena: periodo.quinzena },
         include: INCLUDE_DETALHE,
         orderBy: { versao: 'desc' },
       }),
-      this.contarPendencias(this.prisma, periodo),
+      apurarQuinzena(this.prisma, periodo),
     ]);
     const ativo = lotes.find((l) => l.status !== StatusFechamento.ESTORNADO);
     return {
       periodo,
       rotulo: rotuloPeriodo(periodo),
       encerrada: quinzenaEncerrada(periodo),
-      pendencias,
+      diasUteis: apuracao.diasUteis,
+      pendencias: apuracao.pendencias,
+      comissoes: apuracao.comissoes,
       ativo: ativo ? await this.mapearDetalhe(this.prisma, ativo) : null,
       historico: lotes.filter((l) => l.status === StatusFechamento.ESTORNADO).map(mapearResumo),
     };
   }
 
   /**
-   * RF05 — gera (ou atualiza) a prévia da quinzena só com RVTs homologados
-   * (RN05) cujas diárias foram aprovadas, comissões do contrato (RN31) e
-   * reembolsos aprovados com comprovante (RN08).
+   * RF05 — gera (ou atualiza) a prévia da quinzena: diárias pela presença
+   * (sugerida pelos RVTs homologados, RN05, ou confirmada) e valores do
+   * cargo, comissões lançadas e reembolsos aprovados com comprovante (RN08).
    */
   async gerarPrevia(usuarioId: string, periodo: PeriodoQuinzenal): Promise<FechamentoDetalhe> {
     const id = await emTransacaoSerializavel(this.prisma, async (tx) => {
@@ -278,13 +278,13 @@ export class FechamentoService {
         );
       }
 
-      const consolidacao = await this.consolidar(tx, periodo);
+      const { consolidacao } = await this.consolidar(tx, periodo);
       const itens = consolidacao.itens.map((i) => ({
         tipo: i.tipo,
-        beneficiario: i.beneficiario,
+        beneficiario: i.beneficiario.slice(0, 254),
+        colaboradorId: i.colaboradorId,
         contratoId: i.contratoId,
         contratoCodigo: i.contratoCodigo,
-        rvtId: i.rvtId,
         reembolsoId: i.reembolsoId,
         referencia: i.referencia ? dataUtc(i.referencia) : null,
         descricao: i.descricao.slice(0, 255),
@@ -355,7 +355,7 @@ export class FechamentoService {
   /**
    * RF06 — homologa exatamente a prévia conferida: recalcula o lote na
    * mesma transação e recusa se algo mudou desde a prévia. Depois disso, o
-   * período fica travado para RVTs, diárias e reembolsos.
+   * período fica travado para RVTs, presenças, comissões e reembolsos.
    */
   async homologar(
     usuarioId: string,
@@ -379,22 +379,14 @@ export class FechamentoService {
         );
       }
 
-      const pendencias = await this.contarPendencias(tx, periodo);
+      const { consolidacao, pendencias } = await this.consolidar(tx, periodo);
       if (pendencias.total > 0) {
         throw new UnprocessableEntityException(
-          'Há pendências na quinzena: ' +
-            [
-              pendencias.rvtsAguardandoGestor && `${pendencias.rvtsAguardandoGestor} RVT(s) aguardando o gestor`,
-              pendencias.diariasSemDecisao && `${pendencias.diariasSemDecisao} diária(s) sem aprovação`,
-              pendencias.reembolsosPendentes && `${pendencias.reembolsosPendentes} reembolso(s) sem deliberação`,
-            ]
-              .filter(Boolean)
-              .join(', ') +
+          'Há pendências na quinzena: ' + descreverPendencias(pendencias) +
             '. Resolva-as e gere a prévia novamente.',
         );
       }
 
-      const consolidacao = await this.consolidar(tx, periodo);
       if (dto.hashItens !== lote.hashItens || consolidacao.hashItens !== lote.hashItens) {
         throw new ConflictException(
           'A prévia está desatualizada: os dados da quinzena mudaram desde a conferência. Gere a prévia novamente.',
@@ -447,90 +439,72 @@ export class FechamentoService {
 
   // -------------------------------------------------------------------------
 
-  private async contarPendencias(cliente: Cliente, periodo: PeriodoQuinzenal): Promise<Pendencias> {
-    const intervalo = { gte: dataUtc(periodo.inicio), lte: dataUtc(periodo.fim) };
-    const [rvtsAguardandoGestor, diariasSemDecisao, reembolsosPendentes] = await Promise.all([
-      cliente.rvt.count({ where: { status: StatusRvt.PENDENTE, dataJornada: intervalo } }),
-      cliente.rvt.count({
-        where: { status: StatusRvt.HOMOLOGADO, dataJornada: intervalo, diaria: { is: null } },
-      }),
-      cliente.solicitacaoReembolso.count({
-        where: { status: StatusReembolso.PENDENTE, dataDespesa: intervalo },
-      }),
-    ]);
-    return {
-      rvtsAguardandoGestor,
-      diariasSemDecisao,
-      reembolsosPendentes,
-      total: rvtsAguardandoGestor + diariasSemDecisao + reembolsosPendentes,
-    };
+  /** Comissão livre por colaborador e quinzena (só armazenada, sem regra) */
+  async lancarComissao(
+    operador: { usuarioId: string; colaboradorId?: string },
+    dto: LancarComissaoDto,
+  ): Promise<ComissaoApurada> {
+    const { periodo } = dto;
+    await emTransacaoSerializavel(this.prisma, async (tx) => {
+      await garantirPeriodoAberto(tx, dataUtc(periodo.inicio), 'A comissão');
+      // RN16 — segregação de funções: ninguém lança a própria comissão
+      if (operador.colaboradorId && operador.colaboradorId === dto.colaboradorId) {
+        throw new ForbiddenException('Você não pode lançar a sua própria comissão (RN16).');
+      }
+      const colaborador = await tx.colaborador.findUnique({
+        where: { id: dto.colaboradorId },
+        select: { id: true },
+      });
+      if (!colaborador) throw new NotFoundException('Colaborador não encontrado.');
+
+      const chave = {
+        colaboradorId: dto.colaboradorId,
+        ano: periodo.ano,
+        mes: periodo.mes,
+        quinzena: periodo.quinzena,
+      };
+      const anterior = await tx.comissaoQuinzenal.findUnique({
+        where: { colaboradorId_ano_mes_quinzena: chave },
+        select: { valorCentavos: true },
+      });
+      const dados = { valorCentavos: dto.valorCentavos, lancadoPorId: operador.usuarioId, lancadoEm: new Date() };
+      await tx.comissaoQuinzenal.upsert({
+        where: { colaboradorId_ano_mes_quinzena: chave },
+        create: { ...chave, ...dados },
+        update: dados,
+      });
+      await tx.eventoFinanceiro.create({
+        data: {
+          entidade: ENTIDADE.COMISSAO,
+          entidadeId: dto.colaboradorId,
+          acao: ACAO.COMISSAO_LANCADA,
+          autorUsuarioId: operador.usuarioId,
+          dados: {
+            ano: periodo.ano,
+            mes: periodo.mes,
+            quinzena: periodo.quinzena,
+            de: anterior?.valorCentavos ?? null,
+            para: dto.valorCentavos,
+          },
+        },
+      });
+    });
+    const apuracao = await apurarQuinzena(this.prisma, periodo);
+    return apuracao.comissoes.find((c) => c.colaboradorId === dto.colaboradorId)!;
   }
 
-  private async consolidar(tx: Tx, periodo: PeriodoQuinzenal): Promise<Consolidacao> {
-    const intervalo = { gte: dataUtc(periodo.inicio), lte: dataUtc(periodo.fim) };
-    const [diarias, reembolsos] = await Promise.all([
-      tx.diariaTecnica.findMany({
-        where: {
-          status: StatusDiaria.APROVADA,
-          dataJornada: intervalo,
-          rvt: { status: StatusRvt.HOMOLOGADO },
-        },
-        include: {
-          contrato: { select: { codigo: true, percentualComissao: true } },
-          tabela: { select: { categoria: true } },
-        },
-      }),
-      tx.solicitacaoReembolso.findMany({
-        where: { status: StatusReembolso.APROVADO, dataDespesa: intervalo },
-        include: {
-          contrato: { select: { codigo: true } },
-          solicitante: { select: { email: true } },
-        },
-      }),
-    ]);
+  // -------------------------------------------------------------------------
 
-    const consolidacao = consolidarFechamento(
-      diarias.map((d) => {
-        if (d.horasReferencia === null || d.valorDiariaCentavos === null || !d.tabela) {
-          throw new UnprocessableEntityException(`Diária aprovada do RVT ${d.rvtId} sem memória de cálculo.`);
-        }
-        return {
-          diariaId: d.id,
-          rvtId: d.rvtId,
-          colaboradorId: d.colaboradorId,
-          contratoId: d.contratoId,
-          contratoCodigo: d.contrato.codigo,
-          percentualComissao: d.contrato.percentualComissao,
-          dataJornada: dataIso(d.dataJornada),
-          categoria: d.tabela.categoria,
-          horasHomologadas: d.horasHomologadas,
-          horasReferencia: d.horasReferencia,
-          valorDiariaCentavos: d.valorDiariaCentavos,
-          valorCentavos: d.valorCentavos,
-        };
-      }),
-      reembolsos.map((r) => ({
-        reembolsoId: r.id,
-        codigo: r.codigo,
-        solicitante: r.solicitante.email,
-        contratoId: r.contratoId,
-        contratoCodigo: r.contrato.codigo,
-        dataDespesa: dataIso(r.dataDespesa),
-        categoria: r.categoria,
-        valorAprovadoCentavos: r.valorAprovadoCentavos,
-        comprovanteHashSha256: r.comprovanteHashSha256,
-      })),
-    );
-
-    // RNF06 — verificação aritmética: o valor gravado na aprovação deve
-    // bater com o recálculo; divergência bloqueia prévia e homologação.
-    if (consolidacao.divergencias.length > 0) {
-      throw new UnprocessableEntityException([
-        'Divergência aritmética encontrada; reaprove as diárias indicadas.',
-        ...consolidacao.divergencias,
-      ]);
-    }
-    return consolidacao;
+  private async consolidar(
+    tx: Tx,
+    periodo: PeriodoQuinzenal,
+  ): Promise<{ consolidacao: Consolidacao; pendencias: Pendencias }> {
+    const apuracao = await apurarQuinzena(tx, periodo);
+    const { colaboradores, comissoes } = entradasDoLote(apuracao);
+    return {
+      consolidacao: consolidarFechamento(colaboradores, comissoes, apuracao.reembolsos, apuracao.diasUteis),
+      pendencias: apuracao.pendencias,
+    };
   }
 
   private async registrarEvento(
@@ -564,9 +538,9 @@ export class FechamentoService {
         id: i.id,
         tipo: i.tipo,
         beneficiario: i.beneficiario,
+        colaboradorId: i.colaboradorId,
         contratoId: i.contratoId,
         contratoCodigo: i.contratoCodigo,
-        rvtId: i.rvtId,
         reembolsoId: i.reembolsoId,
         referencia: i.referencia ? dataIso(i.referencia) : null,
         descricao: i.descricao,
@@ -578,7 +552,7 @@ export class FechamentoService {
           ORDEM_TIPO[a.tipo] - ORDEM_TIPO[b.tipo] ||
           a.beneficiario.localeCompare(b.beneficiario) ||
           (a.referencia ?? '').localeCompare(b.referencia ?? '') ||
-          a.contratoCodigo.localeCompare(b.contratoCodigo),
+          (a.contratoCodigo ?? '').localeCompare(b.contratoCodigo ?? ''),
       );
     return {
       ...mapearResumo(lote),

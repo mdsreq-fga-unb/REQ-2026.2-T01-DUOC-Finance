@@ -1,55 +1,51 @@
 import {
-  ConflictException,
   ForbiddenException,
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import { DiariasService } from './diarias.service.js';
+import { periodoQuinzenal } from './periodo-quinzenal.util.js';
 
-const RVT_1 = '11111111-1111-4111-8111-111111111111';
-const RVT_2 = '22222222-2222-4222-8222-222222222222';
+const Q1_NOV = periodoQuinzenal(2026, 11, 1);
+const ID_CARLINHOS = '11111111-1111-4111-8111-111111111111';
+const ID_ANA = '22222222-2222-4222-8222-222222222222';
 
-function vigencia(sobrescritas: Record<string, unknown> = {}) {
-  return {
-    id: 'tab-1',
-    categoria: 'Técnico',
-    valorCentavos: 25000,
-    horasReferencia: '8',
-    vigenciaInicio: new Date('2026-01-01T00:00:00Z'),
-    vigenciaFim: null,
-    criadoPorId: 'admin-1',
-    criadoPor: { email: 'financeiro@duoc.com.br' },
-    createdAt: new Date('2026-01-01T12:00:00Z'),
-    updatedAt: new Date('2026-01-01T12:00:00Z'),
-    ...sobrescritas,
-  };
-}
+const PEDREIRO = { id: 'cargo-pedreiro', funcao: 'Pedreiro', setor: 'Operacional', valorDiariaCentavos: 15_000, valorDiaMesCentavos: 0 };
+const TECNICO = { id: 'cargo-tecnico', funcao: 'Técnica', setor: 'Operacional', valorDiariaCentavos: 0, valorDiaMesCentavos: 20_000 };
 
-function rvt(sobrescritas: Record<string, unknown> = {}) {
-  return {
-    id: RVT_1,
-    colaboradorId: 'colab-a',
-    contratoId: 'ctr-x',
-    dataJornada: new Date('2026-11-03T00:00:00Z'),
-    horasTrabalhadas: '7.5',
-    status: 'HOMOLOGADO',
-    diaria: null,
-    ...sobrescritas,
-  };
-}
+const CARLINHOS = { id: ID_CARLINHOS, nome: 'Carlinhos', tipoContrato: 'DIARISTA', status: 'ATIVO', cargo: PEDREIRO };
+const ANA = { id: ID_ANA, nome: 'Ana', tipoContrato: 'CLT', status: 'ATIVO', cargo: TECNICO };
+
+const dia = (d: string) => new Date(`${d}T00:00:00Z`);
 
 function criarMocks() {
   const prisma = {
-    tabelaDiariaTecnica: {
-      findMany: vi.fn().mockResolvedValue([]),
-      create: vi.fn().mockImplementation(async ({ data }) => vigencia({ ...data, id: 'tab-nova' })),
-      update: vi.fn(),
+    cargo: {
+      findMany: vi.fn().mockResolvedValue([{ ...PEDREIRO, _count: { colaboradores: 3 } }]),
+      findUnique: vi.fn().mockResolvedValue({ ...PEDREIRO, _count: { colaboradores: 3 } }),
+      update: vi.fn().mockResolvedValue({ ...PEDREIRO, valorDiariaCentavos: 16_000, _count: { colaboradores: 3 } }),
     },
-    diariaTecnica: { count: vi.fn().mockResolvedValue(0), upsert: vi.fn() },
-    rvt: { findMany: vi.fn().mockResolvedValue([rvt()]) },
-    contratoObra: { findUnique: vi.fn(), update: vi.fn() },
     fechamentoFinanceiro: { findFirst: vi.fn().mockResolvedValue(null) },
+    rvt: {
+      // Carlinhos: 03, 04, 07 (sáb.); Ana (CLT): 03, 04, 07 (sáb.)
+      findMany: vi.fn().mockResolvedValue(
+        ['2026-11-03', '2026-11-04', '2026-11-07'].flatMap((d) => [
+          { colaboradorId: ID_CARLINHOS, dataJornada: dia(d) },
+          { colaboradorId: ID_ANA, dataJornada: dia(d) },
+        ]),
+      ),
+      count: vi.fn().mockResolvedValue(0),
+    },
+    presencaQuinzenal: { findMany: vi.fn().mockResolvedValue([]), upsert: vi.fn() },
+    comissaoQuinzenal: { findMany: vi.fn().mockResolvedValue([]) },
+    colaborador: {
+      // Filtra por id como o banco faria
+      findMany: vi.fn().mockImplementation(async ({ where }: { where?: { id?: { in: string[] } } }) =>
+        [CARLINHOS, ANA].filter((c) => !where?.id || where.id.in.includes(c.id)),
+      ),
+    },
+    solicitacaoReembolso: { findMany: vi.fn().mockResolvedValue([]), count: vi.fn().mockResolvedValue(0) },
     eventoFinanceiro: { create: vi.fn(), createMany: vi.fn() },
     $transaction: vi.fn(),
   };
@@ -58,173 +54,146 @@ function criarMocks() {
   return { prisma, service };
 }
 
-describe('DiariasService.criarVigencia (RF27 / RN25)', () => {
-  const DTO = { categoria: 'Técnico', valorCentavos: 27500, horasReferencia: '8.00', vigenciaInicio: '2026-12-01' };
+describe('DiariasService — valores por cargo', () => {
+  it('lista valor_diaria e valor_dia_mes de cada cargo', async () => {
+    const { service } = criarMocks();
+    expect(await service.listarCargos()).toEqual([
+      {
+        id: 'cargo-pedreiro',
+        funcao: 'Pedreiro',
+        setor: 'Operacional',
+        valorDiariaCentavos: 15_000,
+        valorDiaMesCentavos: 0,
+        colaboradoresAtivos: 3,
+      },
+    ]);
+  });
 
-  it('cadastra a primeira vigência da categoria com trilha de auditoria', async () => {
+  it('altera os valores e registra de/para na trilha', async () => {
     const { prisma, service } = criarMocks();
-
-    const resposta = await service.criarVigencia('admin-1', DTO);
-
-    expect(prisma.tabelaDiariaTecnica.create.mock.calls[0][0].data).toMatchObject({
-      categoria: 'Técnico',
-      valorCentavos: 27500,
-      vigenciaInicio: new Date('2026-12-01T00:00:00Z'),
-      vigenciaFim: null,
-      criadoPorId: 'admin-1',
-    });
-    expect(resposta).toMatchObject({ vigenciaInicio: '2026-12-01', vigenciaFim: null });
+    const cargo = await service.atualizarValoresCargo('admin-1', 'cargo-pedreiro', { valorDiariaCentavos: 16_000 });
+    expect(prisma.cargo.update).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: 'cargo-pedreiro' }, data: { valorDiariaCentavos: 16_000 } }),
+    );
     expect(prisma.eventoFinanceiro.create.mock.calls[0][0].data).toMatchObject({
-      entidade: 'TABELA_DIARIA',
-      acao: 'VIGENCIA_CRIADA',
+      entidade: 'CARGO',
+      acao: 'VALORES_CARGO_ALTERADOS',
+      dados: {
+        de: { valorDiariaCentavos: 15_000, valorDiaMesCentavos: 0 },
+        para: { valorDiariaCentavos: 16_000, valorDiaMesCentavos: 0 },
+      },
     });
+    expect(cargo.valorDiariaCentavos).toBe(16_000);
   });
 
-  it('encerra a vigência aberta anterior no dia anterior ao novo valor', async () => {
+  it('responde 404 para cargo inexistente', async () => {
     const { prisma, service } = criarMocks();
-    prisma.tabelaDiariaTecnica.findMany.mockResolvedValue([vigencia({ categoria: 'TÉCNICO' })]);
-
-    await service.criarVigencia('admin-1', DTO);
-
-    expect(prisma.tabelaDiariaTecnica.update).toHaveBeenCalledWith({
-      where: { id: 'tab-1' },
-      data: { vigenciaFim: new Date('2026-11-30T00:00:00Z') },
-    });
-    // Mantém a grafia já cadastrada da categoria
-    expect(prisma.tabelaDiariaTecnica.create.mock.calls[0][0].data.categoria).toBe('TÉCNICO');
-    expect(prisma.eventoFinanceiro.create.mock.calls.map((c) => c[0].data.acao)).toEqual([
-      'VIGENCIA_ENCERRADA',
-      'VIGENCIA_CRIADA',
-    ]);
-  });
-
-  it('recusa sobreposição com vigência fechada', async () => {
-    const { prisma, service } = criarMocks();
-    prisma.tabelaDiariaTecnica.findMany.mockResolvedValue([
-      vigencia({ vigenciaFim: new Date('2026-12-31T00:00:00Z') }),
-    ]);
-    await expect(service.criarVigencia('admin-1', DTO)).rejects.toBeInstanceOf(ConflictException);
-    expect(prisma.tabelaDiariaTecnica.create).not.toHaveBeenCalled();
-  });
-
-  it('recusa vigência retroativa sobre diárias já aprovadas com o valor anterior', async () => {
-    const { prisma, service } = criarMocks();
-    prisma.tabelaDiariaTecnica.findMany.mockResolvedValue([vigencia()]);
-    prisma.diariaTecnica.count.mockResolvedValue(4);
-    await expect(service.criarVigencia('admin-1', DTO)).rejects.toThrow(/4 diária/);
-    expect(prisma.tabelaDiariaTecnica.update).not.toHaveBeenCalled();
+    prisma.cargo.findUnique.mockResolvedValue(null);
+    await expect(
+      service.atualizarValoresCargo('admin-1', 'cargo-x', { valorDiaMesCentavos: 1 }),
+    ).rejects.toBeInstanceOf(NotFoundException);
   });
 });
 
-describe('DiariasService.decidir', () => {
-  const OPERADOR = { usuarioId: 'admin-1', colaboradorId: 'colab-admin' };
+describe('DiariasService.listarPresencas', () => {
+  it('sugere todos os dias com RVT ao diarista e só os dias úteis ao CLT', async () => {
+    const { service } = criarMocks();
+    const fila = await service.listarPresencas(Q1_NOV);
+    const porNome = Object.fromEntries(fila.colaboradores.map((c) => [c.nome, c]));
 
-  it('aprova aplicando o valor vigente na data da jornada (RN25)', async () => {
+    expect(fila.diasUteis).toBe(10);
+    expect(porNome.Carlinhos).toMatchObject({ diasRvt: 3, diasRvtUteis: 2, presencaSugerida: 3, presenca: null });
+    expect(porNome.Carlinhos.calculo.valorCentavos).toBe(45_000);
+    expect(porNome.Ana).toMatchObject({ diasRvt: 3, diasRvtUteis: 2, presencaSugerida: 2 });
+    // 20.000 × 10 − 20.000 × 8
+    expect(porNome.Ana.calculo.valorCentavos).toBe(40_000);
+    expect(fila.pendencias.presencasSemConfirmacao).toBe(2);
+    expect(fila.bloqueado).toBe(false);
+  });
+});
+
+describe('DiariasService.confirmarPresencas', () => {
+  it('confirma a presença sugerida sem exigir justificativa', async () => {
     const { prisma, service } = criarMocks();
-    prisma.tabelaDiariaTecnica.findMany.mockResolvedValue([
-      vigencia({ vigenciaFim: new Date('2026-10-31T00:00:00Z'), valorCentavos: 20000 }),
-      vigencia({ id: 'tab-2', vigenciaInicio: new Date('2026-11-01T00:00:00Z') }),
-    ]);
 
-    const resposta = await service.decidir(OPERADOR, { rvtIds: [RVT_1], decisao: 'APROVAR', categoria: 'técnico' });
+    await service.confirmarPresencas(
+      { usuarioId: 'admin-1' },
+      { periodo: Q1_NOV, itens: [{ colaboradorId: ID_CARLINHOS, dias: 3 }] },
+    );
 
-    expect(resposta).toEqual({ processados: 1, valorTotalCentavos: 23438 });
-    const { create } = prisma.diariaTecnica.upsert.mock.calls[0][0];
-    expect(create).toMatchObject({
-      rvtId: RVT_1,
-      status: 'APROVADA',
-      tabelaId: 'tab-2',
-      valorDiariaCentavos: 25000,
-      valorCentavos: 23438,
-      decididoPorId: 'admin-1',
-    });
+    expect(prisma.presencaQuinzenal.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({ colaboradorId: ID_CARLINHOS, dias: 3, diasSugeridos: 3, justificativa: null }),
+      }),
+    );
     expect(prisma.eventoFinanceiro.createMany.mock.calls[0][0].data[0]).toMatchObject({
-      entidade: 'DIARIA',
-      acao: 'DIARIA_APROVADA',
+      entidade: 'PRESENCA',
+      acao: 'PRESENCA_CONFIRMADA',
     });
   });
 
-  it('glosa com justificativa e valor zero', async () => {
+  it('corrige a presença com justificativa e registra a correção', async () => {
     const { prisma, service } = criarMocks();
-    const justificativa = 'Apontamento duplicado com o RVT do dia anterior.';
+    const justificativa = 'Sábado 07/11 foi só entrega de material.';
 
-    await service.decidir(OPERADOR, { rvtIds: [RVT_1], decisao: 'GLOSAR', justificativa });
+    await service.confirmarPresencas(
+      { usuarioId: 'admin-1' },
+      { periodo: Q1_NOV, itens: [{ colaboradorId: ID_CARLINHOS, dias: 2, justificativa }] },
+    );
 
-    expect(prisma.diariaTecnica.upsert.mock.calls[0][0].create).toMatchObject({
-      status: 'GLOSADA',
-      valorCentavos: 0,
-      tabelaId: null,
+    expect(prisma.presencaQuinzenal.upsert.mock.calls[0][0].update).toMatchObject({
+      dias: 2,
+      diasSugeridos: 3,
       justificativa,
     });
+    expect(prisma.eventoFinanceiro.createMany.mock.calls[0][0].data[0]).toMatchObject({
+      acao: 'PRESENCA_CORRIGIDA',
+      justificativa,
+      dados: expect.objectContaining({ diasSugeridos: 3, dias: 2 }),
+    });
   });
 
-  it('recusa RVT que não foi homologado pelo gestor (RN05)', async () => {
+  it('exige justificativa para corrigir a sugestão e não grava trilha', async () => {
     const { prisma, service } = criarMocks();
-    prisma.rvt.findMany.mockResolvedValue([rvt({ status: 'PENDENTE' })]);
     await expect(
-      service.decidir(OPERADOR, { rvtIds: [RVT_1], decisao: 'APROVAR', categoria: 'Técnico' }),
-    ).rejects.toBeInstanceOf(UnprocessableEntityException);
-  });
-
-  it('impede decidir a diária do próprio apontamento (RN16)', async () => {
-    const { prisma, service } = criarMocks();
-    prisma.rvt.findMany.mockResolvedValue([rvt({ colaboradorId: 'colab-admin' })]);
-    await expect(
-      service.decidir(OPERADOR, { rvtIds: [RVT_1], decisao: 'GLOSAR', justificativa: 'x'.repeat(20) }),
-    ).rejects.toBeInstanceOf(ForbiddenException);
-  });
-
-  it('responde 404 quando algum RVT não existe', async () => {
-    const { service } = criarMocks();
-    await expect(
-      service.decidir(OPERADOR, { rvtIds: [RVT_1, RVT_2], decisao: 'APROVAR', categoria: 'Técnico' }),
-    ).rejects.toBeInstanceOf(NotFoundException);
-  });
-
-  it('recusa data sem valor vigente e não grava nada', async () => {
-    const { prisma, service } = criarMocks();
-    prisma.tabelaDiariaTecnica.findMany.mockResolvedValue([
-      vigencia({ vigenciaInicio: new Date('2026-12-01T00:00:00Z') }),
-    ]);
-    await expect(
-      service.decidir(OPERADOR, { rvtIds: [RVT_1], decisao: 'APROVAR', categoria: 'Técnico' }),
-    ).rejects.toThrow(/03\/11\/2026/);
+      service.confirmarPresencas(
+        { usuarioId: 'admin-1' },
+        { periodo: Q1_NOV, itens: [{ colaboradorId: ID_CARLINHOS, dias: 5 }] },
+      ),
+    ).rejects.toThrow(/Carlinhos/);
     expect(prisma.eventoFinanceiro.createMany).not.toHaveBeenCalled();
   });
 
-  it('trava a decisão em quinzena homologada (RF06)', async () => {
+  it('impede confirmar a própria presença (RN16)', async () => {
+    const { service } = criarMocks();
+    await expect(
+      service.confirmarPresencas(
+        { usuarioId: 'admin-1', colaboradorId: ID_ANA },
+        { periodo: Q1_NOV, itens: [{ colaboradorId: ID_ANA, dias: 2 }] },
+      ),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  it('responde 404 quando algum colaborador não existe', async () => {
+    const { prisma, service } = criarMocks();
+    prisma.colaborador.findMany.mockResolvedValueOnce([]);
+    await expect(
+      service.confirmarPresencas(
+        { usuarioId: 'admin-1' },
+        { periodo: Q1_NOV, itens: [{ colaboradorId: ID_CARLINHOS, dias: 3 }] },
+      ),
+    ).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('trava a presença em quinzena homologada (RF06)', async () => {
     const { prisma, service } = criarMocks();
     prisma.fechamentoFinanceiro.findFirst.mockResolvedValue({ codigo: 'FEC-2026-11-Q1-V1' });
     await expect(
-      service.decidir(OPERADOR, { rvtIds: [RVT_1], decisao: 'APROVAR', categoria: 'Técnico' }),
-    ).rejects.toThrow(/FEC-2026-11-Q1-V1/);
-    expect(prisma.diariaTecnica.upsert).not.toHaveBeenCalled();
-  });
-});
-
-describe('DiariasService.atualizarComissao (RN31)', () => {
-  it('atualiza o percentual e registra de/para na trilha', async () => {
-    const { prisma, service } = criarMocks();
-    prisma.contratoObra.findUnique.mockResolvedValue({ percentualComissao: '2.5' });
-    prisma.contratoObra.update.mockResolvedValue({
-      id: 'ctr-x', codigo: 'OBR-X', nome: 'Obra X', status: 'ATIVO', percentualComissao: '5.25',
-    });
-
-    const resposta = await service.atualizarComissao('admin-1', 'ctr-x', { percentual: '5.2500' });
-
-    expect(resposta.percentualComissao).toBe('5.2500');
-    expect(prisma.eventoFinanceiro.create.mock.calls[0][0].data).toMatchObject({
-      entidade: 'CONTRATO',
-      acao: 'COMISSAO_ALTERADA',
-      dados: { de: '2.5000', para: '5.2500' },
-    });
-  });
-
-  it('responde 404 para contrato inexistente', async () => {
-    const { prisma, service } = criarMocks();
-    prisma.contratoObra.findUnique.mockResolvedValue(null);
-    await expect(
-      service.atualizarComissao('admin-1', 'ctr-x', { percentual: '1.0000' }),
-    ).rejects.toBeInstanceOf(NotFoundException);
+      service.confirmarPresencas(
+        { usuarioId: 'admin-1' },
+        { periodo: Q1_NOV, itens: [{ colaboradorId: ID_CARLINHOS, dias: 3 }] },
+      ),
+    ).rejects.toBeInstanceOf(UnprocessableEntityException);
+    expect(prisma.presencaQuinzenal.upsert).not.toHaveBeenCalled();
   });
 });

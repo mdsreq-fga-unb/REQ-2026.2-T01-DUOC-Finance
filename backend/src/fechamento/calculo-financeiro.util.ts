@@ -1,73 +1,19 @@
 /**
- * CAR-03 · Motor de cálculo do fechamento (RN25, RN31, RNF06).
+ * CAR-03 · Motor de cálculo do fechamento quinzenal.
  *
- * Toda a aritmética monetária é feita em inteiros (centavos, centésimos de
- * hora, décimos-milésimos de percentual) com BigInt; não há ponto flutuante
- * em nenhum passo. O arredondamento para centavos usa o padrão bancário
- * (half-even), exigido pelo RNF06, e acontece uma única vez por valor.
+ * Regras da cliente (27/11/2026):
+ * - Diarista e PJ: valor_diaria × presença na quinzena.
+ * - CLT: valor_dia_mes × dias úteis − valor_dia_mes × ausências, com dias
+ *   úteis = segunda a sexta da quinzena e ausências = dias úteis − presença.
+ * - Comissão: valor livre decidido pelo chefe, só somado ao lote.
+ *
+ * Tudo em centavos inteiros: só há multiplicação de inteiros e soma, então
+ * nenhuma conta gera fração de centavo e não existe arredondamento (a cliente
+ * não usa arredondamento bancário). BigInt evita estouro silencioso.
  */
 import { createHash } from 'node:crypto';
 
-/** Algo que se converte para texto decimal exato (string, number, Prisma.Decimal) */
-export type ValorDecimal = string | number | { toString(): string };
-
-const REGEX_DECIMAL = /^(-?)(\d+)(?:\.(\d+))?$/;
-
-/**
- * Converte um decimal exato em inteiro escalado por 10^casas
- * ("7.5", 2 → 750n). Recusa valores com mais casas que o permitido para não
- * esconder um arredondamento.
- */
-export function decimalParaInteiro(valor: ValorDecimal, casas: number): bigint {
-  const texto = String(valor).trim();
-  const partes = REGEX_DECIMAL.exec(texto);
-  if (!partes) {
-    throw new RangeError(`Valor decimal inválido: "${texto}".`);
-  }
-  const [, sinal, inteiro, fracaoBruta = ''] = partes;
-  const fracao = fracaoBruta.replace(/0+$/, '');
-  if (fracao.length > casas) {
-    throw new RangeError(
-      `"${texto}" tem mais de ${casas} casas decimais.`,
-    );
-  }
-  const escalado = BigInt(inteiro + fracao.padEnd(casas, '0'));
-  return sinal === '-' ? -escalado : escalado;
-}
-
-/** Formata um inteiro escalado de volta para texto ("750n", 2 → "7.50") */
-export function inteiroParaDecimal(valor: bigint, casas: number): string {
-  const negativo = valor < 0n;
-  const absoluto = (negativo ? -valor : valor).toString().padStart(casas + 1, '0');
-  const corte = absoluto.length - casas;
-  const texto =
-    casas === 0 ? absoluto : `${absoluto.slice(0, corte)}.${absoluto.slice(corte)}`;
-  return negativo ? `-${texto}` : texto;
-}
-
-/**
- * Divisão inteira com arredondamento bancário (half-even): o empate exato
- * em ,5 vai para o inteiro par mais próximo (RNF06).
- */
-export function dividirArredondandoBancario(
-  numerador: bigint,
-  denominador: bigint,
-): bigint {
-  if (denominador === 0n) {
-    throw new RangeError('Divisão por zero no cálculo financeiro.');
-  }
-  if (denominador < 0n) {
-    return dividirArredondandoBancario(-numerador, -denominador);
-  }
-  if (numerador < 0n) {
-    return -dividirArredondandoBancario(-numerador, denominador);
-  }
-  const quociente = numerador / denominador;
-  const dobroResto = (numerador % denominador) * 2n;
-  if (dobroResto > denominador) return quociente + 1n;
-  if (dobroResto < denominador) return quociente;
-  return quociente % 2n === 0n ? quociente : quociente + 1n;
-}
+export type TipoContratoCalculo = 'CLT' | 'DIARISTA' | 'PJ';
 
 function paraNumeroSeguro(valor: bigint, rotulo: string): number {
   if (valor > BigInt(Number.MAX_SAFE_INTEGER) || valor < BigInt(Number.MIN_SAFE_INTEGER)) {
@@ -76,71 +22,11 @@ function paraNumeroSeguro(valor: bigint, rotulo: string): number {
   return Number(valor);
 }
 
-export interface EntradaDiaria {
-  /** Horas homologadas no RVT (Decimal(4,2)) */
-  horasHomologadas: ValorDecimal;
-  /** Jornada equivalente a uma diária integral na categoria (Decimal(4,2)) */
-  horasReferencia: ValorDecimal;
-  /** Valor nominal vigente da diária integral, em centavos (RN25) */
-  valorDiariaCentavos: number;
-}
-
-export interface ResultadoDiaria {
-  /** Fração de diária com 4 casas (memória de cálculo) */
-  quantidadeDiarias: string;
-  valorCentavos: number;
-}
-
-/**
- * RN31 — valor da diária proporcional às horas homologadas:
- * valor = valorDiária × horas ÷ horasReferência, arredondado uma única vez.
- * A quantidade exibida (4 casas) é só memória: o valor sai da razão exata.
- */
-export function calcularValorDiaria(entrada: EntradaDiaria): ResultadoDiaria {
-  const centiHoras = decimalParaInteiro(entrada.horasHomologadas, 2);
-  const centiReferencia = decimalParaInteiro(entrada.horasReferencia, 2);
-  if (!Number.isSafeInteger(entrada.valorDiariaCentavos) || entrada.valorDiariaCentavos <= 0) {
-    throw new RangeError('O valor da diária deve ser um inteiro positivo de centavos.');
+function exigirInteiroNaoNegativo(valor: number, rotulo: string): bigint {
+  if (!Number.isSafeInteger(valor) || valor < 0) {
+    throw new RangeError(`${rotulo} deve ser um inteiro não negativo.`);
   }
-  if (centiHoras < 0n) {
-    throw new RangeError('As horas homologadas não podem ser negativas.');
-  }
-  if (centiReferencia <= 0n) {
-    throw new RangeError('A jornada de referência deve ser positiva.');
-  }
-  const valorDiaria = BigInt(entrada.valorDiariaCentavos);
-  const valor = dividirArredondandoBancario(valorDiaria * centiHoras, centiReferencia);
-  const quantidade = dividirArredondandoBancario(centiHoras * 10_000n, centiReferencia);
-  return {
-    quantidadeDiarias: inteiroParaDecimal(quantidade, 4),
-    valorCentavos: paraNumeroSeguro(valor, 'Valor da diária'),
-  };
-}
-
-/** Percentual com até 4 casas, entre 0 e 100 (Decimal(7,4)) */
-export function validarPercentual(percentual: ValorDecimal): string {
-  const escalado = decimalParaInteiro(percentual, 4);
-  if (escalado < 0n || escalado > 1_000_000n) {
-    throw new RangeError('O percentual deve estar entre 0 e 100.');
-  }
-  return inteiroParaDecimal(escalado, 4);
-}
-
-/**
- * RN31 — comissão contratual simplificada: percentual pactuado no contrato
- * aplicado sobre a base de diárias, arredondado uma única vez.
- */
-export function calcularComissao(
-  baseCentavos: number,
-  percentual: ValorDecimal,
-): number {
-  if (!Number.isSafeInteger(baseCentavos) || baseCentavos < 0) {
-    throw new RangeError('A base da comissão deve ser um inteiro não negativo de centavos.');
-  }
-  // percentual × 10^4 ÷ 100 ÷ 10^4 → divisor 10^6
-  const escalado = decimalParaInteiro(validarPercentual(percentual), 4);
-  const valor = dividirArredondandoBancario(BigInt(baseCentavos) * escalado, 1_000_000n);
-  return paraNumeroSeguro(valor, 'Valor da comissão');
+  return BigInt(valor);
 }
 
 /** Soma de centavos sem perder exatidão */
@@ -151,28 +37,112 @@ export function somarCentavos(valores: readonly number[]): number {
 
 export function formatarCentavos(centavos: number): string {
   const negativo = centavos < 0;
-  const [inteiro, fracao] = inteiroParaDecimal(BigInt(Math.abs(centavos)), 2).split('.');
-  const milhar = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return `${negativo ? '-' : ''}R$ ${milhar},${fracao}`;
+  const texto = String(Math.abs(centavos)).padStart(3, '0');
+  const inteiro = texto.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${negativo ? '-' : ''}R$ ${inteiro},${texto.slice(-2)}`;
+}
+
+/** Segunda a sexta entre as datas (YYYY-MM-DD, inclusive), sem feriados */
+export function contarDiasUteis(inicio: string, fim: string): number {
+  const atual = new Date(`${inicio}T00:00:00.000Z`);
+  const limite = new Date(`${fim}T00:00:00.000Z`);
+  let dias = 0;
+  while (atual <= limite) {
+    const diaSemana = atual.getUTCDay();
+    if (diaSemana !== 0 && diaSemana !== 6) dias += 1;
+    atual.setUTCDate(atual.getUTCDate() + 1);
+  }
+  return dias;
+}
+
+/** Segunda a sexta (YYYY-MM-DD) */
+export function ehDiaUtil(data: string): boolean {
+  const diaSemana = new Date(`${data}T00:00:00.000Z`).getUTCDay();
+  return diaSemana !== 0 && diaSemana !== 6;
+}
+
+export interface EntradaDiariaColaborador {
+  tipoContrato: TipoContratoCalculo;
+  /** Cargo.valor_diaria (diarista e PJ), em centavos */
+  valorDiariaCentavos: number;
+  /** Cargo.valor_dia_mes (CLT), em centavos */
+  valorDiaMesCentavos: number;
+  /** Presença confirmada na quinzena, em dias */
+  presenca: number;
+  /** Dias úteis (seg–sex) da quinzena */
+  diasUteis: number;
+}
+
+export interface ResultadoDiaria {
+  valorCentavos: number;
+  /** Memória de cálculo gravada no item do lote (valores congelados) */
+  memoria: Record<string, string | number>;
+}
+
+export function calcularDiariaColaborador(entrada: EntradaDiariaColaborador): ResultadoDiaria {
+  const presenca = exigirInteiroNaoNegativo(entrada.presenca, 'A presença');
+  const diasUteis = exigirInteiroNaoNegativo(entrada.diasUteis, 'Os dias úteis');
+
+  if (entrada.tipoContrato === 'CLT') {
+    const valorDia = exigirInteiroNaoNegativo(entrada.valorDiaMesCentavos, 'O valor_dia_mes');
+    const ausencias = diasUteis > presenca ? diasUteis - presenca : 0n;
+    const valor = valorDia * diasUteis - valorDia * ausencias;
+    return {
+      valorCentavos: paraNumeroSeguro(valor, 'Valor da quinzena'),
+      memoria: {
+        tipoContrato: 'CLT',
+        valorDiaMesCentavos: entrada.valorDiaMesCentavos,
+        diasUteis: entrada.diasUteis,
+        presenca: entrada.presenca,
+        ausencias: Number(ausencias),
+        formula: 'valor_dia_mes × dias_úteis − valor_dia_mes × ausências',
+      },
+    };
+  }
+
+  if (entrada.tipoContrato === 'DIARISTA' || entrada.tipoContrato === 'PJ') {
+    const valorDiaria = exigirInteiroNaoNegativo(entrada.valorDiariaCentavos, 'O valor_diaria');
+    return {
+      valorCentavos: paraNumeroSeguro(valorDiaria * presenca, 'Valor da quinzena'),
+      memoria: {
+        tipoContrato: entrada.tipoContrato,
+        valorDiariaCentavos: entrada.valorDiariaCentavos,
+        presenca: entrada.presenca,
+        formula: 'valor_diaria × presença',
+      },
+    };
+  }
+
+  throw new RangeError(`Tipo de contrato não suportado: ${String(entrada.tipoContrato)}.`);
+}
+
+/** Valor do cargo que a fórmula do tipo de contrato usa */
+export function valorUnitarioDoCargo(
+  tipoContrato: TipoContratoCalculo,
+  cargo: { valorDiariaCentavos: number; valorDiaMesCentavos: number },
+): number {
+  return tipoContrato === 'CLT' ? cargo.valorDiaMesCentavos : cargo.valorDiariaCentavos;
 }
 
 // ---------------------------------------------------------------------------
 // Consolidação do lote (RF05)
 // ---------------------------------------------------------------------------
 
-export interface DiariaParaConsolidar {
-  diariaId: string;
-  rvtId: string;
+export interface ColaboradorParaConsolidar {
   colaboradorId: string;
-  contratoId: string;
-  contratoCodigo: string;
-  percentualComissao: ValorDecimal;
-  dataJornada: string;
-  categoria: string;
-  horasHomologadas: ValorDecimal;
-  horasReferencia: ValorDecimal;
+  nome: string;
+  cargo: string;
+  tipoContrato: TipoContratoCalculo;
   valorDiariaCentavos: number;
-  /** Valor gravado na aprovação; conferido contra o recálculo */
+  valorDiaMesCentavos: number;
+  /** Presença usada no cálculo (confirmada ou, na prévia, a sugerida) */
+  presenca: number;
+  presencaConfirmada: boolean;
+}
+
+export interface ComissaoParaConsolidar {
+  colaboradorId: string;
+  nome: string;
   valorCentavos: number;
 }
 
@@ -193,13 +163,13 @@ export type TipoItem = 'DIARIA' | 'COMISSAO' | 'REEMBOLSO';
 export interface ItemConsolidado {
   tipo: TipoItem;
   beneficiario: string;
-  contratoId: string;
-  contratoCodigo: string;
-  rvtId: string | null;
+  colaboradorId: string | null;
+  contratoId: string | null;
+  contratoCodigo: string | null;
   reembolsoId: string | null;
   referencia: string | null;
   descricao: string;
-  memoria: Record<string, string | number>;
+  memoria: Record<string, string | number | boolean>;
   valorCentavos: number;
 }
 
@@ -214,8 +184,6 @@ export interface Consolidacao {
   itens: ItemConsolidado[];
   totais: TotaisFechamento;
   hashItens: string;
-  /** Diárias cujo valor gravado não confere com o recálculo */
-  divergencias: string[];
 }
 
 const ORDEM_TIPO: Record<TipoItem, number> = { DIARIA: 0, COMISSAO: 1, REEMBOLSO: 2 };
@@ -224,9 +192,8 @@ function compararItens(a: ItemConsolidado, b: ItemConsolidado): number {
   return (
     ORDEM_TIPO[a.tipo] - ORDEM_TIPO[b.tipo] ||
     a.beneficiario.localeCompare(b.beneficiario) ||
-    a.contratoCodigo.localeCompare(b.contratoCodigo) ||
     (a.referencia ?? '').localeCompare(b.referencia ?? '') ||
-    (a.rvtId ?? a.reembolsoId ?? '').localeCompare(b.rvtId ?? b.reembolsoId ?? '')
+    (a.colaboradorId ?? a.reembolsoId ?? '').localeCompare(b.colaboradorId ?? b.reembolsoId ?? '')
   );
 }
 
@@ -235,8 +202,8 @@ export function calcularHashItens(itens: readonly ItemConsolidado[]): string {
   const canonico = itens.map((i) => [
     i.tipo,
     i.beneficiario,
+    i.colaboradorId,
     i.contratoId,
-    i.rvtId,
     i.reembolsoId,
     i.referencia,
     i.valorCentavos,
@@ -248,84 +215,50 @@ export function calcularHashItens(itens: readonly ItemConsolidado[]): string {
 }
 
 /**
- * RF05 — monta o lote: uma linha por diária aprovada, uma comissão por
- * colaborador × contrato (arredondada sobre a base agregada, para não
- * acumular arredondamentos) e uma linha por reembolso aprovado com
+ * RF05 — monta o lote: uma diária por colaborador com presença na quinzena
+ * (com os valores do cargo congelados na memória), uma comissão por
+ * colaborador com valor lançado e uma linha por reembolso aprovado com
  * comprovante fiscal (RN08).
  */
 export function consolidarFechamento(
-  diarias: readonly DiariaParaConsolidar[],
+  colaboradores: readonly ColaboradorParaConsolidar[],
+  comissoes: readonly ComissaoParaConsolidar[],
   reembolsos: readonly ReembolsoParaConsolidar[],
+  diasUteis: number,
 ): Consolidacao {
   const itens: ItemConsolidado[] = [];
-  const divergencias: string[] = [];
-  const bases = new Map<
-    string,
-    { colaboradorId: string; contratoId: string; contratoCodigo: string; percentual: ValorDecimal; base: number[]; dias: number }
-  >();
 
-  for (const d of diarias) {
-    const calculo = calcularValorDiaria(d);
-    if (calculo.valorCentavos !== d.valorCentavos) {
-      divergencias.push(
-        `Diária do RVT ${d.rvtId} (${d.dataJornada}): gravado ${formatarCentavos(d.valorCentavos)}, ` +
-          `recalculado ${formatarCentavos(calculo.valorCentavos)}.`,
-      );
-    }
+  for (const c of colaboradores) {
+    if (c.presenca === 0) continue;
+    const calculo = calcularDiariaColaborador({ ...c, diasUteis });
     itens.push({
       tipo: 'DIARIA',
-      beneficiario: d.colaboradorId,
-      contratoId: d.contratoId,
-      contratoCodigo: d.contratoCodigo,
-      rvtId: d.rvtId,
-      reembolsoId: null,
-      referencia: d.dataJornada,
-      descricao: `Diária ${d.categoria} · ${d.dataJornada}`,
-      memoria: {
-        categoria: d.categoria,
-        horasHomologadas: inteiroParaDecimal(decimalParaInteiro(d.horasHomologadas, 2), 2),
-        horasReferencia: inteiroParaDecimal(decimalParaInteiro(d.horasReferencia, 2), 2),
-        valorDiariaCentavos: d.valorDiariaCentavos,
-        quantidadeDiarias: calculo.quantidadeDiarias,
-        formula: 'valorDiaria × horasHomologadas ÷ horasReferencia',
-      },
-      valorCentavos: calculo.valorCentavos,
-    });
-
-    const chave = `${d.colaboradorId}\u0000${d.contratoId}`;
-    const grupo = bases.get(chave) ?? {
-      colaboradorId: d.colaboradorId,
-      contratoId: d.contratoId,
-      contratoCodigo: d.contratoCodigo,
-      percentual: d.percentualComissao,
-      base: [],
-      dias: 0,
-    };
-    grupo.base.push(calculo.valorCentavos);
-    grupo.dias += 1;
-    bases.set(chave, grupo);
-  }
-
-  for (const grupo of bases.values()) {
-    const percentual = validarPercentual(grupo.percentual);
-    if (decimalParaInteiro(percentual, 4) === 0n) continue;
-    const base = somarCentavos(grupo.base);
-    itens.push({
-      tipo: 'COMISSAO',
-      beneficiario: grupo.colaboradorId,
-      contratoId: grupo.contratoId,
-      contratoCodigo: grupo.contratoCodigo,
-      rvtId: null,
+      beneficiario: c.nome,
+      colaboradorId: c.colaboradorId,
+      contratoId: null,
+      contratoCodigo: null,
       reembolsoId: null,
       referencia: null,
-      descricao: `Comissão contratual ${percentual.replace('.', ',')}% · ${grupo.contratoCodigo}`,
-      memoria: {
-        baseDiariasCentavos: base,
-        percentual,
-        diariasNaBase: grupo.dias,
-        formula: 'baseDiarias × percentual ÷ 100',
-      },
-      valorCentavos: calcularComissao(base, percentual),
+      descricao: `Diárias ${c.tipoContrato} · ${c.cargo} · ${c.presenca} dia(s)`,
+      memoria: { ...calculo.memoria, cargo: c.cargo, presencaConfirmada: c.presencaConfirmada },
+      valorCentavos: calculo.valorCentavos,
+    });
+  }
+
+  for (const c of comissoes) {
+    if (c.valorCentavos === 0) continue;
+    exigirInteiroNaoNegativo(c.valorCentavos, 'A comissão');
+    itens.push({
+      tipo: 'COMISSAO',
+      beneficiario: c.nome,
+      colaboradorId: c.colaboradorId,
+      contratoId: null,
+      contratoCodigo: null,
+      reembolsoId: null,
+      referencia: null,
+      descricao: 'Comissão da quinzena',
+      memoria: { origem: 'valor lançado pelo Administrador Financeiro' },
+      valorCentavos: c.valorCentavos,
     });
   }
 
@@ -335,9 +268,9 @@ export function consolidarFechamento(
     itens.push({
       tipo: 'REEMBOLSO',
       beneficiario: r.solicitante,
+      colaboradorId: null,
       contratoId: r.contratoId,
       contratoCodigo: r.contratoCodigo,
-      rvtId: null,
       reembolsoId: r.reembolsoId,
       referencia: r.dataDespesa,
       descricao: `Reembolso ${r.codigo} · ${r.categoria}`,
@@ -366,6 +299,5 @@ export function consolidarFechamento(
       geralCentavos: somarCentavos([diariasCentavos, comissoesCentavos, reembolsosCentavos]),
     },
     hashItens: calcularHashItens(itens),
-    divergencias,
   };
 }

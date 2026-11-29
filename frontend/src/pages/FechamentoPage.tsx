@@ -5,14 +5,15 @@ import {
   AlertTriangle,
   CheckCircle2,
   CircleDollarSign,
+  Coins,
   FileClock,
   FileSearch,
   History,
   Loader2,
   Lock,
-  Percent,
   ReceiptText,
   RotateCcw,
+  Save,
   ShieldCheck,
   Undo2,
   Wallet,
@@ -24,6 +25,7 @@ import SeletorQuinzena from '../components/fechamento/SeletorQuinzena'
 import ModalJustificativa from '../components/fechamento/ModalJustificativa'
 import { FechamentoApi } from '../services/fechamento.service'
 import type {
+  ComissaoQuinzena,
   FechamentoDetalhe,
   FechamentoResumo,
   ItemFechamento,
@@ -38,10 +40,9 @@ import {
   formatarCentavos,
   formatarDataHora,
   formatarDataIso,
-  formatarHorasDecimal,
-  formatarQuantidade,
   hashCurto,
   quinzenaParaConferencia,
+  reaisParaCentavos,
 } from '../utils/fechamento'
 
 const STATUS: Record<StatusFechamento, { rotulo: string; classe: string }> = {
@@ -68,9 +69,6 @@ function Total({ titulo, centavos, Icone, destaque }: { titulo: string; centavos
   )
 }
 
-function rotuloBeneficiario(valor: string): string {
-  return valor.includes('@') ? valor : `Colaborador ${valor.slice(0, 8)}`
-}
 
 export default function FechamentoPage() {
   const toast = useToast()
@@ -230,7 +228,7 @@ export default function FechamentoPage() {
             {lote?.status === 'HOMOLOGADO' && (
               <div className="rounded-lg bg-surface-subtle border border-border p-3 flex items-start gap-2 text-xs text-dark">
                 <Lock className="w-4 h-4 shrink-0 mt-0.5" />
-                Período travado: RVTs, diárias e reembolsos de {formatarDataIso(lote.periodoInicio)} a {formatarDataIso(lote.periodoFim)} não
+                Período travado: RVTs, presenças, comissões e reembolsos de {formatarDataIso(lote.periodoInicio)} a {formatarDataIso(lote.periodoFim)} não
                 podem ser criados nem alterados. O estorno (RF21) reabre a quinzena e preserva este lote no histórico.
               </div>
             )}
@@ -251,10 +249,21 @@ export default function FechamentoPage() {
                 {painel.pendencias.rvtsAguardandoGestor > 0 && (
                   <li>{painel.pendencias.rvtsAguardandoGestor} apontamento(s) aguardando homologação do Gestor de Obras (RF32).</li>
                 )}
-                {painel.pendencias.diariasSemDecisao > 0 && (
+                {painel.pendencias.presencasSemConfirmacao > 0 && (
                   <li>
-                    {painel.pendencias.diariasSemDecisao} diária(s) sem aprovação —{' '}
-                    <Link to="/diarias/aprovacao" className="font-semibold underline">aprovar diárias</Link>.
+                    {painel.pendencias.presencasSemConfirmacao} presença(s) sem confirmação —{' '}
+                    <Link to="/diarias/aprovacao" className="font-semibold underline">confirmar presenças</Link>.
+                  </li>
+                )}
+                {painel.pendencias.cargosSemValor > 0 && (
+                  <li>
+                    {painel.pendencias.cargosSemValor} colaborador(es) com cargo sem valor de diária —{' '}
+                    <Link to="/diarias/aprovacao" className="font-semibold underline">cadastrar valores por cargo</Link>.
+                  </li>
+                )}
+                {painel.pendencias.rvtsSemColaborador > 0 && (
+                  <li>
+                    {painel.pendencias.rvtsSemColaborador} RVT(s) de conta sem vínculo com o cadastro de colaboradores.
                   </li>
                 )}
                 {painel.pendencias.reembolsosPendentes > 0 && (
@@ -267,12 +276,19 @@ export default function FechamentoPage() {
             </section>
           )}
 
+          <PainelComissoes
+            comissoes={painel.comissoes}
+            periodo={periodo}
+            travado={lote?.status === 'HOMOLOGADO'}
+            onAlterar={recarregar}
+          />
+
           {lote ? <DetalheLote lote={lote} /> : (
             <section className="rounded-xl border border-border bg-surface p-10 text-center space-y-2 shadow-xs">
               <FileSearch className="w-8 h-8 text-muted mx-auto" />
               <p className="text-sm font-semibold text-dark">Gere a prévia para conferir os valores da quinzena</p>
               <p className="text-xs text-muted">
-                Entram apenas RVTs homologados (RN05) com diária aprovada, comissões dos contratos (RN31) e reembolsos aprovados com comprovante (RN08).
+                Entram as diárias pela presença confirmada e pelos valores do cargo, as comissões lançadas e os reembolsos aprovados com comprovante (RN08).
               </p>
             </section>
           )}
@@ -302,7 +318,7 @@ export default function FechamentoPage() {
             </>
           }
           rotuloConfirmar="Confirmar estorno"
-          placeholder="Ex.: Diária de 03/11 lançada no contrato OBR-2026-021 em vez de OBR-2026-014."
+          placeholder="Ex.: Presença do Carlinhos confirmada com 5 dias, mas foram 4."
           ajuda="Obrigatória, mínimo de 15 caracteres. Fica registrada com autor e horário (RN17)."
           onCancelar={() => setEstornando(false)}
           onConfirmar={async (justificativa) => {
@@ -319,6 +335,110 @@ export default function FechamentoPage() {
 
 // ---------------------------------------------------------------------------
 
+/** Comissão livre por colaborador: o chefe decide o valor; o sistema só guarda */
+function PainelComissoes({
+  comissoes,
+  periodo,
+  travado,
+  onAlterar,
+}: {
+  comissoes: ComissaoQuinzena[]
+  periodo: PeriodoQuinzenal
+  travado: boolean
+  onAlterar: () => void
+}) {
+  const toast = useToast()
+  const [rascunho, setRascunho] = useState<Record<string, string>>({})
+  const [salvandoId, setSalvandoId] = useState<string | null>(null)
+  const total = comissoes.reduce((s, c) => s + c.valorCentavos, 0)
+
+  const salvar = async (c: ComissaoQuinzena) => {
+    const centavos = reaisParaCentavos(rascunho[c.colaboradorId] ?? '')
+    if (centavos === null) {
+      toast.error('Informe o valor em reais, com até 2 casas (ex.: 500,00).')
+      return
+    }
+    try {
+      setSalvandoId(c.colaboradorId)
+      await FechamentoApi.lancarComissao(periodo.ano, periodo.mes, periodo.quinzena, c.colaboradorId, centavos)
+      toast.success(`Comissão de ${c.nome}: ${formatarCentavos(centavos)}. Atualize a prévia.`)
+      setRascunho((r) => {
+        const resto = { ...r }
+        delete resto[c.colaboradorId]
+        return resto
+      })
+      onAlterar()
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Não foi possível lançar a comissão.')
+    } finally {
+      setSalvandoId(null)
+    }
+  }
+
+  return (
+    <section className="rounded-xl border border-border bg-surface shadow-xs overflow-hidden" aria-label="Comissões da quinzena">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 border-b border-border">
+        <div>
+          <h2 className="text-sm font-bold text-dark flex items-center gap-1.5"><Coins className="w-4 h-4 text-primary" /> Comissões da quinzena</h2>
+          <p className="text-xs text-muted mt-0.5">Valor decidido pelo chefe para cada pessoa. Não segue fórmula.</p>
+        </div>
+        <span className="text-sm font-bold text-dark">{formatarCentavos(total)}</span>
+      </div>
+      {comissoes.length === 0 ? (
+        <p className="p-6 text-sm text-muted">Nenhum colaborador ativo cadastrado.</p>
+      ) : (
+        <div className="overflow-x-auto max-h-96">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="bg-surface-subtle text-xs text-muted sticky top-0">
+              <tr>
+                <th className="p-3">Colaborador</th>
+                <th className="p-3 text-right">Comissão</th>
+                <th className="p-3">Novo valor (R$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comissoes.map((c) => {
+                const valor = rascunho[c.colaboradorId]
+                return (
+                  <tr key={c.colaboradorId} className="border-t border-border">
+                    <td className="p-3">
+                      <p className="font-semibold text-dark">{c.nome}</p>
+                      <p className="text-xs text-muted">{c.cargo}</p>
+                    </td>
+                    <td className="p-3 text-right">
+                      <p className="font-semibold text-dark">{formatarCentavos(c.valorCentavos)}</p>
+                      {c.lancadoPor && c.lancadoEm && (
+                        <p className="text-[11px] text-muted">{c.lancadoPor} · {formatarDataHora(c.lancadoEm)}</p>
+                      )}
+                    </td>
+                    <td className="p-3">
+                      <div className="flex items-center gap-2">
+                        <input
+                          aria-label={`Comissão de ${c.nome}`}
+                          inputMode="decimal"
+                          placeholder={formatarCentavos(c.valorCentavos).replace('R$ ', '')}
+                          value={valor ?? ''}
+                          onChange={(e) => setRascunho((r) => ({ ...r, [c.colaboradorId]: e.target.value }))}
+                          disabled={travado}
+                          className="h-9 w-28 rounded-lg border border-border bg-surface px-2 text-sm text-dark focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                        />
+                        <Button size="sm" variant="secondary" onClick={() => salvar(c)} disabled={travado || !valor || salvandoId === c.colaboradorId}>
+                          {salvandoId === c.colaboradorId ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                          Salvar
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
   const [tipo, setTipo] = useState<TipoItemFechamento | 'TODOS'>('TODOS')
   const itens = useMemo(
@@ -331,7 +451,7 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
     <>
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Totais do lote">
         <Total titulo="Diárias" centavos={lote.totais.diariasCentavos} Icone={Wallet} />
-        <Total titulo="Comissões" centavos={lote.totais.comissoesCentavos} Icone={Percent} />
+        <Total titulo="Comissões" centavos={lote.totais.comissoesCentavos} Icone={Coins} />
         <Total titulo="Reembolsos" centavos={lote.totais.reembolsosCentavos} Icone={ReceiptText} />
         <Total titulo="Total do lote" centavos={lote.totais.geralCentavos} Icone={CircleDollarSign} destaque />
       </section>
@@ -344,13 +464,11 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
           <p className="p-6 text-sm text-muted">Lote sem lançamentos nesta quinzena.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left text-sm">
+            <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="bg-surface-subtle text-xs text-muted">
                 <tr>
                   <th className="p-3">Beneficiário</th>
-                  <th className="p-3 text-right">Jornadas</th>
-                  <th className="p-3 text-right">Horas homologadas</th>
-                  <th className="p-3 text-right">Diárias (qtd.)</th>
+                  <th className="p-3 text-right">Presença (dias)</th>
                   <th className="p-3 text-right">Diárias</th>
                   <th className="p-3 text-right">Comissões</th>
                   <th className="p-3 text-right">Reembolsos</th>
@@ -360,10 +478,8 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
               <tbody>
                 {lote.resumoPorBeneficiario.map((r) => (
                   <tr key={r.beneficiario} className="border-t border-border">
-                    <td className="p-3 font-semibold text-dark" title={r.beneficiario}>{rotuloBeneficiario(r.beneficiario)}</td>
-                    <td className="p-3 text-right">{r.diarias}</td>
-                    <td className="p-3 text-right">{formatarHorasDecimal(r.horasHomologadas)}</td>
-                    <td className="p-3 text-right">{formatarQuantidade(r.quantidadeDiarias)}</td>
+                    <td className="p-3 font-semibold text-dark" title={r.beneficiario}>{r.beneficiario}</td>
+                    <td className="p-3 text-right">{r.presenca || '—'}</td>
                     <td className="p-3 text-right">{formatarCentavos(r.diariasCentavos)}</td>
                     <td className="p-3 text-right">{formatarCentavos(r.comissoesCentavos)}</td>
                     <td className="p-3 text-right">{formatarCentavos(r.reembolsosCentavos)}</td>
@@ -373,7 +489,7 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
               </tbody>
               <tfoot className="bg-surface-subtle font-bold text-dark">
                 <tr className="border-t border-border">
-                  <td className="p-3" colSpan={4}>Total</td>
+                  <td className="p-3" colSpan={2}>Total</td>
                   <td className="p-3 text-right">{formatarCentavos(lote.totais.diariasCentavos)}</td>
                   <td className="p-3 text-right">{formatarCentavos(lote.totais.comissoesCentavos)}</td>
                   <td className="p-3 text-right">{formatarCentavos(lote.totais.reembolsosCentavos)}</td>
@@ -424,8 +540,8 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
                     <td className="p-3">
                       <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${TIPO[i.tipo].classe}`}>{TIPO[i.tipo].rotulo}</span>
                     </td>
-                    <td className="p-3 text-dark" title={i.beneficiario}>{rotuloBeneficiario(i.beneficiario)}</td>
-                    <td className="p-3">{i.contratoCodigo}</td>
+                    <td className="p-3 text-dark" title={i.beneficiario}>{i.beneficiario}</td>
+                    <td className="p-3">{i.contratoCodigo ?? '—'}</td>
                     <td className="p-3 whitespace-nowrap">{i.referencia ? formatarDataIso(i.referencia) : '—'}</td>
                     <td className="p-3 text-xs text-muted font-mono">{descreverMemoria(i)}</td>
                     <td className="p-3 text-right font-semibold text-dark whitespace-nowrap">{formatarCentavos(i.valorCentavos)}</td>
@@ -442,7 +558,7 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
           </div>
         )}
         <p className="px-4 py-3 border-t border-border text-xs text-muted">
-          Valores em centavos inteiros, arredondamento bancário (meio para o par) aplicado uma única vez por lançamento (RNF06).
+          Valores em centavos inteiros, sem arredondamento: diárias são dias inteiros × valor do cargo e comissões são digitadas.
         </p>
       </section>
 
