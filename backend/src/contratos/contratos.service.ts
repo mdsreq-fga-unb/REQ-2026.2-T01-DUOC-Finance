@@ -1,4 +1,5 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { StatusContratoObra, StatusReembolso, StatusRvt } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { dataIsoValida, type ContratoDto } from './dto/contrato.dto.js';
@@ -8,7 +9,10 @@ const STATUS_VALIDOS = ['ATIVO', 'SUSPENSO', 'ENCERRADO'] as const;
 
 @Injectable()
 export class ContratosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly auditoria?: AuditoriaService,
+  ) {}
 
   private parseData(valor: string | null) {
     return valor ? new Date(`${valor}T00:00:00.000Z`) : null;
@@ -45,7 +49,7 @@ export class ContratosService {
   async criar(dto: ContratoDto) {
     if (!dto.codigo || !dto.nome) throw new BadRequestException('codigo e nome são obrigatórios.');
     await this.validarGestor(dto.gestorResponsavelId ?? null);
-    return this.prisma.contratoObra.create({
+    const criado = await this.prisma.contratoObra.create({
       data: {
         codigo: dto.codigo,
         nome: dto.nome,
@@ -63,6 +67,17 @@ export class ContratosService {
       if (erro.code === 'P2002') throw new BadRequestException('Já existe um contrato com este código.');
       throw erro;
     });
+    await this.auditoria?.registrar({
+      modulo: 'CONTRATOS',
+      acao: 'CONTRATO_CRIADO',
+      entidade: 'ContratoObra',
+      entidadeId: criado.id,
+      registro: `Contrato ${criado.codigo} — ${criado.nome}`,
+      antes: null,
+      depois: criado.status,
+      motivo: 'Cadastro de contrato de obra',
+    });
+    return criado;
   }
 
   async atualizar(id: string, dto: ContratoDto) {
@@ -95,12 +110,23 @@ export class ContratosService {
   }
 
   async encerrar(id: string) {
-    await this.obter(id);
-    return this.prisma.contratoObra.update({
+    const atual = await this.obter(id);
+    const encerrado = await this.prisma.contratoObra.update({
       where: { id },
       data: { status: StatusContratoObra.ENCERRADO },
       include: { gestorResponsavel: { select: { id: true, email: true, ativo: true } } },
     });
+    await this.auditoria?.registrar({
+      modulo: 'CONTRATOS',
+      acao: 'CONTRATO_ENCERRADO',
+      entidade: 'ContratoObra',
+      entidadeId: id,
+      registro: `Contrato ${atual.codigo}`,
+      antes: atual.status,
+      depois: 'ENCERRADO',
+      motivo: 'Encerramento administrativo do contrato',
+    });
+    return encerrado;
   }
 
   private async validarGestor(id: string | null) {
