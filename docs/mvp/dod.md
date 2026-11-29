@@ -117,6 +117,37 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-216:START -->
+??? info "PR #216 — Docs/193 reconciliacao rastreabilidade (Gustavo2703 • 2026-11-29)"
+
+    - **Pull Request:** [#216](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/216) • **Issues:** #181, #193 • **Requisitos:** `CAR-07`, `RF14`, `RF18`, `RF25`, `RNF01`, `RNF03`, `RNF07`, `RNF13`, `RNF14`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 3 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/01-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/02-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/02-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/03-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/03-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/04-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/04-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/05-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/05-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-216:END -->
+
 <!-- PR-207:START -->
 ??? info "PR #207 — docs: revisar evidências e status dos RNFs (#195) (Matheus-S-Camargo • 2026-11-29)"
 
