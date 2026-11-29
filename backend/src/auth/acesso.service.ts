@@ -3,7 +3,9 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Role } from './role.enum.js';
 
@@ -16,7 +18,10 @@ const usuarioPublico = {
 
 @Injectable()
 export class AcessoService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly auditoria?: AuditoriaService,
+  ) {}
 
   listarUsuarios() {
     return this.prisma.usuario.findMany({
@@ -80,6 +85,17 @@ export class AcessoService {
           papelNovo: papel,
         },
       });
+      await this.auditoria?.registrar({
+        modulo: 'ACESSOS',
+        acao: 'PAPEL_ALTERADO',
+        entidade: 'Usuario',
+        entidadeId: usuarioId,
+        registro: `Papel de ${usuario.email}`,
+        antes: usuario.papel,
+        depois: papel,
+        motivo: 'Alteração administrativa de perfil RBAC',
+        autorId: operadorId,
+      });
       return atualizado;
     });
   }
@@ -115,6 +131,17 @@ export class AcessoService {
           ativoAnterior: usuario.ativo,
           ativoNovo: ativo,
         },
+      });
+      await this.auditoria?.registrar({
+        modulo: 'ACESSOS',
+        acao: ativo ? 'CONTA_ATIVADA' : 'CONTA_DESATIVADA',
+        entidade: 'Usuario',
+        entidadeId: usuarioId,
+        registro: `Conta ${usuario.email}`,
+        antes: usuario.ativo ? 'Ativa' : 'Desativada',
+        depois: ativo ? 'Ativa' : 'Desativada',
+        motivo: ativo ? 'Reativação administrativa de conta' : 'Desativação administrativa de conta',
+        autorId: operadorId,
       });
       return atualizado;
     });

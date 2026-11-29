@@ -20,7 +20,7 @@ export class ReembolsosController {
 
   /** RF07 — multipart com campo de arquivo único chamado "comprovante". */
   @Post()
-  @Roles(Role.TECNICO_CAMPO, Role.GESTOR_OBRAS, Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO, Role.GESTOR_OBRAS, Role.ADMIN_FINANCEIRO)
   @UseInterceptors(FileInterceptor('comprovante',  {
     limits: { fileSize: LIMITE_COMPROVANTE_BYTES, files: 1 },
   }))
@@ -41,14 +41,14 @@ export class ReembolsosController {
 
   /** RF07 — contratos ativos disponíveis para vincular despesas de reembolso. */
   @Get('contratos-ativos')
-  @Roles(Role.TECNICO_CAMPO, Role.GESTOR_OBRAS, Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO, Role.GESTOR_OBRAS, Role.ADMIN_FINANCEIRO)
   listarContratosAtivos() {
     return this.service.listarContratosAtivos();
   }
 
-  /** RF08 — lista global somente para ADMIN_FINANCEIRO. */
+  /** RF08 — lista global para ADMIN_FINANCEIRO e ADMIN_SISTEMA. */
   @Get()
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   listarAdministrativo() {
     return this.service.listarAdministrativo();
   }
@@ -76,7 +76,7 @@ export class ReembolsosController {
 
   /** RF08 — permite decidir uma única vez; parecer sempre obrigatório. */
   @Post(':id/deliberacao')
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   deliberar(
     @UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string },
     @Param('id', new ParseUUIDPipe()) id: string,
