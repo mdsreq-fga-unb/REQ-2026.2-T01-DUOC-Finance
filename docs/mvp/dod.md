@@ -109,6 +109,29 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-214:START -->
+??? info "PR #214 — alinha ambiguidades mvp (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#214](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/214) • **Issues:** #126, #190 • **Requisitos:** `CAR-02`, `CAR-03`, `CAR-05`, `CAR-06`, `RF05`, `RF06`, `RF09`, `RF20`, `RF21`, `RF33`, `RF34`, `RF35`, `RF37`, `RF40`, `RNF08`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 7 aceito(s), 0 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-214/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-214/02-evidencia-02.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/03-evidencia-03.png" alt="Evidência 03">
+        <span class="req-evidence-media-caption">Evidência 03 (<code>pr-214/03-evidencia-03.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-214:END -->
+
 <!-- PR-215:START -->
 ??? info "PR #215 — Docs/ordem execucao dependencias (Pnery2004 • 2026-11-29)"
 
