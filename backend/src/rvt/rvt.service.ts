@@ -4,9 +4,11 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
   PayloadTooLargeException,
   UnprocessableEntityException,
 } from '@nestjs/common';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import {
   Prisma,
   StatusContratoObra,
@@ -208,6 +210,7 @@ export class RvtService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: EvidenciasStorageService,
+    @Optional() private readonly auditoria?: AuditoriaService,
   ) {}
 
   async listarContratosAtivos(): Promise<ContratoObraResumo[]> {
@@ -217,13 +220,15 @@ export class RvtService {
         id: true,
         codigo: true,
         nome: true,
-        cliente: { select: { nome: true } },
+        cliente: true,
+        clienteCadastro: { select: { nome: true } },
       },
       orderBy: { codigo: 'asc' },
     });
-    return obras.map(({ cliente, ...obra }) => ({
+    // Prefere o cadastro de clientes (DER); senão, o nome em texto livre (CAR-05)
+    return obras.map(({ cliente, clienteCadastro, ...obra }) => ({
       ...obra,
-      cliente: cliente?.nome ?? null,
+      cliente: clienteCadastro?.nome ?? cliente,
     }));
   }
 
@@ -541,6 +546,17 @@ export class RvtService {
         include: INCLUDE_RVT,
       });
     });
+    await this.auditoria?.registrar({
+      modulo: 'RVT',
+      acao: dto.decisao === 'REJEITAR' ? 'RVT_REJEITADO' : 'RVT_HOMOLOGADO',
+      entidade: 'Rvt',
+      entidadeId: rvtId,
+      registro: `RVT ${rvt.contrato.codigo} · ${rvt.dataJornada.toISOString().slice(0, 10)}`,
+      antes: 'PENDENTE',
+      depois: rvt.status,
+      motivo: dto.parecer ?? 'Conferência técnica de evidências',
+      autorId: gestor.usuarioId,
+    });
     return mapearRvtGestor(rvt, agora);
   }
 
@@ -752,6 +768,17 @@ export class RvtService {
     const atualizado = await this.prisma.rvt.findUniqueOrThrow({
       where: { id: rvtId },
       include: INCLUDE_RVT,
+    });
+
+    await this.auditoria?.registrar({
+      modulo: 'RVT',
+      acao: decisao === 'HOMOLOGADO' ? 'RVT_HOMOLOGADO_FINANCEIRO' : 'RVT_REJEITADO_FINANCEIRO',
+      entidade: 'Rvt',
+      entidadeId: rvtId,
+      registro: `RVT ${atualizado.contrato.codigo} · ${atualizado.dataJornada.toISOString().slice(0, 10)}`,
+      antes: 'PENDENTE',
+      depois: decisao,
+      motivo: decisao === 'REJEITADO' ? motivo : 'Homologação administrativa financeira',
     });
 
     return mapearRvt(atualizado);

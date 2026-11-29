@@ -107,6 +107,9 @@ model Usuario {
   eventosRecebidos      EventoAcesso[]         @relation("EventosRecebidos")
   reembolsosSolicitados SolicitacaoReembolso[] @relation("ReembolsosSolicitados")
   reembolsosDeliberados SolicitacaoReembolso[] @relation("ReembolsosDeliberados")
+  adiantamentosSolicitados SolicitacaoAdiantamento[] @relation("AdiantamentosSolicitados")
+  adiantamentosDeliberados SolicitacaoAdiantamento[] @relation("AdiantamentosDeliberados")
+  eventosAuditoria         TrilhaAuditoria[]         @relation("AuditoriaAutor")
 
   @@map("usuario")
 }
@@ -242,6 +245,16 @@ model ContratoObra {
   /// Extensão ao DER: identificação exibida nas telas
   codigo              String             @unique
   nome                String
+  /// Extensão ao DER (transitória): nome do cliente em texto livre, usado
+  /// pelo CRUD de contratos (CAR-05) até o cadastro de clientes (RF33)
+  /// preencher id_cliente
+  cliente             String?
+  /// Extensão ao DER (CAR-05): dados do contrato e base do rateio
+  descricao           String?            @db.Text
+  centroCusto         String?            @map("centro_custo") @db.VarChar(80)
+  valorDiariaCentavos Int                @default(0) @map("valor_diaria_centavos")
+  dataInicio          DateTime?          @map("data_inicio") @db.Date
+  dataFim             DateTime?          @map("data_fim") @db.Date
   /// Extensão ao DER: obra suspensa/encerrada não recebe apontamentos
   status              StatusContratoObra @default(ATIVO)
   /// Opcional enquanto o cadastro de clientes (RF33) não existir
@@ -252,13 +265,14 @@ model ContratoObra {
   createdAt           DateTime           @default(now()) @map("created_at")
   updatedAt           DateTime           @updatedAt @map("updated_at")
 
-  cliente           Cliente?          @relation(fields: [clienteId], references: [id])
-  endereco          Endereco?         @relation(fields: [enderecoId], references: [id])
-  gestorResponsavel Usuario?          @relation(fields: [gestorResponsavelId], references: [id], onDelete: SetNull)
+  clienteCadastro   Cliente?                  @relation(fields: [clienteId], references: [id])
+  endereco          Endereco?                 @relation(fields: [enderecoId], references: [id])
+  gestorResponsavel Usuario?                  @relation(fields: [gestorResponsavelId], references: [id], onDelete: SetNull)
   colaboradores     ObraColaborador[]
   custos            Custo[]
   apontamentos      Rvt[]
   reembolsos        SolicitacaoReembolso[]
+  adiantamentos     SolicitacaoAdiantamento[]
 
   @@index([clienteId])
   @@index([gestorResponsavelId])
@@ -416,6 +430,7 @@ model SolicitacaoReembolso {
   parecer           String?          @db.Text
   deliberadoPorId   String?          @map("deliberado_por_id")
   deliberadoEm      DateTime?        @map("deliberado_em")
+  notificacaoLidaEm DateTime? @map("notificacao_lida_em")
 
   // Guardar apenas metadados e referência privada ao arquivo, nunca URL pública.
   comprovanteNomeOriginal String     @map("comprovante_nome_original") @db.VarChar(255)
@@ -437,4 +452,64 @@ model SolicitacaoReembolso {
   @@index([status, createdAt])
   @@index([rvtId])
   @@map("solicitacoes_reembolso")
+}
+
+// CAR-04 · Adiantamentos operacionais (RF28/RF29)
+enum StatusAdiantamento {
+  PENDENTE
+  APROVADO
+  REJEITADO
+}
+
+model SolicitacaoAdiantamento {
+  id               String            @id @default(uuid())
+  codigo           String            @unique @db.VarChar(32)
+  solicitanteId    String            @map("solicitante_id")
+  contratoId       String            @map("contrato_id")
+  justificativa    String            @db.Text
+  valorCentavos    Int               @map("valor_centavos")
+  status           StatusAdiantamento @default(PENDENTE)
+  parecer          String?           @db.Text
+  deliberadoPorId  String?           @map("deliberado_por_id")
+  deliberadoEm     DateTime?         @map("deliberado_em")
+  notificacaoLidaEm DateTime? @map("notificacao_lida_em")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  solicitante   Usuario      @relation("AdiantamentosSolicitados", fields: [solicitanteId], references: [id], onDelete: Restrict)
+  deliberadoPor Usuario?     @relation("AdiantamentosDeliberados", fields: [deliberadoPorId], references: [id], onDelete: Restrict)
+  contrato      ContratoObra @relation(fields: [contratoId], references: [id], onDelete: Restrict)
+
+  @@index([solicitanteId, createdAt])
+  @@index([contratoId, status])
+  @@index([status, createdAt])
+  @@map("solicitacoes_adiantamento")
+}
+
+// ---------------------------------------------------------------------------
+// CAR-08 · Trilha de Auditoria Unificada (RF15 / RF16, append-only)
+// ---------------------------------------------------------------------------
+model TrilhaAuditoria {
+  id           String   @id @default(uuid())
+  codigo       String   @unique @db.VarChar(32)
+  modulo       String   @db.VarChar(40)
+  acao         String   @db.VarChar(60)
+  entidade     String   @db.VarChar(60)
+  entidadeId   String   @map("entidade_id") @db.VarChar(80)
+  registro     String   @db.VarChar(160)
+  antes        String?  @db.VarChar(255)
+  depois       String?  @db.VarChar(255)
+  motivo       String?  @db.Text
+  autorId      String?  @map("autor_id")
+  autorEmail   String   @map("autor_email") @db.VarChar(254)
+  autorPapel   String   @map("autor_papel") @db.VarChar(40)
+  metadados    Json?
+  ocorridoEm   DateTime @default(now()) @map("ocorrido_em")
+
+  autor        Usuario? @relation("AuditoriaAutor", fields: [autorId], references: [id], onDelete: SetNull)
+
+  @@index([ocorridoEm])
+  @@index([modulo, ocorridoEm])
+  @@index([autorId, ocorridoEm])
+  @@map("trilha_auditoria")
 }

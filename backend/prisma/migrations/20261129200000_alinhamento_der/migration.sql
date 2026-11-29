@@ -1,6 +1,9 @@
 -- Alinha o esquema ao DER (docs/mvp/modelagem_bd.md).
--- Tabelas existentes são RENOMEADAS (não recriadas): nenhum dado é perdido,
--- exceto a coluna livre "contratos_obra.cliente", substituída pela FK id_cliente.
+-- Tabelas existentes são RENOMEADAS (não recriadas): nenhum dado é perdido.
+-- Roda depois das migrations do develop até a CAR-08 (20261129151000), que
+-- ainda usam os nomes antigos (usuarios, contratos_obra, rvts...).
+-- A coluna livre "obras.cliente" é mantida enquanto o CRUD de contratos
+-- (CAR-05) não usar o cadastro de clientes (FK id_cliente).
 
 -- ===========================================================================
 -- 1. Novos tipos
@@ -119,8 +122,7 @@ ALTER TABLE "obras" RENAME CONSTRAINT "contratos_obra_pkey" TO "obras_pkey";
 ALTER INDEX "contratos_obra_codigo_key" RENAME TO "obras_codigo_key";
 ALTER INDEX "contratos_obra_gestor_responsavel_id_idx" RENAME TO "obras_gestor_responsavel_id_idx";
 ALTER TABLE "obras" RENAME CONSTRAINT "contratos_obra_gestor_responsavel_id_fkey" TO "obras_gestor_responsavel_id_fkey";
--- O nome do cliente passa a vir da entidade Cliente (FK id_cliente)
-ALTER TABLE "obras" DROP COLUMN "cliente";
+-- FK para o cadastro de clientes; a coluna texto "cliente" continua (CAR-05)
 ALTER TABLE "obras"
   ADD COLUMN "id_cliente" TEXT,
   ADD COLUMN "id_endereco" TEXT;
