@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Clock3, Eye, FileText, ReceiptText, Search, Wallet } from 'lucide-react'
 import Button from '../components/ui/Button'
+import PainelAdiantamentos from '../components/adiantamentos/PainelAdiantamentos'
+import type { TotalAdiantamentos } from '../services/adiantamentos.service'
 import { ReembolsosApi } from '../services/reembolsos.service'
 import type { ReembolsoApi, StatusReembolso } from '../types/reembolso-api'
 
@@ -14,6 +16,7 @@ function Cartao({titulo,valor,Icone}:{titulo:string;valor:string;Icone:typeof Cl
 
 export default function ReembolsosAdminPage(){
   const [registros,setRegistros]=useState<ReembolsoApi[]>([])
+  const [totaisAdiantamentos,setTotaisAdiantamentos]=useState<TotalAdiantamentos[]|null>(null)
   const [carregando,setCarregando]=useState(true)
   const [erro,setErro]=useState('')
   const [tentativa,setTentativa]=useState(0)
@@ -44,7 +47,7 @@ export default function ReembolsosAdminPage(){
       <Cartao titulo="Aguardando aprovação" valor={dinheiro(pendentes.reduce((s,r)=>s+r.valorCentavos,0))} Icone={Clock3}/>
       <Cartao titulo="Total aprovado" valor={dinheiro(aprovados.reduce((s,r)=>s+(r.valorAprovadoCentavos??r.valorCentavos),0))} Icone={CheckCircle2}/>
       <Cartao titulo="Reembolsos" valor={String(registros.length).padStart(2,'0')} Icone={ReceiptText}/>
-      <Cartao titulo="Adiantamentos" valor="—" Icone={Wallet}/>
+      <Cartao titulo="Adiantamentos aprovados" valor={totaisAdiantamentos===null?"Sem dados":dinheiro(totaisAdiantamentos.find(t=>t.status==='APROVADO')?.valorCentavos??0)} Icone={Wallet}/>
     </section>
     <section className="rounded-xl border border-border bg-surface shadow-xs overflow-hidden">
       <div className="flex gap-4 border-b border-border px-4" role="tablist" aria-label="Filtrar por situação">
@@ -55,6 +58,7 @@ export default function ReembolsosAdminPage(){
       <div className="overflow-x-auto"><table className="w-full min-w-[800px] text-left text-sm"><thead className="bg-surface-subtle text-xs text-muted"><tr><th className="p-3">Solicitação</th><th className="p-3">Colaborador (conta)</th><th className="p-3">Contrato / obra</th><th className="p-3">Valor</th><th className="p-3">Status</th><th className="p-3">Ações</th></tr></thead><tbody>{filtrados.map(r=><tr className="border-t border-border" key={r.id}><td className="p-3 font-semibold">{r.codigo}</td><td className="p-3">{r.solicitante.email}</td><td className="p-3">{r.contrato.nome}</td><td className="p-3">{dinheiro(r.valorCentavos)}</td><td className="p-3">{nomes[r.status]}</td><td className="p-3 whitespace-nowrap"><button onClick={()=>setDetalheId(v=>v===r.id?null:r.id)} className="text-primary font-semibold hover:underline inline-flex gap-1 items-center"><Eye className="h-4 w-4"/> Detalhes</button>{r.status==='PENDENTE'&&<Link className="ml-4 font-semibold text-primary hover:underline" to={`/reembolsos/administracao/${r.id}/deliberar`}>Deliberar</Link>}</td></tr>)}</tbody></table></div>}
       {!carregando&&<p className="px-4 py-3 border-t border-border text-xs text-muted">{filtrados.length} solicitação(ões) exibidas (até 100 registros recentes)</p>}
     </section>
+    <PainelAdiantamentos administrativo onTotais={setTotaisAdiantamentos}/>
     {detalhe&&<section className="rounded-xl border border-border bg-surface p-6 space-y-2 text-sm"><h2 className="font-semibold text-lg">Conferência · {detalhe.codigo}</h2><p>{detalhe.categoria} · {dinheiro(detalhe.valorCentavos)}</p><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p>{detalhe.status==='PENDENTE'&&<Link className="text-primary font-semibold underline" to={`/reembolsos/administracao/${detalhe.id}/deliberar`}>Abrir deliberação</Link>}</section>}
   </div>
 }
