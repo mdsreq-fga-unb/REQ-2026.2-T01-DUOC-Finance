@@ -117,6 +117,16 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-225:START -->
+??? info "PR #225 — Feat/152 migration banco de dados (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#225](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/225) • **Issues:** #152 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-03`, `CAR-04`, `CAR-05`, `CAR-07`, `CAR-08`, `RF04`, `RF23`, `RF32`, `RF35`, `RNF06`, `RNF07`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 1 aceito(s), 7 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-225:END -->
+
 <!-- PR-223:START -->
 ??? info "PR #223 — Implementa Trilha de Auditoria e ajustes quanto a conexão das apis e estrutura visual da aplicação (Szervinsk • 2026-11-29)"
 
