@@ -117,6 +117,21 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-207:START -->
+??? info "PR #207 — docs: revisar evidências e status dos RNFs (#195) (Matheus-S-Camargo • 2026-11-29)"
+
+    - **Pull Request:** [#207](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/207) • **Issues:** #195 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RNF02`, `RNF03`, `RNF04`, `RNF15`, `RNF16`, `RNF17`, `RNF18`, `RNF19`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 3 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-207/01-screenshot-40.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-207/01-screenshot-40.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-207:END -->
+
 <!-- PR-214:START -->
 ??? info "PR #214 — alinha ambiguidades mvp (Pnery2004 • 2026-11-29)"
 
