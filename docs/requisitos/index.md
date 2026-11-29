@@ -5,6 +5,8 @@ Este capítulo consolida o **Catálogo Geral de Requisitos de Software** do sist
 
 Todos os elementos estão interligados por **vínculos bidirecionais navegáveis**: ao consultar um Requisito Funcional, é possível transicionar diretamente para suas Regras de Negócio e Requisitos Não Funcionais condicionantes e, a partir de qualquer regra ou métrica, retornar imediatamente aos requisitos que a executam.
 
+**Organização do backlog.** Este catálogo é o backlog do produto. Cada requisito funcional corresponde a uma história de usuário (US01 a US40, relação 1:1 com RF01 a RF40), agrupada por Objetivo Específico (OE) e Característica (CAR), com prioridade (quadrante da Matriz 4 × 4), destinação (MVP ou Pós-MVP) e status de execução por incremento. A equipe não mantém um User Story Map separado: a leitura por jornada, com atividades, perfis e histórias por incremento, está em [Organização do Backlog](priorizacao.md#organizacao-do-backlog-por-jornada), e a ordem de execução considerando as dependências entre requisitos está em [Ordem de Execução](priorizacao.md#ordem-de-execucao).
+
 <a id="catalogo-funcionais"></a><a id="especificacao-modular-dos-requisitos"></a><a id="catalogo-geral-consolidado"></a><a id="atores-do-sistema-e-matriz-canonica-de-papeis-rbac"></a>
 Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicamente entre os **91 Itens Estruturantes** do catálogo (**40 Requisitos Funcionais**, **31 Regras de Negócio** e **20 Requisitos Não Funcionais**). Cada card consolida a especificação oficial, critérios de aceitação DoR/DoD e rastreabilidade direta com os **elementos estruturantes do projeto** como <a href="../visao-produto/solucao-proposta/#oe1-padronizar-e-unificar-os-dados" class="req-tag req-tag-oe"># OEs ↗</a>, <a href="../visao-produto/solucao-proposta/#23-caracteristicas-do-produto-car" class="req-tag req-tag-car"># CARs ↗</a>, <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix"># Matriz 4 × 4 ↗</a>, <a href="governanca-conformidade/" class="req-tag req-tag-law"># Governança & CLT/LGPD ↗</a>, <a href="#catalogo-regras-de-negocio" class="req-tag req-tag-rn"># RNs ↗</a> e <a href="#catalogo-nao-funcionais" class="req-tag req-tag-rnf"># RNFs ↗</a>.
 
@@ -956,7 +958,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) gera um extrato preliminar consolidado para a competência mensal e contratos de obra selecionados, computando estritamente os apontamentos de campo previamente homologados pelo Gestor Operacional de Obras (RF32, RN05) e aplicando as fórmulas de diárias técnicas e comissões simplificadas parametrizadas (RN25, RN31) para conferência supervisionada antes do fechamento definitivo.</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) gera um extrato preliminar consolidado para a competência quinzenal e contratos de obra selecionados, computando estritamente os apontamentos de campo previamente homologados pelo Gestor Operacional de Obras (RF32, RN05) e aplicando as fórmulas de diárias técnicas e comissões simplificadas parametrizadas (RN25, RN31) para conferência supervisionada antes do fechamento definitivo.</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -1086,6 +1088,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>1,20</strong>). Destinação: <strong>MVP</strong>.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q2">Ver Posição no Mapa da Matriz 4×4 ↗</a>
       </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF32</strong> (apontamentos homologados, RN05) e <strong>RF27</strong> (tabela de diárias vigente, RN25/RN31). Inicia a integração após a estabilização do RF32; seu DoD só é declarado após o DoD do RF32. É pré-requisito do <strong>RF06</strong>.</span>
+        <a href="priorizacao/#rf05-dependencia-rf32" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
+      </div>
     </div>
 
   </div>
@@ -1141,7 +1147,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>), após conferir o extrato preliminar consolidado (RF05), confirma formalmente a homologação do lote da competência mensal dos contratos selecionados. A confirmação encerra a competência, processando exclusivamente apontamentos homologados e despesas com comprovante fiscal validado (RN05, RN08), bloqueia compulsoriamente os apontamentos e despesas contra qualquer modificação direta, grava o carimbo de homologação com UTC e autor na trilha de auditoria (RN17) e emite o extrato financeiro definitivo para conciliação contábil; eventuais retificações posteriores durante a vigência do MVP seguem o Procedimento Operacional de Exceção Assistida (solicitação justificada pelo Gestor, autorização e reabertura pelo Administrador Financeiro, retificação pontual via <a href="#rf35" class="req-tag req-tag-rf"># RF35 ↗</a> com preservação da trilha de auditoria [RN17, RNF15, RNF16] e nova homologação via RF06; o estorno automatizado em lote <a href="#rf21" class="req-tag req-tag-rf"># RF21 ↗</a> constitui funcionalidade evolutiva pós-MVP).</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>), após conferir o extrato preliminar consolidado (RF05), confirma formalmente a homologação do lote da competência quinzenal dos contratos selecionados. A confirmação encerra a competência, processando exclusivamente apontamentos homologados e despesas com comprovante fiscal validado (RN05, RN08), bloqueia compulsoriamente os apontamentos e despesas contra qualquer modificação direta, grava o carimbo de homologação com UTC e autor na trilha de auditoria (RN17) e emite o extrato financeiro definitivo para conciliação contábil; eventuais retificações posteriores durante a vigência do MVP seguem o Procedimento Operacional de Exceção Assistida (solicitação justificada pelo Gestor, autorização e reabertura pelo Administrador Financeiro, retificação pontual via <a href="#rf35" class="req-tag req-tag-rf"># RF35 ↗</a> com preservação da trilha de auditoria [RN17, RNF15, RNF16] e nova homologação via RF06; o estorno automatizado em lote <a href="#rf21" class="req-tag req-tag-rf"># RF21 ↗</a> constitui funcionalidade evolutiva pós-MVP).</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -1696,7 +1702,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) dispara a apropriação de custos da competência mensal, e os valores de apontamentos e diárias homologados pelo Gestor Operacional de Obras (RF32, RN05), juntamente com os reembolsos aprovados pelo Administrador Financeiro (RF08) são alocados diretamente aos respectivos contratos ativos e centros de custo cadastrados (RF33, RF34), sem duplicar nem sobrepor os relatórios de folha CLT legados (RN09, RN10, RN11).</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) dispara a apropriação de custos da competência quinzenal, e os valores de apontamentos e diárias homologados pelo Gestor Operacional de Obras (RF32, RN05), juntamente com os reembolsos aprovados pelo Administrador Financeiro (RF08) são alocados diretamente aos respectivos contratos ativos e centros de custo cadastrados (RF33, RF34), sem duplicar nem sobrepor os relatórios de folha CLT legados (RN09, RN10, RN11).</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -1825,6 +1831,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-metrics-footer">
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>0,90</strong>). Destinação: <strong>MVP</strong>.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q2">Ver Posição no Mapa da Matriz 4×4 ↗</a>
+      </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF06</strong> (diárias homologadas), <strong>RF08</strong> (reembolsos aprovados), <strong>RF33</strong> (contratos) e <strong>RF34</strong> (ao menos um centro de custo por contrato, RN11). É pré-requisito do <strong>RF10</strong> e do <strong>RF11</strong>.</span>
+        <a href="priorizacao/#rf09-contratos-centros-de-custo" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
       </div>
     </div>
 
@@ -3814,7 +3824,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) seleciona a competência mensal e os contratos de obras e importa as presenças homologadas disponibilizadas pelo painel (*dashboard*) do sistema externo *FLIT*. Os registros importados são vinculados a cada colaborador e contrato na competência selecionada, viabilizando a apuração financeira de horas sem modificar os dados de origem no *FLIT*.</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) seleciona a competência quinzenal e os contratos de obras e importa as presenças homologadas disponibilizadas pelo painel (*dashboard*) do sistema externo *FLIT*. Os registros importados são vinculados a cada colaborador e contrato na competência selecionada, viabilizando a apuração financeira de horas sem modificar os dados de origem no *FLIT*.</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -6200,6 +6210,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>2,40</strong>). Destinação: <strong>MVP</strong>.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q1">Ver Posição no Mapa da Matriz 4×4 ↗</a>
       </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF04</strong> (apontamentos submetidos). É pré-requisito do <strong>RF05</strong> e, por meio do fechamento homologado, do <strong>RF09</strong> (RN05).</span>
+        <a href="priorizacao/#rf05-dependencia-rf32" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
+      </div>
     </div>
 
   </div>
@@ -6384,6 +6398,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-metrics-footer">
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>1,80</strong>). Destinação: <strong>MVP</strong>. Estimativa ratificada após a decomposição: as 8 h cobrem apenas o cadastro; a atualização (RF37/US37) e a consulta (RF38/US38) possuem histórias e estimativas próprias.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q1">Ver Posição no Mapa da Matriz 4×4 ↗</a>
+      </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Evolui a estrutura mínima de contratos já usada por RF04, RF32 e RF07, sem criar cadastro paralelo. É pré-requisito do <strong>RF34</strong>, <strong>RF37</strong>, <strong>RF38</strong> e <strong>RF09</strong>.</span>
+        <a href="priorizacao/#rf09-contratos-centros-de-custo" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
       </div>
     </div>
 
@@ -6570,12 +6588,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>1,80</strong>). Destinação: <strong>MVP</strong>. Estimativa ratificada após a decomposição: as 8 h cobrem apenas o cadastro; a atualização (RF39/US39) e os tetos orçamentários (RF40/US40) possuem histórias e estimativas próprias.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q1">Ver Posição no Mapa da Matriz 4×4 ↗</a>
       </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF33</strong> (contrato ativo). É pré-requisito do <strong>RF09</strong>: contrato sem centro de custo não recebe apropriação (RN11).</span>
+        <a href="priorizacao/#rf09-contratos-centros-de-custo" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
+      </div>
     </div>
 
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf35" data-type="rf" data-rf="RF35" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="TECNICO_CAMPO" data-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar horas, escopo e anexos de um apontamento ainda pendente de homologação dentro de 5 dias úteis, para que eu corrija erros sem depender de reabertura pela gestão. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-search-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar horas, escopo e anexos de um apontamento ainda pendente de homologação dentro de 5 dias úteis, para que eu corrija erros sem depender de reabertura pela gestão. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-exec="dev">
+<details class="req-card req-card-rf req-card-oe1" id="rf35" data-type="rf" data-rf="RF35" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="TECNICO_CAMPO" data-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar um apontamento pendente ou rejeitado dentro do prazo aplicável, para corrigir os dados e reenviá-lo para homologação. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-search-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar um apontamento pendente ou rejeitado dentro do prazo aplicável, para corrigir os dados e reenviá-lo para homologação. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-exec="dev">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
@@ -7795,7 +7817,7 @@ As **31 Regras de Negócio (RN01 a RN31)** governam a lógica de domínio, integ
   </div>
 </details>
 
-<details class="req-card req-card-rn req-card-oe1" id="rn02" data-type="rn" data-rn="RN02" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; após submissão e homologação, a edição é bloqueada, permitindo retificação apenas após deliberação de recusa com justificativa obrigatória. rf04 rf32 rf35 regra negocio dominio" data-search-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; após submissão e homologação, a edição é bloqueada, permitindo retificação apenas após deliberação de recusa com justificativa obrigatória. rf04 rf32 rf35 regra negocio dominio">
+<details class="req-card req-card-rn req-card-oe1" id="rn02" data-type="rn" data-rn="RN02" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; enquanto pendente de homologação, o técnico pode retificá-lo até cinco dias úteis após o envio mais recente; se rejeitado, abre-se novo prazo de cinco dias úteis a partir da notificação da rejeição; cada reenvio inicia nova janela; apontamentos homologados não podem ser retificados. rf04 rf32 rf35 regra negocio dominio" data-search-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; enquanto pendente de homologação, o técnico pode retificá-lo até cinco dias úteis após o envio mais recente; se rejeitado, abre-se novo prazo de cinco dias úteis a partir da notificação da rejeição; cada reenvio inicia nova janela; apontamentos homologados não podem ser retificados. rf04 rf32 rf35 regra negocio dominio">
 
   <summary class="req-card-summary">
     <div class="req-summary-chips">

@@ -117,6 +117,75 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-214:START -->
+??? info "PR #214 — alinha ambiguidades mvp (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#214](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/214) • **Issues:** #126, #190 • **Requisitos:** `CAR-02`, `CAR-03`, `CAR-05`, `CAR-06`, `RF05`, `RF06`, `RF09`, `RF20`, `RF21`, `RF33`, `RF34`, `RF35`, `RF37`, `RF40`, `RNF08`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 7 aceito(s), 0 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-214/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-214/02-evidencia-02.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/03-evidencia-03.png" alt="Evidência 03">
+        <span class="req-evidence-media-caption">Evidência 03 (<code>pr-214/03-evidencia-03.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-214:END -->
+
+<!-- PR-215:START -->
+??? info "PR #215 — Docs/ordem execucao dependencias (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#215](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/215) • **Issues:** #201 • **Requisitos:** `CAR-02`, `CAR-03`, `CAR-04`, `CAR-05`, `CAR-06`, `RF04`, `RF05`, `RF06`, `RF09`, `RF22`, `RF25`, `RF26`, `RF27`, `RF32`, `RF33`, `RF34`, `RF39`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 7 aceito(s), 0 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-215/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-215/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-215/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-215/02-evidencia-02.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-215:END -->
+
+<!-- PR-220:START -->
+??? info "PR #220 — Feat/rateio por contrato e custos (gih7915 • 2026-11-29)"
+
+    - **Pull Request:** [#220](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/220) • **Issues:** #211 • **Requisitos:** `CAR-05`, `CAR-06`, `RF09`, `RF10`, `RF11`, `RF33`, `RF37`, `RF38`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 3 aceito(s), 5 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/01-evidencia-testes-backend.png" alt="evidencia-testes-backend">
+        <span class="req-evidence-media-caption">evidencia-testes-backend (<code>pr-220/01-evidencia-testes-backend.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/02-evidencia-testes-frontend.png" alt="evidencia-testes-frontend">
+        <span class="req-evidence-media-caption">evidencia-testes-frontend (<code>pr-220/02-evidencia-testes-frontend.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/03-evidencia-dashboard.png" alt="evidencia-dashboard">
+        <span class="req-evidence-media-caption">evidencia-dashboard (<code>pr-220/03-evidencia-dashboard.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/04-evidencia-contratos-rateio.png" alt="evidencia-contratos-rateio">
+        <span class="req-evidence-media-caption">evidencia-contratos-rateio (<code>pr-220/04-evidencia-contratos-rateio.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-220:END -->
+
 <!-- PR-189:START -->
 ??? info "PR #189 — Feat/184 prestacao contas reembolsos (Gustavo2703 • 2026-11-21)"
 
