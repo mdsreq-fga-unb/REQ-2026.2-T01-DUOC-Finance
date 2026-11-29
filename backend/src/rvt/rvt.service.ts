@@ -212,12 +212,23 @@ export class RvtService {
     @Optional() private readonly auditoria?: AuditoriaService,
   ) {}
 
-  listarContratosAtivos(): Promise<ContratoObraResumo[]> {
-    return this.prisma.contratoObra.findMany({
+  async listarContratosAtivos(): Promise<ContratoObraResumo[]> {
+    const obras = await this.prisma.contratoObra.findMany({
       where: { status: StatusContratoObra.ATIVO },
-      select: { id: true, codigo: true, nome: true, cliente: true },
+      select: {
+        id: true,
+        codigo: true,
+        nome: true,
+        cliente: true,
+        clienteCadastro: { select: { nome: true } },
+      },
       orderBy: { codigo: 'asc' },
     });
+    // Prefere o cadastro de clientes (DER); senão, o nome em texto livre (CAR-05)
+    return obras.map(({ cliente, clienteCadastro, ...obra }) => ({
+      ...obra,
+      cliente: clienteCadastro?.nome ?? cliente,
+    }));
   }
 
   /** Transação serializável: evita furar o teto diário e decisões cruzadas */
@@ -517,6 +528,8 @@ export class RvtService {
         where: { id: rvtId },
         data: {
           status: rejeitar ? StatusRvt.REJEITADO : StatusRvt.HOMOLOGADO,
+          // DER: apontamentos.gestor — colaborador que avaliou
+          gestorId: gestor.colaboradorId ?? null,
           // A notificação da rejeição inicia o prazo de reenvio (RN02)
           ...(rejeitar ? { janelaRetificacaoInicio: agora } : {}),
           historico: {

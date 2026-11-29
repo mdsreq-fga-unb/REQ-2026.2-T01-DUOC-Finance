@@ -222,11 +222,18 @@ export class ReembolsosService {
   }
 
   /** RF07 — contratos ativos para vínculo de despesas por qualquer perfil habilitado. */
-  listarContratosAtivos() {
-    return this.prisma.contratoObra.findMany({
+  async listarContratosAtivos() {
+    const obras = await this.prisma.contratoObra.findMany({
       where: { status: StatusContratoObra.ATIVO },
-      select: { id: true, codigo: true, nome: true, cliente: true },
+      select: {
+        id: true, codigo: true, nome: true, cliente: true,
+        clienteCadastro: { select: { nome: true } },
+      },
       orderBy: { nome: 'asc' },
     });
+    // Prefere o cadastro de clientes (DER); senão, o nome em texto livre (CAR-05)
+    return obras.map(({ cliente, clienteCadastro, ...obra }) => ({
+      ...obra, cliente: clienteCadastro?.nome ?? cliente,
+    }));
   }
 }
