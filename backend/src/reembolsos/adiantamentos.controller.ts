@@ -15,24 +15,24 @@ export class AdiantamentosController {
   constructor(private readonly service: AdiantamentosService) {}
 
   @Post()
-  @Roles(Role.TECNICO_CAMPO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   criar(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string },
     @Body(CriarAdiantamentoValidationPipe) dto: CriarAdiantamentoDto) {
     return this.service.criar(usuario.usuarioId, dto);
   }
 
   @Get('meus')
-  @Roles(Role.TECNICO_CAMPO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   listarMeus(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string }) {
     return this.service.listarMeus(usuario.usuarioId);
   }
 
   @Get()
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   listarAdministrativo() { return this.service.listarAdministrativo(); }
 
   @Post(':id/deliberacao')
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   deliberar(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string },
     @Param('id', new ParseUUIDPipe()) id: string,
     @Body(DeliberarAdiantamentoValidationPipe) dto: DeliberarReembolsoDto) {

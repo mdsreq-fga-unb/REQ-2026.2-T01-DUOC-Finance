@@ -36,7 +36,7 @@ export class ContratosController {
   }
 
   @Post()
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   criar(@Body(new ContratoValidationPipe()) dto: ContratoDto) {
     return this.service.criar(dto);
   }
@@ -58,7 +58,7 @@ export class ContratosController {
   }
 
   @Patch(':id')
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   atualizar(
     @Param('id', new ParseUUIDPipe()) id: string,
     @Body(new ContratoValidationPipe(true)) dto: ContratoDto,
@@ -67,7 +67,7 @@ export class ContratosController {
   }
 
   @Patch(':id/encerrar')
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   encerrar(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.service.encerrar(id);
   }

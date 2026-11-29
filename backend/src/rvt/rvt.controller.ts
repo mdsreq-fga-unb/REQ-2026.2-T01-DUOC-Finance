@@ -63,7 +63,7 @@ export class RvtController {
   /** Fila administrativa de RVTs, filtrável por status e contrato. */
   @Get('aprovacao')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   listarParaAprovacao(
     @Query('status') status?: string,
     @Query('contratoId') contratoId?: string,
@@ -74,7 +74,7 @@ export class RvtController {
   /** Aprova ou reprova um RVT que ainda esteja pendente. */
   @Patch(':id/decisao')
   @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN_FINANCEIRO)
+  @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   decidir(
     @Param('id', new ParseUUIDPipe()) id: string,
     @Body() body: DecisaoRvtBody,
@@ -105,14 +105,14 @@ export class RvtController {
 
   /** Contratos disponíveis para vínculo no formulário (RN04). */
   @Get('contratos-ativos')
-  @Roles(Role.TECNICO_CAMPO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   listarContratosAtivos(): Promise<ContratoObraResumo[]> {
     return this.rvtService.listarContratosAtivos();
   }
 
   /** RF04 — registra o apontamento para o colaborador do token. */
   @Post()
-  @Roles(Role.TECNICO_CAMPO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   criar(
     @UsuarioAutenticado() usuario: Usuario,
     @Body(CriarRvtValidationPipe) dto: CriarRvtDto,
@@ -171,7 +171,7 @@ export class RvtController {
 
   /** RF32 — fila de homologação dos contratos sob responsabilidade do gestor */
   @Get('pendentes-homologacao')
-  @Roles(Role.GESTOR_OBRAS)
+  @Roles(Role.ADMIN_SISTEMA, Role.GESTOR_OBRAS)
   @UseGuards(RolesGuard)
   listarPendentesHomologacao(
     @UsuarioDaSessao() usuario: Usuario & { usuarioId: string },
@@ -181,7 +181,7 @@ export class RvtController {
 
   /** RF32 — homologa ou rejeita (parecer obrigatório na rejeição, RN30) */
   @Post(':id/deliberacao')
-  @Roles(Role.GESTOR_OBRAS)
+  @Roles(Role.ADMIN_SISTEMA, Role.GESTOR_OBRAS)
   @UseGuards(RolesGuard)
   deliberar(
     @UsuarioDaSessao() usuario: Usuario & { usuarioId: string },
@@ -200,7 +200,7 @@ export class RvtController {
 
   /** Anexa fotos/PDFs comprobatórios (multipart, campo "arquivos"). */
   @Post(':id/evidencias')
-  @Roles(Role.TECNICO_CAMPO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   @UseInterceptors(
     FilesInterceptor('arquivos', MAX_ARQUIVOS_POR_ENVIO, {
       limits: {
@@ -223,7 +223,7 @@ export class RvtController {
 
   /** Histórico do técnico autenticado, do mais recente para o mais antigo. */
   @Get('meus-apontamentos')
-  @Roles(Role.TECNICO_CAMPO)
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   listarMeusApontamentos(
     @UsuarioAutenticado() usuario: Usuario,
   ): Promise<RvtResposta[]> {
