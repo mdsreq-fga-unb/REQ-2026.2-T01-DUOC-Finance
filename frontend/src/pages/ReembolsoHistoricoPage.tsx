@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { ClipboardList, FileClock, Plus } from 'lucide-react'
 import Button from '../components/ui/Button'
+import Modal from '../components/ui/Modal'
+import ReembolsoSolicitacaoPage from './ReembolsoSolicitacaoPage'
 import PainelAdiantamentos from '../components/adiantamentos/PainelAdiantamentos'
 import NotificacoesFinanceiras from '../components/adiantamentos/NotificacoesFinanceiras'
 import { useAuth } from '../auth/AuthContext'
@@ -29,6 +30,7 @@ export default function ReembolsoHistoricoPage() {
   const [status,setStatus] = useState<FiltroStatus>('TODOS')
   const [detalheId,setDetalheId] = useState<string|null>(null)
   const [baixando,setBaixando] = useState('')
+  const [modalAberto,setModalAberto] = useState(false)
 
   useEffect(()=>{
     let ativo=true
@@ -62,7 +64,7 @@ export default function ReembolsoHistoricoPage() {
         </div>
         <p className="text-xs text-muted mt-1 leading-relaxed">Acompanhe solicitações, status e pareceres financeiros.</p>
       </div>
-      <Link to="/reembolsos/solicitar"><Button><Plus className="h-4 w-4"/> Solicitar reembolso</Button></Link>
+      <Button onClick={() => setModalAberto(true)}><Plus className="h-4 w-4"/> Solicitar reembolso</Button>
     </header>
     <NotificacoesFinanceiras/>
     {erro && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{erro} <button className="underline ml-2" onClick={()=>{setCarregando(true);setErro('');setTentativa(n=>n+1)}}>Tentar novamente</button></div>}
@@ -75,12 +77,27 @@ export default function ReembolsoHistoricoPage() {
       </div>
       {carregando?<p className="p-8 text-sm text-muted">Carregando solicitações...</p>:
       filtrados.length===0?<div className="space-y-3 border-t border-border p-10 text-center"><FileClock className="mx-auto h-8 w-8 text-muted"/><h3 className="font-semibold">Nenhuma solicitação encontrada</h3><p className="text-sm text-muted">Você não possui reembolsos correspondentes aos filtros.</p><Button variant="secondary" onClick={()=>{setContratoId('');setPeriodo('');setStatus('TODOS')}}>Limpar filtros</Button></div>:
-      <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-left text-sm"><thead className="bg-surface-subtle text-xs uppercase text-muted"><tr><th className="px-5 py-3">Solicitação</th><th className="px-5 py-3">Despesa / contrato</th><th className="px-5 py-3">Valor</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Detalhe</th></tr></thead><tbody>
-        {filtrados.map(r=><tr className="border-t border-border" key={r.id}><td className="px-5 py-4 font-semibold text-primary">{r.codigo} · {dataBR(r.dataDespesa)}</td><td className="px-5 py-4">{r.categoria}<span className="block text-xs text-muted">{r.contrato.nome}</span></td><td className="px-5 py-4">{dinheiro(r.valorCentavos)}</td><td className="px-5 py-4"><span className={'border rounded-md px-2 py-1 text-xs '+classes[r.status]}>{nomes[r.status]}</span></td><td className="px-5 py-4"><button className="text-primary font-semibold hover:underline" onClick={()=>setDetalheId(atual=>atual===r.id?null:r.id)}>{detalheId===r.id?'Ocultar':'Ver detalhes'}</button></td></tr>)}
+      <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-left text-sm"><thead className="bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-muted"><tr><th className="px-5 py-3">Solicitação</th><th className="px-5 py-3">Despesa / contrato</th><th className="px-5 py-3">Valor</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Detalhe</th></tr></thead><tbody className="divide-y divide-border">
+        {filtrados.map(r=><tr className="hover:bg-surface-subtle/50 transition-colors" key={r.id}><td className="px-5 py-3.5 font-semibold text-primary">{r.codigo} · {dataBR(r.dataDespesa)}</td><td className="px-5 py-3.5 text-dark">{r.categoria}<span className="block text-xs text-muted">{r.contrato.nome}</span></td><td className="px-5 py-3.5 font-medium text-dark">{dinheiro(r.valorCentavos)}</td><td className="px-5 py-3.5"><span className={'inline-block border rounded-full px-2.5 py-0.5 text-xs font-semibold '+classes[r.status]}>{nomes[r.status]}</span></td><td className="px-5 py-3.5"><button className="text-primary font-semibold hover:underline cursor-pointer" onClick={()=>setDetalheId(atual=>atual===r.id?null:r.id)}>{detalheId===r.id?'Ocultar':'Ver detalhes'}</button></td></tr>)}
       </tbody></table></div>}
       {!carregando && <p className="border-t border-border px-5 py-3 text-xs text-muted">{filtrados.length} de {registros.length} solicitações exibidas</p>}
     </section>
-    {usuario?.papel === 'TECNICO_CAMPO' && <PainelAdiantamentos/>}
-    {detalhe && <section className="rounded-xl border border-border bg-surface p-6 space-y-3 text-sm"><h2 className="text-lg font-semibold">{detalhe.codigo} · {nomes[detalhe.status]}</h2><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p><button className="text-primary font-semibold underline disabled:opacity-50" disabled={baixando===detalhe.id} onClick={()=>void baixar(detalhe)}>{baixando===detalhe.id?'Baixando...':'Baixar comprovante fiscal'}</button></section>}
+    {(usuario?.papel === 'TECNICO_CAMPO' || usuario?.papel === 'ADMIN_SISTEMA') && <PainelAdiantamentos/>}
+    {detalhe && <section className="rounded-xl border border-border bg-surface p-6 shadow-xs space-y-3 text-sm"><h2 className="text-lg font-semibold">{detalhe.codigo} · {nomes[detalhe.status]}</h2><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p><button className="text-primary font-semibold underline disabled:opacity-50 cursor-pointer" disabled={baixando===detalhe.id} onClick={()=>void baixar(detalhe)}>{baixando===detalhe.id?'Baixando...':'Baixar comprovante fiscal'}</button></section>}
+    <Modal
+      aberto={modalAberto}
+      titulo="Solicitar reembolso"
+      subtitulo="RF07 · CAR-04 · Registre sua despesa operacional vinculada a um contrato de obra."
+      onFechar={() => setModalAberto(false)}
+      larguraMax="max-w-4xl"
+    >
+      <ReembolsoSolicitacaoPage
+        emModal
+        onConcluir={() => {
+          setTentativa(n => n + 1)
+          setModalAberto(false)
+        }}
+      />
+    </Modal>
   </div>
 }

@@ -24,7 +24,7 @@ const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 export default function ContratosPage() {
   const { usuario } = useAuth()
   const toast = useToast()
-  const podeEditar = usuario?.papel === 'ADMIN_FINANCEIRO'
+  const podeEditar = usuario?.papel === 'ADMIN_FINANCEIRO' || usuario?.papel === 'ADMIN_SISTEMA'
   const [lista, setLista] = useState<Contrato[]>([])
   const [gestores, setGestores] = useState<UsuarioAcesso[]>([])
   const [filtroStatus, setFiltroStatus] = useState<StatusContrato | ''>('')

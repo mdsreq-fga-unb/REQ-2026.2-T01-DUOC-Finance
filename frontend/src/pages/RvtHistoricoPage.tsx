@@ -17,6 +17,8 @@ import {
   MessageSquareWarning,
 } from "lucide-react";
 import Button from "../components/ui/Button";
+import Modal from "../components/ui/Modal";
+import RvtFormPage from "./RvtFormPage";
 import { useToast } from "../components/ui/useToast";
 import { RvtService } from "../services/rvt.service";
 import type { Rvt, StatusRvt } from "../types/rvt";
@@ -53,6 +55,7 @@ export default function RvtHistoricoPage() {
   const [filtro, setFiltro] = useState<FiltroStatus>("TODOS");
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [temRascunho] = useState(() => Boolean(RvtService.carregarRascunho()));
+  const [modalNovoAberto, setModalNovoAberto] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -113,12 +116,15 @@ export default function RvtHistoricoPage() {
           </p>
         </div>
 
-        <Link to="/rvt/novo" className="w-full sm:w-auto">
-          <Button variant="primary" size="lg" className="w-full sm:w-auto sm:px-5 sm:py-2 sm:text-sm sm:rounded-lg shadow-xs">
-            <Plus className="w-5 h-5 sm:w-4 sm:h-4" />
-            <span>{temRascunho ? "Continuar Rascunho" : "Novo Apontamento"}</span>
-          </Button>
-        </Link>
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={() => setModalNovoAberto(true)}
+          className="w-full sm:w-auto sm:px-5 sm:py-2 sm:text-sm sm:rounded-lg shadow-xs"
+        >
+          <Plus className="w-5 h-5 sm:w-4 sm:h-4" />
+          <span>{temRascunho ? "Continuar Rascunho" : "Novo Apontamento"}</span>
+        </Button>
       </div>
 
       {/* 2. Mini Métricas */}
@@ -301,6 +307,23 @@ export default function RvtHistoricoPage() {
           })}
         </ul>
       )}
+
+      <Modal
+        aberto={modalNovoAberto}
+        titulo="Novo Apontamento (RVT)"
+        subtitulo="RF04 · CAR-02 · Registro de horas, escopo e evidências da jornada"
+        onFechar={() => setModalNovoAberto(false)}
+        larguraMax="max-w-3xl"
+      >
+        <RvtFormPage
+          emModal
+          onConcluir={() => {
+            setModalNovoAberto(false);
+            setRefreshTrigger((n) => n + 1);
+          }}
+          onCancelar={() => setModalNovoAberto(false)}
+        />
+      </Modal>
     </div>
   );
 }
