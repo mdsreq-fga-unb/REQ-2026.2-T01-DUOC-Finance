@@ -160,6 +160,7 @@ model Usuario {
   contratosGeridos  ContratoObra[]
   reembolsosSolicitados SolicitacaoReembolso[] @relation("ReembolsosSolicitados")
   reembolsosDeliberados SolicitacaoReembolso[] @relation("ReembolsosDeliberados")
+  eventosAuditoria      TrilhaAuditoria[]      @relation("AuditoriaAutor")
   adiantamentosSolicitados SolicitacaoAdiantamento[] @relation("AdiantamentosSolicitados")
   adiantamentosDeliberados SolicitacaoAdiantamento[] @relation("AdiantamentosDeliberados")
 
@@ -286,4 +287,32 @@ model SolicitacaoAdiantamento {
   @@index([contratoId, status])
   @@index([status, createdAt])
   @@map("solicitacoes_adiantamento")
+}
+
+// ---------------------------------------------------------------------------
+// CAR-08 · Trilha de Auditoria Unificada (RF15 / RF16, append-only)
+// ---------------------------------------------------------------------------
+model TrilhaAuditoria {
+  id           String   @id @default(uuid())
+  codigo       String   @unique @db.VarChar(32)
+  modulo       String   @db.VarChar(40)
+  acao         String   @db.VarChar(60)
+  entidade     String   @db.VarChar(60)
+  entidadeId   String   @map("entidade_id") @db.VarChar(80)
+  registro     String   @db.VarChar(160)
+  antes        String?  @db.VarChar(255)
+  depois       String?  @db.VarChar(255)
+  motivo       String?  @db.Text
+  autorId      String?  @map("autor_id")
+  autorEmail   String   @map("autor_email") @db.VarChar(254)
+  autorPapel   String   @map("autor_papel") @db.VarChar(40)
+  metadados    Json?
+  ocorridoEm   DateTime @default(now()) @map("ocorrido_em")
+
+  autor        Usuario? @relation("AuditoriaAutor", fields: [autorId], references: [id], onDelete: SetNull)
+
+  @@index([ocorridoEm])
+  @@index([modulo, ocorridoEm])
+  @@index([autorId, ocorridoEm])
+  @@map("trilha_auditoria")
 }

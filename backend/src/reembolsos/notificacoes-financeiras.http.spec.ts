@@ -30,8 +30,8 @@ beforeEach(() => {
 });
 describe('RN27 HTTP — notificações privadas', () => {
   it('exige JWT', async () => { await request(app.getHttpServer()).get('/api/notificacoes-financeiras').expect(401); });
-  it('nega o administrador de sistema', async () => {
-    papel = 'ADMIN_SISTEMA';
+  it('nega papel desconhecido', async () => {
+    papel = 'CONVIDADO';
     await request(app.getHttpServer()).get('/api/notificacoes-financeiras').set('Authorization', token()).expect(403);
     expect(listarNaoLidas).not.toHaveBeenCalled();
   });

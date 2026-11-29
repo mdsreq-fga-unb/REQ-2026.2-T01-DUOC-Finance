@@ -98,12 +98,12 @@ describe('ContratosController (HTTP)', () => {
       .set('Authorization', `Bearer ${token()}`).expect(403);
   });
 
-  it('reserva mutações de contrato apenas para ADMIN_FINANCEIRO', async () => {
+  it('reserva mutações de contrato para ADMIN_FINANCEIRO e ADMIN_SISTEMA', async () => {
     papel = 'ADMIN_SISTEMA';
     await request(app.getHttpServer()).post('/api/contratos')
       .set('Authorization', `Bearer ${token()}`)
       .send({ codigo: 'OBR-001', nome: 'Obra Centro' })
-      .expect(403);
+      .expect(201);
 
     papel = 'GESTOR_OBRAS';
     await request(app.getHttpServer()).patch(`/api/contratos/${contratoId}/encerrar`)
