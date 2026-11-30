@@ -10101,7 +10101,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-scope">Módulo 2 / OE2</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #170 no GitHub">PR #170 ↗</a>
     </div>
     <div class="req-title-row">
@@ -10158,7 +10158,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Validação de assinatura real JPEG/PNG/PDF, limite 5MB e integridade SHA-256 aprovados em arquivo-evidencia.util.spec.ts (6 testes). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de validação do formato real e de integridade de arquivos. Não comprovam integralmente os critérios de segurança e legibilidade. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -10509,7 +10509,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-scope">Módulo 4 / OE4</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
     </div>
     <div class="req-title-row">
@@ -10566,7 +10566,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Expiração de accessToken configurada em 900s (15 min <= 8h) validada em jwt.util.spec.ts (7 testes) e auth.service.spec.ts. <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de expiração do JWT em 900 s e rejeição de token expirado. Não comprovam a exigência de nova autenticação após o período máximo. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -10577,7 +10577,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-transversal">Pacote Transversal (T)</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
     </div>
     <div class="req-title-row">
@@ -10634,7 +10634,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> JwtAuthGuard e RolesGuard validados em roles.guard.spec.ts (7 testes), jwt-auth.guard.spec.ts (9 testes) e acesso.controller.spec.ts (HTTP 401/403). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de autorização por perfil e respostas HTTP 401/403. Não comprovam a cobertura de todas as rotas protegidas nem a métrica de latência. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -10980,7 +10980,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-transversal">Pacote Transversal (T)</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #170 no GitHub">PR #170 ↗</a>
     </div>
     <div class="req-title-row">
@@ -11037,7 +11037,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Validação estrita de payloads em CriarRvtValidationPipe (criar-rvt.dto.spec.ts, 9 testes) e validators.test.ts (4 testes frontend). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de validação de payloads nos cenários testados. Não comprovam validação e sanitização contra injection em todas as rotas de escrita. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
