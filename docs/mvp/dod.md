@@ -119,6 +119,21 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-206:START -->
+??? info "PR #206 — docs: esclarecer status de verificação dos RFs (#194) (Matheus-S-Camargo • 2026-11-30)"
+
+    - **Pull Request:** [#206](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/206) • **Issues:** #181, #185, #194 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RF02`, `RF03`, `RF04`, `RF13`, `RF14`, `RF24`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 2 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-206/01-screenshot-39.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-206/01-screenshot-39.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-206:END -->
+
 <!-- PR-225:START -->
 ??? info "PR #225 — Feat/152 migration banco de dados (Pnery2004 • 2026-11-29)"
 
