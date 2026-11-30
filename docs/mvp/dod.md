@@ -42,7 +42,7 @@ Registro critério por critério para os **10 Requisitos Funcionais entregues no
 | **Outros RNFs verificados no incremento** | **Atendido** | `RNF07` (SHA-256 + MIME real), `RNF13` (JWT 900s), `RNF14` (RBAC HTTP 401/403) e `RNF20` (validação DTO). |
 | **Documentação — Docs as Code** | **Atendido** | Catálogo atualizado com evidências visuais ([PR #174](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/174)) e `mkdocs build --strict` sem erros nem links quebrados. |
 | **Validação do protótipo** | **Realizada** | Aprovação das telas, campos e fluxos apresentados no Figma em 02/10/2026, conforme [Ata 06](../governanca/atas/reuniao-06.md). Não constitui aceite do sistema integrado. |
-| **Homologação sociotécnica do incremento (posição no PC3)** | **Pendente de UAT** | Sessão do fluxo integrado prevista para 27/11/2026 ([Semana 12](../metodologia/detalhamento-ciclos.md#semana-12)). Ver [registro posterior da homologação](#homologacao-incrementos-1-e-2). |
+| **Homologação sociotécnica do incremento (posição no PC3)** | **Pendente de UAT** | Sessão do fluxo integrado prevista para 27/11/2026 ([Semana 12](../metodologia/cronograma.md)). Ver [registro posterior da homologação](#homologacao-incrementos-1-e-2). |
 
 ### Evidências Visuais Comprobatórias (DoD — Incremento 1)
 
