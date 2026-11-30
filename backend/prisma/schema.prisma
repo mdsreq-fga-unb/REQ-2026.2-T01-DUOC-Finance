@@ -70,6 +70,8 @@ model Colaborador {
   obras              ObraColaborador[]
   apontamentos       Rvt[]              @relation("AutorApontamento")
   apontamentosGeridos Rvt[]             @relation("GestorApontamento")
+  presencas          PresencaQuinzenal[]
+  comissoes          ComissaoQuinzenal[]
 
   @@index([cargoId])
   @@map("colaborador")
@@ -110,6 +112,12 @@ model Usuario {
   adiantamentosSolicitados SolicitacaoAdiantamento[] @relation("AdiantamentosSolicitados")
   adiantamentosDeliberados SolicitacaoAdiantamento[] @relation("AdiantamentosDeliberados")
   eventosAuditoria         TrilhaAuditoria[]         @relation("AuditoriaAutor")
+  fechamentosGerados       FechamentoFinanceiro[]    @relation("FechamentosGerados")
+  fechamentosHomologados   FechamentoFinanceiro[]    @relation("FechamentosHomologados")
+  fechamentosEstornados    FechamentoFinanceiro[]    @relation("FechamentosEstornados")
+  eventosFinanceiros       EventoFinanceiro[]
+  presencasConfirmadas     PresencaQuinzenal[]
+  comissoesLancadas        ComissaoQuinzenal[]
 
   @@map("usuario")
 }
@@ -160,6 +168,10 @@ model Cargo {
   funcao String @db.VarChar(100)
   /// Operacional, Administrativo...
   setor  String @db.VarChar(100)
+  /// CAR-03 — diária de diaristas e PJ, em centavos (feedback da cliente)
+  valorDiariaCentavos Int @default(0) @map("valor_diaria_centavos")
+  /// CAR-03 — valor do dia para CLT, em centavos (feedback da cliente)
+  valorDiaMesCentavos Int @default(0) @map("valor_dia_mes_centavos")
 
   colaboradores Colaborador[]
 
@@ -363,6 +375,8 @@ model Rvt {
 
   @@index([colaboradorId, dataJornada])
   @@index([contratoId, status])
+  /// CAR-03 — apuração da presença por quinzena
+  @@index([dataJornada, status])
   @@map("apontamentos")
 }
 
@@ -512,4 +526,148 @@ model TrilhaAuditoria {
   @@index([modulo, ocorridoEm])
   @@index([autorId, ocorridoEm])
   @@map("trilha_auditoria")
+}
+
+// ---------------------------------------------------------------------------
+// CAR-03 · Fechamento quinzenal (RF05, RF06, RF21, RF27)
+// Regras da cliente (27/11/2026): diarista e PJ = valor_diaria × presença;
+// CLT = valor_dia_mes × dias úteis − valor_dia_mes × ausências; comissão é um
+// valor livre por colaborador. Valores em centavos inteiros, sem
+// arredondamento: nenhuma conta produz fração de centavo.
+// ---------------------------------------------------------------------------
+
+/// Presença de um colaborador na quinzena: pré-preenchida pelos dias com RVT
+/// homologado e confirmada (ou corrigida, com justificativa) pelo
+/// Administrador Financeiro.
+model PresencaQuinzenal {
+  id              String   @id @default(uuid())
+  colaboradorId   String   @map("id_colab")
+  ano             Int
+  mes             Int
+  quinzena        Int
+  /// Dias sugeridos pelos RVTs no momento da confirmação
+  diasSugeridos   Int      @map("dias_sugeridos")
+  /// Presença confirmada (base do cálculo)
+  dias            Int
+  /// Obrigatória quando dias <> diasSugeridos
+  justificativa   String?  @db.Text
+  confirmadoPorId String   @map("confirmado_por_id")
+  confirmadoEm    DateTime @default(now()) @map("confirmado_em")
+
+  colaborador  Colaborador @relation(fields: [colaboradorId], references: [id], onDelete: Restrict)
+  confirmadoPor Usuario    @relation(fields: [confirmadoPorId], references: [id], onDelete: Restrict)
+
+  @@unique([colaboradorId, ano, mes, quinzena])
+  @@index([ano, mes, quinzena])
+  @@map("presencas_quinzenais")
+}
+
+/// Comissão decidida pelo chefe para o colaborador na quinzena (valor livre)
+model ComissaoQuinzenal {
+  id            String   @id @default(uuid())
+  colaboradorId String   @map("id_colab")
+  ano           Int
+  mes           Int
+  quinzena      Int
+  valorCentavos Int      @map("valor_centavos")
+  lancadoPorId  String   @map("lancado_por_id")
+  lancadoEm     DateTime @default(now()) @map("lancado_em")
+
+  colaborador Colaborador @relation(fields: [colaboradorId], references: [id], onDelete: Restrict)
+  lancadoPor  Usuario     @relation(fields: [lancadoPorId], references: [id], onDelete: Restrict)
+
+  @@unique([colaboradorId, ano, mes, quinzena])
+  @@index([ano, mes, quinzena])
+  @@map("comissoes_quinzenais")
+}
+
+enum StatusFechamento {
+  PREVIA
+  HOMOLOGADO
+  ESTORNADO
+}
+
+enum TipoItemFechamento {
+  DIARIA
+  COMISSAO
+  REEMBOLSO
+}
+
+/// RF05 / RF06 / RF21 — lote quinzenal. Só pode haver um lote ativo
+/// (PREVIA ou HOMOLOGADO) por quinzena; estornados ficam no histórico.
+model FechamentoFinanceiro {
+  id                      String           @id @default(uuid())
+  codigo                  String           @unique @db.VarChar(32)
+  ano                     Int
+  mes                     Int
+  quinzena                Int
+  versao                  Int
+  periodoInicio           DateTime         @map("periodo_inicio") @db.Date
+  periodoFim              DateTime         @map("periodo_fim") @db.Date
+  status                  StatusFechamento @default(PREVIA)
+  totalDiariasCentavos    Int              @map("total_diarias_centavos")
+  totalComissoesCentavos  Int              @map("total_comissoes_centavos")
+  totalReembolsosCentavos Int              @map("total_reembolsos_centavos")
+  totalGeralCentavos      Int              @map("total_geral_centavos")
+  /// SHA-256 dos itens: a homologação recusa prévia desatualizada
+  hashItens               String           @map("hash_itens") @db.VarChar(64)
+  geradoPorId             String           @map("gerado_por_id")
+  geradoEm                DateTime         @default(now()) @map("gerado_em")
+  homologadoPorId         String?          @map("homologado_por_id")
+  homologadoEm            DateTime?        @map("homologado_em")
+  estornadoPorId          String?          @map("estornado_por_id")
+  estornadoEm             DateTime?        @map("estornado_em")
+  justificativaEstorno    String?          @map("justificativa_estorno") @db.Text
+
+  geradoPor     Usuario          @relation("FechamentosGerados", fields: [geradoPorId], references: [id], onDelete: Restrict)
+  homologadoPor Usuario?         @relation("FechamentosHomologados", fields: [homologadoPorId], references: [id], onDelete: Restrict)
+  estornadoPor  Usuario?         @relation("FechamentosEstornados", fields: [estornadoPorId], references: [id], onDelete: Restrict)
+  itens         FechamentoItem[]
+
+  @@unique([ano, mes, quinzena, versao])
+  @@index([status, periodoInicio, periodoFim])
+  @@map("fechamentos_financeiros")
+}
+
+/// Fotografia imutável de cada linha do lote, com a memória de cálculo
+/// (inclusive os valores do cargo usados, congelados na homologação).
+model FechamentoItem {
+  id             String             @id @default(uuid())
+  fechamentoId   String             @map("fechamento_id")
+  tipo           TipoItemFechamento
+  /// Nome do colaborador (diária/comissão) ou e-mail da conta (reembolso)
+  beneficiario   String             @db.VarChar(254)
+  /// Colaborador da diária/comissão; nulo nos reembolsos
+  colaboradorId  String?            @map("id_colab")
+  /// Contrato do reembolso; nulo em diária/comissão (por colaborador)
+  contratoId     String?            @map("contrato_id")
+  contratoCodigo String?            @map("contrato_codigo") @db.VarChar(64)
+  reembolsoId    String?            @map("reembolso_id")
+  referencia     DateTime?          @db.Date
+  descricao      String             @db.VarChar(255)
+  memoria        Json
+  valorCentavos  Int                @map("valor_centavos")
+
+  fechamento FechamentoFinanceiro @relation(fields: [fechamentoId], references: [id], onDelete: Cascade)
+
+  @@index([fechamentoId, tipo])
+  @@map("fechamento_itens")
+}
+
+/// RN17 — trilha de auditoria do módulo financeiro, gravada na mesma
+/// transação da mutação. Nunca é atualizada ou removida.
+model EventoFinanceiro {
+  id             String   @id @default(uuid())
+  entidade       String   @db.VarChar(40)
+  entidadeId     String   @map("entidade_id")
+  acao           String   @db.VarChar(40)
+  autorUsuarioId String   @map("autor_usuario_id")
+  justificativa  String?  @db.Text
+  dados          Json?
+  ocorridoEm     DateTime @default(now()) @map("ocorrido_em")
+
+  autor Usuario @relation(fields: [autorUsuarioId], references: [id], onDelete: Restrict)
+
+  @@index([entidade, entidadeId, ocorridoEm])
+  @@map("eventos_financeiros")
 }

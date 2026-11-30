@@ -8,9 +8,18 @@ import { RvtModule } from './rvt/rvt.module.js';
 import { ReembolsosModule } from './reembolsos/reembolsos.module.js';
 import { ContratosModule } from './contratos/contratos.module.js';
 import { AuditoriaModule } from './auditoria/auditoria.module.js';
+import { FechamentoModule } from './fechamento/fechamento.module.js';
 
 @Module({
-  imports: [PrismaModule, AuditoriaModule, AuthModule, RvtModule, ReembolsosModule, ContratosModule],
+  imports: [
+    PrismaModule,
+    AuditoriaModule,
+    AuthModule,
+    RvtModule,
+    ReembolsosModule,
+    ContratosModule,
+    FechamentoModule,
+  ],
   controllers: [AppController, HealthController],
   providers: [AppService],
 })
