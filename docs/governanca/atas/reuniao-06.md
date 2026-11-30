@@ -37,6 +37,8 @@ Eric Araújo apresentou presencialmente à cliente Maria Beatryz o protótipo de
 
 Os requisitos citados estão especificados no [Capítulo 8 — Especificação de Requisitos](../../requisitos/index.md).
 
+A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no Figma. Ela não comprova a validação do frontend navegável, a execução de testes do software ou a homologação do incremento (UAT). A validação do frontend e a ciência formal da cliente sobre esta ata permanecem como ações pendentes; a UAT deve ser registrada separadamente.
+
 ---
 
 ## 4. Decisões Tomadas

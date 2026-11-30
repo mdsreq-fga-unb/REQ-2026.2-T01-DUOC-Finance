@@ -109,6 +109,17 @@ O escopo do novo sistema é delimitado na zona "**Solução Proposta (TO-BE)**",
 | **TR-03** | Consolidação de Diárias, Reembolsos e Comissões | Administrativo / DP | Sócios / Diretoria | O setor administrativo-financeiro cruza os apontamentos homologados de campo (RVT) com as tabelas de diárias técnicas vigentes e comissões de obra, consolidando os valores para fechamento financeiro operacional e apropriação por centro de custo (sem substituir o processamento contábil de folha CLT). | Alto risco de erro de cálculo humano; retrabalho constante em planilhas descentralizadas; dependência de uma única pessoa para o fechamento, criando gargalo operacional. |
 | **TR-04** | Apropriação de Custo por Contrato | Financeiro | Gestão Estratégica | O financeiro apura o custo real de mão de obra (horas + comissões + reembolsos) alocado a cada obra/contrato, comparando-o com o orçamento previsto para acompanhar o desvio orçamentário do projeto. | Opacidade financeira por falta de rastreabilidade em tempo real; impossibilidade de apurar o custo de mão de obra por contrato antes do fechamento mensal; decisões estratégicas tomadas com dados defasados. |
 
+### Relação entre os fluxos observados e os requisitos
+
+A tabela relaciona os fluxos descritos neste diagnóstico aos requisitos que tratam deles no catálogo. Os vínculos indicam impacto no escopo; não afirmam que todos os requisitos já foram implementados ou validados.
+
+| Fluxo observado | Necessidade ou problema identificado | Requisitos relacionados |
+|:---|:---|:---|
+| **TR-01 — Envio do RVT** | Registrar horas e escopo de campo em um formato padronizado, sem depender de papel ou planilha isolada. | RF04 e RN02 |
+| **TR-02 — Comprovantes de despesa** | Enviar comprovantes digitais de despesas para reduzir extravios e retrabalho na conferência. | RF07 e RN06 |
+| **TR-03 — Consolidação de diárias, reembolsos e comissões** | Conferir os lançamentos antes do fechamento e registrar as decisões sobre reembolsos. | RF05, RF06, RF08 e RF32; RN05, RN07, RN08, RN17, RN25, RN27 e RN31 |
+| **TR-04 — Apropriação de custo por contrato** | Identificar os custos de cada contrato e acompanhar sua origem e seus indicadores. | RF09, RF10 e RF11; RN09, RN10, RN11, RN12 e RN14; RNF10 |
+
 **Observação metodológica:** este Rich Picture segue a lógica da Soft Systems Methodology (SSM), evidenciando não apenas o fluxo formal de processos, mas também as relações informais e os pontos de conflito do sistema atual. A fronteira entre "situação atual" e "solução proposta" é demarcada por duas zonas com bordas visualmente distintas (sólida azul à esquerda, tracejada verde à direita) e uma legenda explícita — recurso necessário para justificar, na redação técnica, por que o novo sistema DP + Financeiro é necessário e onde exatamente ele intervém no fluxo existente, sem sobrepor diagnóstico e proposta no mesmo elemento visual.
 
 ---

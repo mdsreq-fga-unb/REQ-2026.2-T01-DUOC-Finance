@@ -39,8 +39,9 @@ Este capítulo sintetiza como as atividades de **Engenharia de Requisitos (ER)**
     <div class="er-stage-title">3. Declaração e Especificação</div>
     <p><strong>Objetivo:</strong> Registrar os requisitos de forma atômica, clara e testável para negócio e engenharia.</p>
     <ul>
-      <li><strong>Técnicas:</strong> Modelagem relacional (DER / Prisma) e decomposição modular por <code>OE</code>/<code>CAR</code>.</li>
-      <li><strong>Artefatos:</strong> <code>40 RFs</code> + <code>40 USs</code> (1:1), <code>31 RNs</code>, <code>20 RNFs</code> (URPS+) e DER PostgreSQL.</li>
+      <li><strong>Declaração dos requisitos:</strong> Histórias de usuário, RFs, RNs, RNFs e critérios de aceitação registrados no <a href="../../requisitos/">Catálogo Geral</a>.</li>
+      <li><strong>Modelagem de apoio:</strong> O DER e a modelagem relacional organizam os dados e seus relacionamentos; não substituem a descrição do comportamento esperado.</li>
+      <li><strong>Organização:</strong> Decomposição por <code>OE</code>/<code>CAR</code>; o catálogo relaciona <code>40 RFs</code> e <code>40 USs</code> (1:1), além de <code>31 RNs</code> e <code>20 RNFs</code>.</li>
     </ul>
     <div class="er-stage-links">
       Evidências: <a href="../../visao-produto/solucao-proposta/">Solução Proposta</a> · <a href="../../requisitos/">Catálogo</a> · <a href="../../mvp/modelagem_bd/">Modelagem BD</a>
@@ -63,7 +64,10 @@ Este capítulo sintetiza como as atividades de **Engenharia de Requisitos (ER)**
     <div class="er-stage-title">5. Verificação e Validação (V&amp;V)</div>
     <p><strong>Objetivo:</strong> Garantir corretude técnica (Verificação) e aderência ao negócio (Validação).</p>
     <ul>
-      <li><strong>Técnicas:</strong> Avaliação por pares, inspeção em PRs, suítes Vitest (<code>107</code> backend / <code>18</code> frontend), CI/CD e UAT.</li>
+      <li><strong>Revisão dos requisitos:</strong> avaliação por pares e inspeção das alterações em PRs para verificar clareza, consistência e rastreabilidade.</li>
+      <li><strong>Avaliação de protótipos:</strong> análise das telas e dos fluxos apresentados no Figma; o resultado da sessão está registrado na Ata 06.</li>
+      <li><strong>Testes do software:</strong> execução de testes para verificar se o sistema implementa os comportamentos previstos nos critérios de aceitação.</li>
+      <li><strong>Homologação (UAT):</strong> avaliação do incremento funcional pela cliente; deve ter registro próprio e não é comprovada pela aprovação do protótipo.</li>
       <li><strong>Critérios:</strong> Portões formais de entrada (DoR) e saída (DoD).</li>
     </ul>
     <div class="er-stage-links">

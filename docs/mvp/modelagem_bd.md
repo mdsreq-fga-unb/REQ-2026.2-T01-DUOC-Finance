@@ -2,6 +2,8 @@
 
 Este documento detalha a arquitetura de dados do sistema **DUOC Finance**, projetada para suportar as operações de apontamento de campo (RVT), controle orçamentário e fechamento financeiro. A modelagem garante a integridade referencial e isola o domínio de gestão de recursos humanos (Colaborador) da camada de segurança e acesso (Usuário), assegurando o Princípio do Menor Privilégio e conformidade estrita com a LGPD.
 
+O DER apoia a compreensão e a estruturação dos dados e de seus relacionamentos. Ele não substitui a declaração dos requisitos: o comportamento esperado é descrito pelas histórias de usuário e pelos critérios de aceitação do Catálogo Geral de Requisitos.
+
 ## 1. Diagrama Entidade-Relacionamento (DER)
 
 Abaixo está a representação visual unificada das entidades, cardinalidades e relacionamentos do sistema, baseada no arquivo base `DER_DUOC_Finance.drawio.png`:
