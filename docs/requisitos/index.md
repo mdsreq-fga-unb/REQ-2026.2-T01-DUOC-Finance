@@ -537,12 +537,12 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>
-          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>
+          <span class="req-checklist-badge">Verificação parcial dos critérios (Incr. 1)</span>
+          <span class="req-checklist-badge">Homologação do incremento realizada em 22/11/2026</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
@@ -559,12 +559,12 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">DoD — Qualidade Técnica & Não Funcionais</span>
-            <p class="req-check-text">Transação atômica ACID assegurada, gravação em trilha de auditoria UTC e conformidade estrita aos atributos de qualidade (<a href="#rnf02" class="req-tag req-tag-rnf" title="RNF02 · Garantir tempo de resposta para consulta cadastral inferior a 2,0 segundos"># RNF02 ↗</a> <a href="#rnf03" class="req-tag req-tag-rnf" title="RNF03 · Proteger dados pessoais e cadastrais com criptografia em repouso e em trânsito"># RNF03 ↗</a> <a href="#rnf19" class="req-tag req-tag-rnf" title="RNF19 · Garantir acessibilidade digital nas interfaces do sistema"># RNF19 ↗</a> <a href="#rnfs-transversais" class="req-tag req-tag-rnf"># Transversais (T) ↗</a>).</p>
+            <p class="req-check-text">Verificar, conforme a aplicabilidade ao incremento e ao ambiente, a atomicidade transacional, o registro de auditoria em UTC e os atributos de qualidade (<a href="#rnf02" class="req-tag req-tag-rnf" title="RNF02 · Garantir tempo de resposta para consulta cadastral inferior a 2,0 segundos"># RNF02 ↗</a> <a href="#rnf03" class="req-tag req-tag-rnf" title="RNF03 · Proteger dados pessoais e cadastrais com criptografia em repouso e em trânsito"># RNF03 ↗</a> <a href="#rnf19" class="req-tag req-tag-rnf" title="RNF19 · Garantir acessibilidade digital nas interfaces do sistema"># RNF19 ↗</a> <a href="#rnfs-transversais" class="req-tag req-tag-rnf"># Transversais (T) ↗</a>). A cobertura integral não está comprovada nas evidências históricas.</p>
           </div>
         </div>
       </div>
@@ -584,8 +584,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes & DoR/DoD Comprovados</strong>
-              <p>Movimentação funcional (ModalAfastamento) + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e no <a href="../mvp/dor-dod/#registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026">Checklist DoR/DoD do Incremento 1</a>.</p>
+              <strong>Evidências de Execução e Testes</strong>
+              <p>Movimentação funcional (ModalAfastamento) + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a>; consulte o <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">alcance da verificação no DoD</a>.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -594,7 +594,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
             </div>
             <div class="req-evidence-content">
               <strong>Validação Sociotécnica & Ritos com a Cliente</strong>
-              <p>Fluxo validado presencialmente com Maria Beatryz na <a href="../governanca/atas/reuniao-06/">Ata de Reunião 06 (02/10/2026)</a> e sessões de refinamento operacional.</p>
+              <p>Protótipo avaliado na <a href="../governanca/atas/reuniao-06/">Ata 06 (02/10/2026)</a>. Homologação das funcionalidades demonstradas em 22/11/2026, conforme <a href="../mvp/dod/#homologacao-incrementos-1-e-2">registro no DoD e Ata 08</a>; não comprova o aceite individual de todos os critérios deste requisito.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -741,12 +741,12 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>
-          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>
+          <span class="req-checklist-badge">Verificação parcial dos critérios (Incr. 1)</span>
+          <span class="req-checklist-badge">Homologação do incremento realizada em 22/11/2026</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
@@ -763,12 +763,12 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">DoD — Qualidade Técnica & Não Funcionais</span>
-            <p class="req-check-text">Transação atômica ACID assegurada, gravação em trilha de auditoria UTC e conformidade estrita aos atributos de qualidade (<a href="#rnf01" class="req-tag req-tag-rnf" title="RNF01 · Operar em modo offline para coleta de dados em canteiros sem conectividade"># RNF01 ↗</a> <a href="#rnf04" class="req-tag req-tag-rnf" title="RNF04 · Garantir usabilidade e agilidade no preenchimento de apontamentos de campo"># RNF04 ↗</a> <a href="#rnf07" class="req-tag req-tag-rnf" title="RNF07 · Garantir robustez e segurança no processamento e armazenamento de comprovantes"># RNF07 ↗</a> <a href="#rnf18" class="req-tag req-tag-rnf" title="RNF18 · Garantir disponibilidade mínima mensal do sistema"># RNF18 ↗</a> <a href="#rnf19" class="req-tag req-tag-rnf" title="RNF19 · Garantir acessibilidade digital nas interfaces do sistema"># RNF19 ↗</a> <a href="#rnf20" class="req-tag req-tag-rnf" title="RNF20 · Validar integridade de payloads em todas as rotas de escrita da API"># RNF20 ↗</a> <a href="#rnfs-transversais" class="req-tag req-tag-rnf"># Transversais (T) ↗</a>).</p>
+            <p class="req-check-text">Verificar, conforme a aplicabilidade ao incremento e ao ambiente, a atomicidade transacional, o registro de auditoria em UTC e os atributos de qualidade (<a href="#rnf01" class="req-tag req-tag-rnf" title="RNF01 · Operar em modo offline para coleta de dados em canteiros sem conectividade"># RNF01 ↗</a> <a href="#rnf04" class="req-tag req-tag-rnf" title="RNF04 · Garantir usabilidade e agilidade no preenchimento de apontamentos de campo"># RNF04 ↗</a> <a href="#rnf07" class="req-tag req-tag-rnf" title="RNF07 · Garantir robustez e segurança no processamento e armazenamento de comprovantes"># RNF07 ↗</a> <a href="#rnf18" class="req-tag req-tag-rnf" title="RNF18 · Garantir disponibilidade mínima mensal do sistema"># RNF18 ↗</a> <a href="#rnf19" class="req-tag req-tag-rnf" title="RNF19 · Garantir acessibilidade digital nas interfaces do sistema"># RNF19 ↗</a> <a href="#rnf20" class="req-tag req-tag-rnf" title="RNF20 · Validar integridade de payloads em todas as rotas de escrita da API"># RNF20 ↗</a> <a href="#rnfs-transversais" class="req-tag req-tag-rnf"># Transversais (T) ↗</a>). A cobertura integral não está comprovada nas evidências históricas.</p>
           </div>
         </div>
       </div>
@@ -788,8 +788,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes & DoR/DoD Comprovados</strong>
-              <p>RvtController/Service + 36 testes Vitest de RVT/DTO/Evidências + prints no PR. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener">PR #170 (Issue #156) ↗</a> e no <a href="../mvp/dor-dod/#registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026">Checklist DoR/DoD do Incremento 1</a>.</p>
+              <strong>Evidências de Execução e Testes</strong>
+              <p>RvtController/Service + 36 testes Vitest de RVT/DTO/Evidências + prints no PR. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener">PR #170 (Issue #156) ↗</a>; consulte o <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">alcance da verificação no DoD</a>.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -798,7 +798,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
             </div>
             <div class="req-evidence-content">
               <strong>Validação Sociotécnica & Ritos com a Cliente</strong>
-              <p>Fluxo validado presencialmente com Maria Beatryz na <a href="../governanca/atas/reuniao-06/">Ata de Reunião 06 (02/10/2026)</a> e sessões de refinamento operacional.</p>
+              <p>Protótipo avaliado na <a href="../governanca/atas/reuniao-06/">Ata 06 (02/10/2026)</a>. Homologação das funcionalidades demonstradas em 22/11/2026, conforme <a href="../mvp/dod/#homologacao-incrementos-1-e-2">registro no DoD e Ata 08</a>; não comprova o aceite individual de todos os critérios deste requisito.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -10101,7 +10101,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-scope">Módulo 2 / OE2</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #170 no GitHub">PR #170 ↗</a>
     </div>
     <div class="req-title-row">
@@ -10158,7 +10158,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Validação de assinatura real JPEG/PNG/PDF, limite 5MB e integridade SHA-256 aprovados em arquivo-evidencia.util.spec.ts (6 testes). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de validação do formato real e de integridade de arquivos. Não comprovam integralmente os critérios de segurança e legibilidade. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -10509,7 +10509,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-scope">Módulo 4 / OE4</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
     </div>
     <div class="req-title-row">
@@ -10566,7 +10566,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Expiração de accessToken configurada em 900s (15 min <= 8h) validada em jwt.util.spec.ts (7 testes) e auth.service.spec.ts. <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de expiração do JWT em 900 s e rejeição de token expirado. Não comprovam a exigência de nova autenticação após o período máximo. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -10577,7 +10577,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-transversal">Pacote Transversal (T)</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
     </div>
     <div class="req-title-row">
@@ -10634,7 +10634,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> JwtAuthGuard e RolesGuard validados em roles.guard.spec.ts (7 testes), jwt-auth.guard.spec.ts (9 testes) e acesso.controller.spec.ts (HTTP 401/403). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de autorização por perfil e respostas HTTP 401/403. Não comprovam a cobertura de todas as rotas protegidas nem a métrica de latência. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -10980,7 +10980,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-transversal">Pacote Transversal (T)</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #170 no GitHub">PR #170 ↗</a>
     </div>
     <div class="req-title-row">
@@ -11037,7 +11037,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Validação estrita de payloads em CriarRvtValidationPipe (criar-rvt.dto.spec.ts, 9 testes) e validators.test.ts (4 testes frontend). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> Evidências históricas de validação de payloads nos cenários testados. Não comprovam validação e sanitização contra injection em todas as rotas de escrita. <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">Consultar evidências e lacunas no DoD ↗</a></p>
       </div>
     </div>
   </div>
@@ -11049,6 +11049,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
+| `4.9` | 30/11/2026 | Complemento à Issue #197: alinhamento dos estados de verificação de RNF07, RNF13, RNF14 e RNF20 e das evidências técnicas e de homologação de RF03 e RF04 ao DoD e à Ata 08. | Gustavo Bonifácio | — |
 | `4.8` | 29/11/2026 | Esclarecimento da implementação parcial e das pendências de RF14 e RF24, com links para as evidências disponíveis. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.7` | 24/11/2026 | Revisão das evidências dos RNF02 e RNF03, do status do RNF04 e da aplicação do Pacote Transversal por incremento e operação. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.6` | 16/11/2026 | **Correções das issues #126 e #127:** alinhamento de RN02, RF32, RF35 e US35 sobre retificação de apontamentos pendentes ou rejeitados; definição do mínimo de 15 caracteres para a justificativa de estorno no RF21; separação das regras de formato e tamanho dos anexos (RF07 e RF22) dos critérios técnicos de segurança (RNF07); refinamento da métrica do RNF14 e manutenção do RNF08 restrito à auditabilidade dos estornos. | Matheus Saraiva Camargo | Equipe Cascata Ágil |

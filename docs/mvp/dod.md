@@ -27,9 +27,10 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
 
 <a id="incremento-1"></a>
 <a id="registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026"></a>
-## 2. Resultados do DoD — Incremento 1 (Concluído Tecnicamente)
+<a id="2-resultados-do-dod-incremento-1-concluido-tecnicamente"></a>
+## 2. Resultados do DoD — Incremento 1 (Registro do PC3 e revisão de evidências)
 
-Registro critério por critério para os **10 Requisitos Funcionais entregues no Incremento 1** ([`RF01`](../requisitos/index.md#rf01)–[`RF04`](../requisitos/index.md#rf04), [`RF13`](../requisitos/index.md#rf13), [`RF17`](../requisitos/index.md#rf17)–[`RF19`](../requisitos/index.md#rf19), [`RF22`](../requisitos/index.md#rf22), [`RF23`](../requisitos/index.md#rf23)) e os RNFs avaliados no incremento (`RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`).
+No PC3, o Incremento 1 foi registrado como concluído tecnicamente. A revisão posterior das evidências explicita lacunas que impedem afirmar o atendimento integral do DoD. Este quadro abrange os **10 Requisitos Funcionais do Incremento 1** ([`RF01`](../requisitos/index.md#rf01)–[`RF04`](../requisitos/index.md#rf04), [`RF13`](../requisitos/index.md#rf13), [`RF17`](../requisitos/index.md#rf17)–[`RF19`](../requisitos/index.md#rf19), [`RF22`](../requisitos/index.md#rf22), [`RF23`](../requisitos/index.md#rf23)) e os RNFs avaliados no incremento (`RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`).
 
 | Critério do DoD | Situação | Evidência Comprobatória (PRs &amp; Registros) |
 | :--- | :---: | :--- |
@@ -39,10 +40,10 @@ Registro critério por critério para os **10 Requisitos Funcionais entregues no
 | **RNF02 — desempenho da consulta cadastral** | **Pendente de verificação específica** | Os registros existentes divergem: informam `0,020s` e `0,337s` em `/api/health`, além de `0,011s` e `0,055s` em `/api/rvt/contratos-ativos`. Esses endpoints não correspondem à consulta cadastral de colaboradores e não comprovam o limite de `2,0s`. Falta medir essa consulta e registrar ambiente, volume de dados, número de requisições e método. |
 | **RNF03 — proteção de dados em repouso e em trânsito** | **Parcialmente verificado** | O teste de `bcrypt` com custo `>= 10` comprova o hash das senhas. Não comprova a criptografia em repouso dos demais dados pessoais e cadastrais nem a proteção do tráfego. A descrição do PR #172 menciona HTTPS, mas não apresenta evidência da verificação de TLS. |
 | **RNF04 — usabilidade no preenchimento de apontamentos** | **Pendente de verificação** | A Ata 06 registra a aprovação guiada do protótipo, mas não um teste da tarefa com usuários em primeiro uso. Os registros consultados não informam número de passos nem taxa de conclusão. Falta comprovar os critérios mensuráveis do RNF04. |
-| **Outros RNFs verificados no incremento** | **Atendido** | `RNF07` (SHA-256 + MIME real), `RNF13` (JWT 900s), `RNF14` (RBAC HTTP 401/403) e `RNF20` (validação DTO). |
+| **Outros RNFs avaliados no incremento** | **Parcialmente verificados** | `RNF07`, `RNF13`, `RNF14` e `RNF20` possuem evidências de comportamentos específicos, mas não de atendimento integral aos critérios vigentes. Ver [rastreabilidade dos testes aos critérios de aceitação](#rastreabilidade-dos-testes-aos-criterios-de-aceitacao). |
 | **Documentação — Docs as Code** | **Atendido** | Catálogo atualizado com evidências visuais ([PR #174](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/174)) e `mkdocs build --strict` sem erros nem links quebrados. |
 | **Validação do protótipo** | **Realizada** | Aprovação das telas, campos e fluxos apresentados no Figma em 02/10/2026, conforme [Ata 06](../governanca/atas/reuniao-06.md). Não constitui aceite do sistema integrado. |
-| **Homologação sociotécnica do incremento (posição no PC3)** | **Pendente de UAT** | Sessão do fluxo integrado prevista para 27/11/2026 ([Semana 12](../metodologia/cronograma.md#semana-12)). Ver [registro posterior da homologação](#homologacao-incrementos-1-e-2). |
+| **Homologação sociotécnica do incremento (posição no PC3)** | **Pendente de UAT** | No fechamento do PC3, a homologação permanecia pendente. A [Ata 07](../governanca/atas/reuniao-07.md) registrava a previsão de validação do corte final do MVP e testes UAT em 27/11/2026. Ver [registro posterior da homologação](#homologacao-incrementos-1-e-2). |
 
 ### Evidências Visuais Comprobatórias (DoD — Incremento 1)
 
@@ -92,7 +93,7 @@ Registro critério por critério para os **10 Requisitos Funcionais entregues no
 
 ### Rastreabilidade dos testes aos critérios de aceitação
 
-O título e os estados do quadro acima correspondem ao registro histórico do PC3, não à comprovação integral de cada requisito. O [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra a aprovação das suítes de backend e frontend indicadas acima. A matriz associa os comportamentos exercitados pelos testes da [versão histórica integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/tree/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034) aos critérios do catálogo vigente. A aprovação é reportada por suíte; não foi realizada nova execução para esta revisão. Onde a evidência é parcial ou não foi localizada, a lacuna permanece explícita. Os identificadores históricos nos nomes dos testes não substituem os identificadores do catálogo.
+O quadro acima distingue o registro histórico do PC3 da revisão posterior das evidências; seus estados não equivalem à comprovação integral de cada requisito. O [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra a aprovação das suítes de backend e frontend indicadas acima. A matriz associa os comportamentos exercitados pelos testes da [versão histórica integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/tree/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034) aos critérios do catálogo vigente. A aprovação é reportada por suíte; não foi realizada nova execução para esta revisão. Onde a evidência é parcial ou não foi localizada, a lacuna permanece explícita. Os identificadores históricos nos nomes dos testes não substituem os identificadores do catálogo.
 
 | Requisito | Evidência histórica | Comportamento exercitado | Alcance e pendências |
 | :---: | :--- | :--- | :--- |
@@ -117,8 +118,9 @@ O título e os estados do quadro acima correspondem ao registro histórico do PC
 <a id="homologacao-incrementos-1-e-2"></a>
 ### Registro posterior — Homologação dos Incrementos 1 e 2
 
-Em **22/11/2026**, foi realizada uma sessão conjunta de homologação com a cliente, conduzida pela equipe sobre o sistema desenvolvido. Foram demonstrados os quatro perfis de acesso, a gestão de colaboradores, os apontamentos (incluindo homologação pelo gestor e consulta pelo técnico) e os reembolsos. A versão exata do software não foi registrada na transcrição; o ambiente em nuvem ainda estava em preparação.
+Em **22/11/2026**, a equipe realizou a sessão conjunta de homologação com a cliente. A [Ata 08](../governanca/atas/reuniao-08.md) registra, na decisão D2, o aceite das funcionalidades demonstradas, sem novos apontamentos naquele momento; as decisões D1 e D3 formalizam os quatro perfis de acesso e o início do Incremento 3. A apresentação complementar, a coleta de feedback e os encaminhamentos técnicos constam das ações futuras da própria ata.
 
+**Versão e ambiente:** conforme confirmação posterior da equipe, foi apresentada a versão da branch `develop` disponível na data da sessão, em execução com API local. O commit exato não foi identificado. A Ata 08 registra que o acesso ao banco e o deploy em nuvem ainda exigiam ajustes. O aceite das funcionalidades apresentadas não comprova, por si só, a persistência integrada de todas as telas, o atendimento individual de todos os critérios de aceitação ou a conclusão do DoD técnico. Permanecem aplicáveis as lacunas de verificação registradas neste documento. A homologação é posterior ao fechamento do PC3 (17/11/2026) e não altera retroativamente sua situação.
 **Resultado e encaminhamentos:** não foram registrados novos pedidos de alteração naquele momento. A equipe decidiu prosseguir com o desenvolvimento, mantendo a verificação da conformidade dos perfis, a apresentação complementar das funcionalidades e a possibilidade de coleta adicional de feedback. A sessão foi realizada, mas o aceite formal e integral dos critérios não está inequivocamente documentado; permanecem as pendências técnicas registradas neste DoD.
 
 **Fonte:** [Ata da Reunião 08](../governanca/atas/reuniao-08.md) e transcrição da reunião de 22/11/2026 ([Issue #182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/182)).
@@ -128,11 +130,11 @@ Em **22/11/2026**, foi realizada uma sessão conjunta de homologação com a cli
 <a id="incremento-2-e-3"></a>
 ## 3. Resultados do DoD — Incrementos 2, 3 e Pós-MVP (Não Concluídos)
 
-Para evitar qualquer ambiguidade, **nenhum requisito fora do Incremento 1 possui DoD declarado como concluído**:
+O quadro registra as pendências técnicas documentadas por incremento, não o estado atual de implementação de todas as funcionalidades. A [homologação conjunta dos Incrementos 1 e 2](#homologacao-incrementos-1-e-2) não equivale à conclusão integral do DoD técnico.
 
 | Conjunto de Requisitos | Situação do DoD | Pendências Objetivas para Conclusão |
 | :--- | :---: | :--- |
-| **Incremento 2 em Desenvolvimento (6 RFs):** [`RF07`](../requisitos/index.md#rf07), [`RF08`](../requisitos/index.md#rf08), [`RF28`](../requisitos/index.md#rf28), [`RF29`](../requisitos/index.md#rf29), [`RF32`](../requisitos/index.md#rf32), [`RF35`](../requisitos/index.md#rf35) | **DoD Pendente (Em Execução)** | Implementação das rotas e telas de deliberação/reembolsos, testes automatizados, PR revisado e homologação em UAT. |
+| **Incremento 2 em Desenvolvimento (6 RFs):** [`RF07`](../requisitos/index.md#rf07), [`RF08`](../requisitos/index.md#rf08), [`RF28`](../requisitos/index.md#rf28), [`RF29`](../requisitos/index.md#rf29), [`RF32`](../requisitos/index.md#rf32), [`RF35`](../requisitos/index.md#rf35) | **DoD Pendente (Em Execução)** | Pendências técnicas registradas no PC3: integração das rotas e telas de deliberação/reembolsos, testes automatizados e revisão por PR. A homologação posterior abrange as funcionalidades demonstradas; permanece necessária a comprovação dos critérios técnicos aplicáveis. |
 | **Prontos para Dev (12 RFs):** [`RF05`](../requisitos/index.md#rf05), [`RF06`](../requisitos/index.md#rf06), [`RF27`](../requisitos/index.md#rf27), [`RF09`](../requisitos/index.md#rf09)–[`RF11`](../requisitos/index.md#rf11), [`RF33`](../requisitos/index.md#rf33), [`RF34`](../requisitos/index.md#rf34), [`RF37`](../requisitos/index.md#rf37)–[`RF40`](../requisitos/index.md#rf40) | **DoD Não Iniciado** | Aguardando início da codificação nos próximos ciclos do Incremento 2/3. |
 | **RF14 — Gerenciar perfis de acesso** | **Implementação parcial; DoD pendente** | [Issue #181](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/181) e [PR #185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185). O PR apresenta evidências parciais de gestão de papéis e proteção de telas, mas não lista RF14 entre os requisitos rastreados nem comprova o atendimento integral das rotas de API. A descrição também aponta telas provisórias de aprovação e reembolso, remapeamento de contas antigas e validação com a DUOC ainda pendentes. |
 | **RF24 — Renovação periódica de senhas (Pós-MVP)** | **Implementação parcial; DoD pendente** | [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra expiração em 90 dias, troca obrigatória e revogação de sessões. Os testes apresentados não comprovam a restrição de reutilização das últimas cinco senhas. |
@@ -705,7 +707,8 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
-| `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.0` | 17/11/2026 | Desmembramento do DoD em documento próprio com evidências visuais em blocos expansíveis (largura total) e status explícito dos demais incrementos. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 24/11/2026 | Revisão dos registros do DoD para distinguir RNFs verificados, parcialmente verificados e pendentes no Incremento 1. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
+| `1.2` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
+| `1.3` | 30/11/2026 | Atendimento à Issue #197 (PR #219 e complemento): rastreabilidade dos testes aos critérios de aceitação, reconciliação dos estados de verificação dos RNFs e registro da homologação posterior na Ata 08, com versão, ambiente e ressalvas. | Gustavo Bonifácio | — |
 | `1.2` | 30/11/2026 | Restauração da separação entre validação do protótipo (Ata 06) e posição no PC3 (Pendente de UAT) no Incremento 1; registro explícito do desvio de revisão sem aprovação formal no PR #172 e vinculação direta à Ata 08 (`reuniao-08.md`) no registro posterior da homologação. | Eric Araújo | — |
