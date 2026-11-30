@@ -117,11 +117,9 @@ O título e os estados do quadro acima correspondem ao registro histórico do PC
 <a id="homologacao-incrementos-1-e-2"></a>
 ### Registro posterior — Homologação dos Incrementos 1 e 2
 
-Em **22/11/2026**, foi realizada uma sessão conjunta de homologação com a cliente, conduzida pela equipe sobre o sistema desenvolvido. Foram demonstrados os quatro perfis de acesso, a gestão de colaboradores, os apontamentos (incluindo homologação pelo gestor e consulta pelo técnico) e os reembolsos. A versão exata do software não foi registrada na transcrição; o ambiente em nuvem ainda estava em preparação.
+Em **22/11/2026**, a equipe realizou a sessão conjunta de homologação com a cliente. A [Ata 08](../governanca/atas/reuniao-08.md) registra, na decisão D2, o aceite das funcionalidades demonstradas, sem novos apontamentos naquele momento; as decisões D1 e D3 formalizam os quatro perfis de acesso e o início do Incremento 3. A apresentação complementar, a coleta de feedback e os encaminhamentos técnicos constam das ações futuras da própria ata.
 
-**Resultado e encaminhamentos:** não foram registrados novos pedidos de alteração naquele momento. A equipe decidiu prosseguir com o desenvolvimento, mantendo a verificação da conformidade dos perfis, a apresentação complementar das funcionalidades e a possibilidade de coleta adicional de feedback. A sessão foi realizada, mas o aceite formal e integral dos critérios não está inequivocamente documentado; permanecem as pendências técnicas registradas neste DoD.
-
-**Fonte:** anotações e transcrição da reunião de 22/11/2026 (registro preliminar; ata formal a publicar pela equipe).
+**Alcance e ressalvas:** a ata não identifica o commit ou a versão exata do software nem a configuração completa do ambiente demonstrado; registra que o acesso ao banco e o deploy em nuvem ainda exigiam ajustes. O aceite das funcionalidades apresentadas não comprova, por si só, a persistência integrada de todas as telas, o atendimento individual de todos os critérios de aceitação ou a conclusão do DoD técnico. Permanecem aplicáveis as lacunas de verificação registradas neste documento. A homologação é posterior ao fechamento do PC3 (17/11/2026) e não altera retroativamente sua situação.
 
 ---
 
