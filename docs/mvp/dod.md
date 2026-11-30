@@ -153,6 +153,25 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-227:START -->
+??? info "PR #227 — Feat/fechamento quinzenal diarias (Pnery2004 • 2026-11-30)"
+
+    - **Pull Request:** [#227](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227) • **Issues:** #209 • **Requisitos:** `CAR-03`, `RF01`, `RF05`, `RF06`, `RF21`, `RF27`, `RNF06`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 3 aceito(s), 5 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-227/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-227/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-227/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-227/02-evidencia-02.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-227:END -->
+
 <!-- PR-226:START -->
 ??? info "PR #226 — docs: correção cronograma (EricAraujoBsB • 2026-11-30)"
 
