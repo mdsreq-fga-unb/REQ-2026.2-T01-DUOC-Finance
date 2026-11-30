@@ -35,10 +35,10 @@ Aplicado integralmente às 10 histórias/requisitos do **Incremento 1** ([`RF01`
 
 | Verificação DoR | Estado | Evidência Rastreável |
 | :--- | :---: | :--- |
-| **Escopo, INVEST e Critérios Objetivos** | **Atendido (10/10 RFs)** | Histórias `US01`–`US04`, `US13`, `US17`–`US19`, `US22`, `US23` e regras `RN01`–`RN23` consolidadas no [Catálogo Integrado](../requisitos/index.md) e [Priorização do MVP](../requisitos/priorizacao.md#linha-de-corte-do-mvp). |
+| **Escopo, INVEST e Critérios Objetivos** | **Atendido (10/10 RFs)** | Histórias `US01`–`US04`, `US13`, `US17`–`US19`, `US22`, `US23` e regras `RN01`–`RN23` validadas na [Ata da Reunião 05 (24/09/2026)](../governanca/atas/reuniao-05.md) e consolidadas no [Catálogo Integrado](../requisitos/index.md) e em [Priorização do MVP](../requisitos/priorizacao.md#linha-de-corte-do-mvp). |
 | **Contratos de Dados e RNFs Vinculados** | **Atendido** | Schemas Prisma (`schema.prisma`), migrations (`auth_usuarios_sessoes`, `rvt_apontamento_campo`) e DTOs validados nos PRs [#170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170) e [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172). |
-| **Base Visual (Figma + Telas Frontend UI-First)** | **Atendido** | Telas de Login, Colaboradores e Apontamento RVT prototipadas e implementadas no Frontend React ([PR #167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167) e [PR #170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170)). |
-| **Validação Sociotécnica Prévia** | **Atendido** | Fluxos e telas aprovados presencialmente por Maria Beatryz na [Ata da Reunião 06 (02/10/2026)](../governanca/atas/reuniao-06.md) antes do avanço da persistência. |
+| **Base Visual (Figma + Telas Frontend UI-First)** | **Atendido** | Telas de Login, Colaboradores e Apontamento RVT prototipadas (a partir dos requisitos validados na [Ata 05](../governanca/atas/reuniao-05.md) e do protótipo no Figma aprovado na [Ata 06](../governanca/atas/reuniao-06.md)) e implementadas no Frontend React ([PR #167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167) e [PR #170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170)). |
+| **Validação Sociotécnica Prévia** | **Atendido com ressalva *(sanada em 22/11)*** | Critérios do DoR, regras de negócio e escopo do Incremento 1 validados na [Ata da Reunião 05 (24/09/2026)](../governanca/atas/reuniao-05.md) e telas de alta fidelidade no Figma aprovadas presencialmente na [Ata da Reunião 06 (02/10/2026)](../governanca/atas/reuniao-06.md). Como o frontend navegável ainda não estava concluído antes da persistência, a validação no frontend prevista no DoR ocorreu *a posteriori* na sessão de homologação de **22/11/2026** ([Ata da Reunião 08](../governanca/atas/index.md)), em alinhamento com [Estratégias de ESW](../metodologia/estrategias-esw.md#execucao-do-design-do-usuario-no-incremento-1). |
 
 ??? info "Evidências Visuais do DoR — Telas Base do Incremento 1 (Clique para expandir)"
     <div class="req-evidence-media-grid">
@@ -74,3 +74,4 @@ Aplicado integralmente às 10 histórias/requisitos do **Incremento 1** ([`RF01`
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `1.0` | 17/11/2026 | Desmembramento do DoR em documento próprio com resultados por incremento e evidências visuais em bloco expansível. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `1.1` | 29/11/2026 | Conciliação da validação sociotécnica do Incremento 1 com Estratégias de ESW e Cronograma: explicitação das evidências da Ata 05 (critérios do DoR e escopo), Ata 06 (Figma) e atendimento *a posteriori* no frontend navegável na Ata 08 (22/11/2026). | Eric Araújo | — |

@@ -1,14 +1,18 @@
 # Entrega 3 — Ponto de Controle 3 (Unidade 3)
 
-!!! info "Ponto de Controle 3 — Consolidação dos Incrementos 1 e 2 e Organização do Backlog"
+!!! success "Ponto de Controle 3 — Consolidação dos Incrementos 1 e 2 e Organização do Backlog"
     * **Disciplina:** Requisitos de Software — Semestre 2026.2 (UnB - FGA)
     * **Equipe:** Cascata Ágil
     * **Projeto:** DUOC Finance (Gestão Financeira, Operacional e RH de Obras)
     * **Cliente Parceira:** Maria Beatryz Vieira de Sousa (Auxiliar Administrativa e Ponto Focal do Cliente na DUOC Arquitetura e Engenharia)
     * **Data de Fechamento do Marco:** 17 de Novembro de 2026 (publicação no GitHub Pages até as 08h; apresentações em 17 e 19/11/2026)
-    * **Status da Entrega:** **Em Fechamento para Submissão (PC3)**
+    * **Status da Entrega:** <span class="status-pill concluido">Concluído com homologação pendente</span>
     * **Fase do Ciclo RAD:** *Fase 3: Construção Rápida (Rapid Construction) — Incrementos 1 e 2*
-    * **Gravação da Apresentação:** *Espaço reservado — gravação técnica realizada em 16/11/2026; link do vídeo será inserido após publicação.*
+    * **Gravação da Apresentação:** [Assistir à Apresentação da Entrega 3 no YouTube (youtu.be/U_35Or_Tm7M)](#3-video-da-apresentacao-da-entrega-3)
+
+<div class="ciclo-debt-note" style="margin: 1rem 0;">
+  <strong>Débito Técnico — Prorrogação da Validação com a Cliente (Já Realizada em 22/11/2026):</strong> na data de fechamento do Ponto de Controle 3 (<code>17/11/2026</code>), o marco foi entregue com a homologação formal junto à cliente pendente, tendo sido prorrogada para o dia <strong>22/11/2026</strong>. A validação do sistema em execução (Incrementos 1 e 2) <strong>já foi realizada e aprovada</strong> por Maria Beatryz em 22/11/2026, conforme registrado na <a href="../../governanca/atas/reuniao-08/">Ata da Reunião 08</a> e refletido no <a href="../../metodologia/cronograma/#semana-10">Cronograma</a>.
+</div>
 
 ---
 
@@ -65,7 +69,7 @@ A gravação oficial do Ponto de Controle 3 (realizada em **16/11/2026**) aprese
 </div>
 
 > Caso o player incorporado acima apresente restrições de rede ou dispositivo, utilize o acesso direto:
-> **[Assistir à Apresentação da Entrega 2 no YouTube (Link Direto: youtu.be/JF_cYRJM7vk)](https://youtu.be/U_35Or_Tm7M?si=qBFOgzxUXoIFzxFE)**
+> **[Assistir à Apresentação da Entrega 3 no YouTube (Link Direto: youtu.be/U_35Or_Tm7M)](https://youtu.be/U_35Or_Tm7M?si=qBFOgzxUXoIFzxFE)**
 
 
 ### Distribuição dos Temas por Integrante
@@ -125,3 +129,4 @@ A gravação oficial do Ponto de Controle 3 (realizada em **16/11/2026**) aprese
 | `0.1` | 07/09/2026 | Criação da página com alerta de documento em desenvolvimento | Matheus Ribeiro | Eric Araújo |
 | `1.0` | 16/11/2026 | Estruturação completa da Entrega 3 (PC3) com matriz de artefatos, espaço reservado para o vídeo oficial e distribuição dos temas por integrante. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 27/11/2026 | Atendimento à Issue #193: inclusão do PR #172 e do vínculo para a reconciliação das evidências históricas de segurança e RBAC. | Gustavo Bonifácio | — |
+| `1.2` | 29/11/2026 | Atualização do status da entrega para "Concluído com homologação pendente" (card verde), inclusão do aviso de débito técnico registrando a prorrogação e conclusão da validação com a cliente em 22/11/2026 (Ata 08) e correção do link da gravação. | Eric Araújo | — |
