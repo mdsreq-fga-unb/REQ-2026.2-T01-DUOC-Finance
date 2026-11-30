@@ -153,6 +153,45 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-222:START -->
+??? info "PR #222 — Docs: Esclarece a rastreabilidade e a validação dos requisitos (#192) (Matheus-S-Camargo • 2026-11-30)"
+
+    - **Pull Request:** [#222](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/222) • **Issues:** #192 • **Requisitos:** `RF01`, `RF02`, `RF04`, `RF11`, `RF25`, `RF32`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 1 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/01-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/02-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/02-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/03-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/03-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/04-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/04-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/05-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/05-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/06-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/06-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/07-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/07-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-222:END -->
+
 <!-- PR-219:START -->
 ??? info "PR #219 — Docs/197 verificacao validacao (Gustavo2703 • 2026-11-30)"
 
