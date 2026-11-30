@@ -36,7 +36,7 @@ No PC3, o Incremento 1 foi registrado como concluído tecnicamente. A revisão p
 | :--- | :---: | :--- |
 | **Incremento funcional (Docker / Staging)** | **Atendido** | PostgreSQL (`5432`), API NestJS (`3000`) e Frontend React (`5173`) operacionais; fluxos integrados nos PRs [#167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167), [#170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170) e [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172). |
 | **Testes automatizados (Backend e Frontend)** | **Atendido** | **107/107 testes backend** aprovados em 15 suítes Vitest + **18/18 testes frontend** aprovados em 3 suítes ([PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) e [PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)). |
-| **Código, tipagem e inspeção por pares (CI/CD)** | **Atendido** | Checks `lint`, `tsc --noEmit` e `npm run build` em `.github/workflows/ci.yml` ([PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)) + checklist de revisão preenchido nos PRs. |
+| **Código, tipagem e inspeção por pares (CI/CD)** | **Atendido com desvio de processo** | Checks `lint`, `tsc --noEmit` e `npm run build` aprovados em `.github/workflows/ci.yml` ([PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)) e checklist preenchido nos PRs. **Desvio assumido:** no [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) (`Feat/155 rbac seguranca sessao`), o *merge* ocorreu sem aprovação formal de revisor registrada no GitHub, descumprindo o portão pré-merge do DoD; não há revisão posterior formalizada no PR, permanecendo o desvio documentado em [Estratégias de ESW](../metodologia/estrategias-esw.md#conciliacao-das-praticas-de-esw-com-as-evidencias-por-incremento). |
 | **RNF02 — desempenho da consulta cadastral** | **Pendente de verificação específica** | Os registros existentes divergem: informam `0,020s` e `0,337s` em `/api/health`, além de `0,011s` e `0,055s` em `/api/rvt/contratos-ativos`. Esses endpoints não correspondem à consulta cadastral de colaboradores e não comprovam o limite de `2,0s`. Falta medir essa consulta e registrar ambiente, volume de dados, número de requisições e método. |
 | **RNF03 — proteção de dados em repouso e em trânsito** | **Parcialmente verificado** | O teste de `bcrypt` com custo `>= 10` comprova o hash das senhas. Não comprova a criptografia em repouso dos demais dados pessoais e cadastrais nem a proteção do tráfego. A descrição do PR #172 menciona HTTPS, mas não apresenta evidência da verificação de TLS. |
 | **RNF04 — usabilidade no preenchimento de apontamentos** | **Pendente de verificação** | A Ata 06 registra a aprovação guiada do protótipo, mas não um teste da tarefa com usuários em primeiro uso. Os registros consultados não informam número de passos nem taxa de conclusão. Falta comprovar os critérios mensuráveis do RNF04. |
@@ -121,6 +121,9 @@ O quadro acima distingue o registro histórico do PC3 da revisão posterior das 
 Em **22/11/2026**, a equipe realizou a sessão conjunta de homologação com a cliente. A [Ata 08](../governanca/atas/reuniao-08.md) registra, na decisão D2, o aceite das funcionalidades demonstradas, sem novos apontamentos naquele momento; as decisões D1 e D3 formalizam os quatro perfis de acesso e o início do Incremento 3. A apresentação complementar, a coleta de feedback e os encaminhamentos técnicos constam das ações futuras da própria ata.
 
 **Versão e ambiente:** conforme confirmação posterior da equipe, foi apresentada a versão da branch `develop` disponível na data da sessão, em execução com API local. O commit exato não foi identificado. A Ata 08 registra que o acesso ao banco e o deploy em nuvem ainda exigiam ajustes. O aceite das funcionalidades apresentadas não comprova, por si só, a persistência integrada de todas as telas, o atendimento individual de todos os critérios de aceitação ou a conclusão do DoD técnico. Permanecem aplicáveis as lacunas de verificação registradas neste documento. A homologação é posterior ao fechamento do PC3 (17/11/2026) e não altera retroativamente sua situação.
+**Resultado e encaminhamentos:** não foram registrados novos pedidos de alteração naquele momento. A equipe decidiu prosseguir com o desenvolvimento, mantendo a verificação da conformidade dos perfis, a apresentação complementar das funcionalidades e a possibilidade de coleta adicional de feedback. A sessão foi realizada, mas o aceite formal e integral dos critérios não está inequivocamente documentado; permanecem as pendências técnicas registradas neste DoD.
+
+**Fonte:** [Ata da Reunião 08](../governanca/atas/reuniao-08.md) e transcrição da reunião de 22/11/2026 ([Issue #182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/182)).
 
 ---
 
@@ -151,6 +154,16 @@ O quadro registra as pendências técnicas documentadas por incremento, não o e
 As evidências visuais (prints de interface, logs de testes e critérios marcados) anexadas nos Pull Requests mergeados na `develop` são coletadas automaticamente para `docs/assets/images/evidencias/pr-<numero>/` via GitHub Actions:
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
+
+<!-- PR-228:START -->
+??? info "PR #228 — docs: correção de estrategias da ESW e consolidação de informações e … (EricAraujoBsB • 2026-11-30)"
+
+    - **Pull Request:** [#228](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/228) • **Issues:** #191, #198 • **Requisitos:** `CAR-01`, `CAR-08`, `RF01`, `RF04`, `RF07`, `RF08`, `RF13`, `RF17`, `RF19`, `RF22`, `RF23`, `RF28`, `RF29`, `RF32`, `RF35`, `RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 8 aceito(s), 0 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-228:END -->
 
 <!-- PR-230:START -->
 ??? info "PR #230 — docs: relaciona protótipo Figma e frontend (#196) (Matheus-S-Camargo • 2026-11-30)"
@@ -698,3 +711,4 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 | `1.1` | 24/11/2026 | Revisão dos registros do DoD para distinguir RNFs verificados, parcialmente verificados e pendentes no Incremento 1. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `1.2` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.3` | 30/11/2026 | Atendimento à Issue #197 (PR #219 e complemento): rastreabilidade dos testes aos critérios de aceitação, reconciliação dos estados de verificação dos RNFs e registro da homologação posterior na Ata 08, com versão, ambiente e ressalvas. | Gustavo Bonifácio | — |
+| `1.2` | 30/11/2026 | Restauração da separação entre validação do protótipo (Ata 06) e posição no PC3 (Pendente de UAT) no Incremento 1; registro explícito do desvio de revisão sem aprovação formal no PR #172 e vinculação direta à Ata 08 (`reuniao-08.md`) no registro posterior da homologação. | Eric Araújo | — |

@@ -1,14 +1,18 @@
 # Entrega 3 — Ponto de Controle 3 (Unidade 3)
 
-!!! info "Ponto de Controle 3 — Consolidação dos Incrementos 1 e 2 e Organização do Backlog"
+!!! success "Ponto de Controle 3 — Consolidação dos Incrementos 1 e 2 e Organização do Backlog"
     * **Disciplina:** Requisitos de Software — Semestre 2026.2 (UnB - FGA)
     * **Equipe:** Cascata Ágil
     * **Projeto:** DUOC Finance (Gestão Financeira, Operacional e RH de Obras)
     * **Cliente Parceira:** Maria Beatryz Vieira de Sousa (Auxiliar Administrativa e Ponto Focal do Cliente na DUOC Arquitetura e Engenharia)
     * **Data de Fechamento do Marco:** 17 de Novembro de 2026 (publicação no GitHub Pages até as 08h; apresentações em 17 e 19/11/2026)
-    * **Status da Entrega:** **Em Fechamento para Submissão (PC3)**
+    * **Status da Entrega:** <span class="status-pill concluido">Concluído com homologação pendente</span>
     * **Fase do Ciclo RAD:** *Fase 3: Construção Rápida (Rapid Construction) — Incrementos 1 e 2*
-    * **Gravação da Apresentação:** *Espaço reservado — gravação técnica realizada em 16/11/2026; link do vídeo será inserido após publicação.*
+    * **Gravação da Apresentação:** [Assistir à Apresentação da Entrega 3 no YouTube (youtu.be/U_35Or_Tm7M)](#3-video-da-apresentacao-da-entrega-3)
+
+<div class="ciclo-debt-note" style="margin: 1rem 0;">
+  <strong>Débito Técnico — Prorrogação da Validação com a Cliente (Sessão Realizada em 22/11/2026):</strong> na data de fechamento do Ponto de Controle 3 (<code>17/11/2026</code>), o marco foi entregue com a homologação formal junto à cliente pendente, tendo sido prorrogada para o dia <strong>22/11/2026</strong>. A sessão de demonstração conjunta dos Incrementos 1 e 2 foi realizada em 22/11/2026 com Maria Beatryz sem novos pedidos de alteração naquele momento (<a href="../../governanca/atas/reuniao-08/">Ata da Reunião 08</a>), permanecendo, contudo, as limitações de alcance e a ressalva de que o aceite formal e integral dos critérios ainda não está inequivocamente documentado, conforme registrado no <a href="../../mvp/dod/#homologacao-incrementos-1-e-2">DoD</a> e no <a href="../../metodologia/cronograma/#semana-10">Cronograma</a>.
+</div>
 
 ---
 
@@ -97,7 +101,7 @@ A gravação oficial do Ponto de Controle 3 (realizada em **16/11/2026**) aprese
 </div>
 
 > Caso o player incorporado acima apresente restrições de rede ou dispositivo, utilize o acesso direto:
-> **[Assistir à Apresentação da Entrega 2 no YouTube (Link Direto: youtu.be/JF_cYRJM7vk)](https://youtu.be/U_35Or_Tm7M?si=qBFOgzxUXoIFzxFE)**
+> **[Assistir à Apresentação da Entrega 3 no YouTube (Link Direto: youtu.be/U_35Or_Tm7M)](https://youtu.be/U_35Or_Tm7M?si=qBFOgzxUXoIFzxFE)**
 
 
 ### Distribuição dos Temas por Integrante
@@ -132,7 +136,7 @@ As capturas de tela do sistema e os resultados das suítes de testes estão disp
 
 1. **Consolidação do Incremento 2:** Finalizar a integração e os testes das rotas de deliberação/retificação (`RF32`, `RF35`) e do fluxo de reembolsos e adiantamentos (`RF07`, `RF08`, `RF28`, `RF29`), distinguindo a homologação das funcionalidades demonstradas em 22/11 da comprovação integral dos critérios técnicos.
 2. **Dependências do Ciclo 3:** Implementar e integrar o backend de colaboradores, o fechamento financeiro (`RF05`, `RF06`, `RF27`) e a apropriação de custos (`RF09`, além dos contratos e centros de custo associados), antes de apresentar o fechamento ponta a ponta.
-3. **Fechamento da Validação e UAT com a Cliente:** Concluir a conferência documental final da lista consolidada de `31 RFs` e validar em UAT do Ciclo 3 o procedimento assistido pós-fechamento (`RF05`/`RF06`/`RF35`), mantendo as decisões já confirmadas pela cliente na [Ata 05](../governanca/atas/reuniao-05.md) (`24/09/2026`) sobre a postergação do modo offline (`RNF01`) e a retirada do estorno automático em lote (`RF21`).
+3. **Fechamento da Validação e UAT com a Cliente:** Com a [Ata da Reunião 08](../governanca/atas/reuniao-08.md) (sessão de `22/11/2026`, issue `#182`) já publicada, concluir a conferência documental final da lista consolidada de `31 RFs` e validar em UAT do Ciclo 3 o procedimento assistido pós-fechamento (`RF05`/`RF06`/`RF35`), mantendo as decisões já confirmadas pela cliente na [Ata 05](../governanca/atas/reuniao-05.md) (`24/09/2026`) sobre a postergação do modo offline (`RNF01`) e a retirada do estorno automático em lote (`RF21`).
 4. **Proteção da capacidade:** Reavaliar a margem nominal de `3,5 horas` (`266,5 h` de demanda para `270 h` de capacidade). Ela não é suficiente para absorver, isoladamente, integração, correções pós-UAT e validação dos itens ainda não concluídos; reservar horas para retrabalho ou reduzir formalmente o escopo quando necessário.
 
 ---
@@ -148,3 +152,4 @@ As capturas de tela do sistema e os resultados das suítes de testes estão disp
 | `1.3` | 29/11/2026 | Correção da §2.1 para refletir a persistência local (`localStorage`/mock) de colaboradores e seus limites, a condição `VITE_USE_REMOTE_API=true` do serviço de RVT e o estado real das rotas integradas no head da entrega. | Giovana Ferreira | — |
 | `1.4` | 29/11/2026 | Registro das decisões validadas com a cliente na Ata 05 (`24/09/2026`), Ata 06 (`02/10/2026`) e sessão de `22/11/2026` (`#182`), detalhando data, ressalvas e efeitos sobre campo e correções pós-fechamento. | Giovana Ferreira | — |
 | `1.5` | 30/11/2026 | Atendimento à Issue #197 (PR #219 e complemento): distinção entre verificação, avaliação do protótipo e homologação; centralização das evidências no DoD e atualização das referências à Ata 08 e à versão histórica analisada. | Gustavo Bonifácio | — |
+| `1.5` | 30/11/2026 | Atualização do status da entrega para "Concluído com homologação pendente" (card verde), inclusão do aviso de débito técnico alinhado às ressalvas do DoD (`#homologacao-incrementos-1-e-2`), atualização da Seção 4 com a Ata 08 publicada e correção do link da gravação. | Eric Araújo | — |
