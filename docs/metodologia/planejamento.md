@@ -2,7 +2,7 @@
 
 <div class="toc-expandida"></div>
 
-Este capítulo centraliza a **organização, a atualização e o planejamento** do **DUOC Finance**: como o catálogo de requisitos é estruturado e mantido, como mudanças são propagadas, o racional metodológico do cronograma e as folgas de contingência. A execução semana a semana e o calendário estão no capítulo [Cronograma](cronograma.md), e o detalhamento de ciclos em [Detalhamento de Ciclos & Semanas](detalhamento-ciclos.md).
+Este capítulo centraliza a **organização, a atualização e o planejamento** do **DUOC Finance**: como o catálogo de requisitos é estruturado e mantido, como mudanças são propagadas, o racional metodológico do cronograma e as folgas de contingência. A execução semana a semana, o calendário e o detalhamento de ciclos estão consolidados no capítulo [Cronograma](cronograma.md).
 
 ---
 

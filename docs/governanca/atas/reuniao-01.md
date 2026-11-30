@@ -57,6 +57,19 @@ A reunião estabeleceu o direcionamento do escopo inicial para o desenvolvimento
 
 ---
 
+### Necessidades identificadas e requisitos relacionados
+
+Os vínculos abaixo registram quais requisitos foram influenciados pelas necessidades discutidas. Eles indicam relação com o escopo, não que os requisitos tenham sido implementados ou validados nesta reunião.
+
+| Necessidade e fonte registrada | Requisitos relacionados |
+|:---|:---|
+| Centralizar os registros hoje mantidos em planilhas e organizar os dados dos colaboradores (Ata 01, seção 3 — “Escopo e Objetivo Central”). | RF01 e RF02 |
+| Distinguir colaboradores CLT e diaristas, considerando o ciclo quinzenal de pagamento dos diaristas (Ata 01, seção 3 — “Gestão de Pessoal e Modelos de Contratação”). | RF01, RF05, RF06 e RF25; RN22 |
+| Organizar o envio de apontamentos de campo e comprovantes de despesas (Cenário Atual, TR-01 e TR-02). | RF04 e RF07; RN02 e RN06 |
+| Dar suporte à conferência de despesas, pagamentos e custos por contrato (Ata 01, seção 3; Cenário Atual, TR-03 e TR-04). | RF05 (RN05, RN25, RN31), RF06 (RN05, RN08, RN17), RF08 (RN07, RN27), RF09 (depende de RF32; RN05, RN09, RN10, RN11), RF10 (RN12) e RF11 (RN14, RNF10). |
+
+---
+
 ## 4. Decisões Tomadas
 
 | # | Decisão | Descrição |

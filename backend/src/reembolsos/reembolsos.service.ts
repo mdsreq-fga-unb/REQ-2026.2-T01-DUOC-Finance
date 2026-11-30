@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { Prisma, StatusContratoObra, StatusReembolso } from '../generated/prisma/client.js';
 import type { UsuarioAutenticado } from '../auth/jwt-auth.guard.js';
+import { garantirPeriodoAberto } from '../fechamento/periodo-fechado.util.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
   detectarTipoEvidencia, sanitizarNomeOriginal,
@@ -77,6 +78,8 @@ export class ReembolsosService {
     if (!contrato || contrato.status !== StatusContratoObra.ATIVO) {
       throw new UnprocessableEntityException('Selecione um contrato de obra ativo.');
     }
+    // RF06 — despesa de quinzena homologada exige estorno do fechamento
+    await garantirPeriodoAberto(this.prisma, new Date(`${dto.dataDespesa}T00:00:00.000Z`), 'A despesa');
 
     if (dto.rvtId) {
       const rvt = await this.prisma.rvt.findUnique({
@@ -186,9 +189,10 @@ export class ReembolsosService {
     dto: DeliberarReembolsoDto,
   ) {
     const atual = await this.prisma.solicitacaoReembolso.findUnique({
-      where: { id }, select: { id: true, valorCentavos: true, status: true },
+      where: { id }, select: { id: true, valorCentavos: true, status: true, dataDespesa: true },
     });
     if (!atual) throw new NotFoundException('Solicitação não encontrada.');
+    await garantirPeriodoAberto(this.prisma, atual.dataDespesa, 'A despesa');
     if (atual.status !== StatusReembolso.PENDENTE) {
       throw new ConflictException('Solicitação já deliberada.');
     }

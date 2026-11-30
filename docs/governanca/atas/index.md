@@ -28,6 +28,7 @@ Todas as atas seguem a mesma estrutura, de modo a garantir a rastreabilidade aud
 | **Reunião 05** | 24/09/2026 | Priorização de Requisitos, Matriz 4x4 e Alinhamento do MVP (com a cliente) | Equipe Cascata Ágil e Maria Beatryz | Validação da priorização e aprovação do MVP com ressalvas; inclusão do RF11, rebaixamento do RF21, exclusão do RF16, postergação do RNF01 e definição do subdomínio na Vercel (`finance.doc.br`) | [Acessar Ata](reuniao-05.md) |
 | **Reunião 06** | 02/10/2026 | Validação do Protótipo no Figma — Design do Usuário do Incremento 1 (com a cliente, presencial) | Eric Araújo e Maria Beatryz | Telas de Colaboradores, Visão Geral, Análise de Custos e Perfis e Permissões aprovadas sem alterações; frontend navegável como próximo passo | [Acessar Ata](reuniao-06.md) |
 | **Reunião 07** | 16/11/2026 | Gravação da Apresentação do Ponto de Controle 3 (interna, gravada) | Equipe Cascata Ágil | Alinhamento final do portal, demonstração do Incremento 1, organização Cap. 12, Boas Práticas GitHub e gravação da Entrega 3 | [Acessar Ata](reuniao-07.md) |
+| **Reunião 08** | 22/11/2026 | Sessão de Homologação dos Incrementos 1 e 2 (com a cliente, gravada) | Equipe Cascata Ágil e Maria Beatryz | Homologação conjunta dos Incrementos 1 e 2 (quatro perfis de acesso, gestão de colaboradores, apontamentos e reembolsos), sem pendências apontadas pela cliente; início do Incremento 3 e orientações de conexão com o banco | [Acessar Ata](reuniao-08.md) |
 
 ---
 
@@ -70,6 +71,11 @@ Todas as atas seguem a mesma estrutura, de modo a garantir a rastreabilidade aud
     ---
     Sessão interna síncrona da equipe Cascata Ágil para alinhamento final do portal (Cap. 12 e Boas Práticas GitHub), demonstração do Incremento 1 em execução e gravação audiovisual da apresentação do Ponto de Controle 3.
 
+-   :material-check-decagram-outline: **[Reunião 08 — Homologação dos Incrementos 1 e 2 (22/11/2026)](reuniao-08.md)**
+
+    ---
+    Sessão síncrona com a cliente Maria Beatryz para homologação conjunta dos Incrementos 1 e 2: autenticação com quatro perfis, gestão de colaboradores, homologação de apontamentos e reembolsos. Encerra os Ciclos 1 e 2 e marca o início do Incremento 3.
+
 </div>
 
 ---
@@ -83,3 +89,4 @@ Todas as atas seguem a mesma estrutura, de modo a garantir a rastreabilidade aud
 | `1.2` | 25/09/2026 | Adição da Ata da Reunião 05 no quadro resumo e nos cards de acesso rápido | Eric Araújo | Matheus Ribeiro Szervinsk |
 | `1.3` | 25/09/2026 | Atualização do registro da Reunião 05 com as deliberações de priorização MoSCoW, matriz 4x4, ajustes de RFs/RNFs e alinhamento do MVP na Vercel | Matheus Ribeiro Szervinsk | Lucas Zanetti |
 | `1.4` | 28/10/2026 | Inclusão da Reunião 06 (02/10/2026 — validação presencial do protótipo no Figma com a cliente) no quadro resumo e no acesso rápido às atas. | Paulo Nery | — |
+| `1.5` | 29/11/2026 | Inclusão da Reunião 08 (22/11/2026 — sessão de homologação dos Incrementos 1 e 2 com a cliente) no quadro resumo e no acesso rápido às atas. | Eric Araújo | — |

@@ -89,6 +89,39 @@ Registro critério por critério para os **10 Requisitos Funcionais entregues no
       </div>
     </div>
 
+### Rastreabilidade dos testes aos critérios de aceitação
+
+O título e os estados do quadro acima correspondem ao registro histórico do PC3, não à comprovação integral de cada requisito. O [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra a aprovação das suítes de backend e frontend indicadas acima. A matriz associa os comportamentos exercitados pelos testes da [versão histórica integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/tree/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034) aos critérios do catálogo vigente. A aprovação é reportada por suíte; não foi realizada nova execução para esta revisão. Onde a evidência é parcial ou não foi localizada, a lacuna permanece explícita. Os identificadores históricos nos nomes dos testes não substituem os identificadores do catálogo.
+
+| Requisito | Evidência histórica | Comportamento exercitado | Alcance e pendências |
+| :---: | :--- | :--- | :--- |
+| [RF01](../requisitos/index.md#rf01) | [`validators.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/frontend/src/utils/validators.test.ts) | Validação de CPF (dígitos verificadores, repetição e invalidade) e formato de e-mail. | Parcial: não comprova unicidade no banco, dados bancários/trabalhistas, persistência com identificador único ou envio de link de ativação. |
+| [RF02](../requisitos/index.md#rf02) | — | Não localizado teste específico na suíte histórica. | Pendente: atualização atômica, histórico imutável e propagação aos módulos financeiros em menos de 500 ms. |
+| [RF03](../requisitos/index.md#rf03) | [`auth.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.service.spec.ts); [`jwt-auth.guard.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/jwt-auth.guard.spec.ts) | Rejeição de login e de acesso por usuário desativado. | Parcial: não comprova movimentações funcionais e revogação do acesso na mesma transação. |
+| [RF04](../requisitos/index.md#rf04) | [`criar-rvt.dto.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/dto/criar-rvt.dto.spec.ts); [`rvt.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.service.spec.ts); [`rvt.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.controller.spec.ts) | Validação de contrato, horas, data e escopo; gravação vinculada ao colaborador com status inicial PENDENTE. | Parcial: falta comprovar o fluxo integrado de submissão com anexos e disponibilização ao gestor responsável. |
+| [RF13](../requisitos/index.md#rf13) | [`auth.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.service.spec.ts); [`auth.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.controller.spec.ts) | Login válido emite JWT e perfil; credenciais inválidas recebem HTTP 401 com mensagem genérica. | Cobertura direta dos comportamentos de autenticação e rejeição; não é aceite do fluxo pela cliente. |
+| [RF17](../requisitos/index.md#rf17) | — | Não localizado teste específico de primeiro acesso ou recuperação na suíte histórica. | Pendente: envio, uso único, validade de 30 minutos, não enumeração e definição de senha nos dois fluxos. |
+| [RF18](../requisitos/index.md#rf18) | [`auth.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.service.spec.ts); [`acesso.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/acesso.controller.spec.ts); [`auth.service.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/frontend/src/services/auth.service.test.ts) | Logout revoga sessão; JWT revogado é rejeitado mesmo antes de expirar; limpeza da sessão local. | Parcial: redirecionamento à tela de login não comprovado pelos testes vinculados. |
+| [RF19](../requisitos/index.md#rf19) | [`rvt.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.controller.spec.ts); [`rvt.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.service.spec.ts) | Listagem restrita ao colaborador autenticado e ordenação cronológica decrescente. | Parcial: não comprova a apresentação de todos os campos/status e do histórico completo de pareceres. |
+| [RF22](../requisitos/index.md#rf22) | [`rvt.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.controller.spec.ts); [`rvt.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.service.spec.ts); [`arquivo-evidencia.util.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/evidencias/arquivo-evidencia.util.spec.ts) | Recepção multipart, vínculo do arquivo ao apontamento, validação de formato real e rejeição acima de 5 MB. | Parcial: limite histórico de 5 MB diverge dos 10 MB vigentes; geolocalização, ausência/recusa de GPS e remoção antes do envio não comprovadas. |
+| [RF23](../requisitos/index.md#rf23) | [`auth.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.service.spec.ts) | Bloqueio na quinta falha, rejeição durante o bloqueio e recuperação da autenticação após o prazo histórico de 15 minutos. | Parcial: prazo vigente é de 30 minutos após cinco falhas em até 15 minutos; falta comprovar esse comportamento completo. |
+| [RNF02](../requisitos/index.md#rnf02) | Medições de API exibidas nas evidências visuais. | Latência de endpoints de saúde e contratos ativos. | Pendente: consulta cadastral em até 2 s no p95 sob a carga nominal do requisito não foi medida nessas evidências. |
+| [RNF03](../requisitos/index.md#rnf03) | [`senha.util.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/senha.util.spec.ts) | Geração de hash bcrypt com custo mínimo 10, sem texto puro. | Evidência complementar: não comprova criptografia AES-256 dos dados cadastrais em repouso ou TLS 1.3 em trânsito. |
+| [RNF04](../requisitos/index.md#rnf04) | — | Não localizado teste de usabilidade com a métrica do requisito. | Pendente: taxa de conclusão de pelo menos 90% em primeiro uso, sem treinamento e em até cinco passos/telas. |
+| [RNF07](../requisitos/index.md#rnf07) | [`arquivo-evidencia.util.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/evidencias/arquivo-evidencia.util.spec.ts); [`rvt.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.service.spec.ts) | Identificação de JPEG/PNG/PDF por magic bytes, rejeição de formatos incompatíveis e sanitização de nomes; registro de hash. | Parcial: não comprova varredura contra ameaças, legibilidade após compressão e aplicação do critério ao fluxo de reembolsos. |
+| [RNF13](../requisitos/index.md#rnf13) | [`auth.service.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.service.spec.ts); [`jwt-auth.guard.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/jwt-auth.guard.spec.ts); [`jwt.util.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/jwt.util.spec.ts) | JWT com validade de 900 s e rejeição de token expirado. | Parcial: não comprova a exigência de nova autenticação ao término do período máximo do requisito. |
+| [RNF14](../requisitos/index.md#rnf14) | [`roles.guard.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/roles.guard.spec.ts); [`acesso.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/acesso.controller.spec.ts) | Decisão de autorização por papel e rejeição HTTP 403 nos cenários exercitados; HTTP 401 para ausência de autenticação. | Parcial: não comprova cobertura de 100% das rotas protegidas nem latência do guard inferior a 15 ms no p95 sob carga nominal. |
+| [RNF20](../requisitos/index.md#rnf20) | [`criar-rvt.dto.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/dto/criar-rvt.dto.spec.ts); [`auth.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/auth/auth.controller.spec.ts); [`rvt.controller.spec.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034/backend/src/rvt/rvt.controller.spec.ts) | Validação de campos, descarte de campos extras e retorno HTTP 400 para payloads inválidos exercitados. | Parcial: não comprova schema e sanitização contra injection em 100% das rotas de escrita. |
+
+<a id="homologacao-incrementos-1-e-2"></a>
+### Registro posterior — Homologação dos Incrementos 1 e 2
+
+Em **22/11/2026**, foi realizada uma sessão conjunta de homologação com a cliente, conduzida pela equipe sobre o sistema desenvolvido. Foram demonstrados os quatro perfis de acesso, a gestão de colaboradores, os apontamentos (incluindo homologação pelo gestor e consulta pelo técnico) e os reembolsos. A versão exata do software não foi registrada na transcrição; o ambiente em nuvem ainda estava em preparação.
+
+**Resultado e encaminhamentos:** não foram registrados novos pedidos de alteração naquele momento. A equipe decidiu prosseguir com o desenvolvimento, mantendo a verificação da conformidade dos perfis, a apresentação complementar das funcionalidades e a possibilidade de coleta adicional de feedback. A sessão foi realizada, mas o aceite formal e integral dos critérios não está inequivocamente documentado; permanecem as pendências técnicas registradas neste DoD.
+
+**Fonte:** anotações e transcrição da reunião de 22/11/2026 (registro preliminar; ata formal a publicar pela equipe).
+
 ---
 
 <a id="incremento-2-e-3"></a>
@@ -100,8 +133,10 @@ Para evitar qualquer ambiguidade, **nenhum requisito fora do Incremento 1 possui
 | :--- | :---: | :--- |
 | **Incremento 2 em Desenvolvimento (6 RFs):** [`RF07`](../requisitos/index.md#rf07), [`RF08`](../requisitos/index.md#rf08), [`RF28`](../requisitos/index.md#rf28), [`RF29`](../requisitos/index.md#rf29), [`RF32`](../requisitos/index.md#rf32), [`RF35`](../requisitos/index.md#rf35) | **DoD Pendente (Em Execução)** | Implementação das rotas e telas de deliberação/reembolsos, testes automatizados, PR revisado e homologação em UAT. |
 | **Prontos para Dev (12 RFs):** [`RF05`](../requisitos/index.md#rf05), [`RF06`](../requisitos/index.md#rf06), [`RF27`](../requisitos/index.md#rf27), [`RF09`](../requisitos/index.md#rf09)–[`RF11`](../requisitos/index.md#rf11), [`RF33`](../requisitos/index.md#rf33), [`RF34`](../requisitos/index.md#rf34), [`RF37`](../requisitos/index.md#rf37)–[`RF40`](../requisitos/index.md#rf40) | **DoD Não Iniciado** | Aguardando início da codificação nos próximos ciclos do Incremento 2/3. |
-| **Aguardando Ciclo (3 RFs) e Pós-MVP (9 RFs)** | **DoD Não Iniciado** | Itens fora do ciclo atual (`RF14`, `RF25`, `RF26` e `Release 2`). |
-| **RNFs funcionais de ciclos futuros (`RNF05`, `RNF06`, `RNF08`–`RNF12`, `RNF01`)** | **DoD Não Iniciado** | Verificação nos ciclos que implementarem as funcionalidades correspondentes. |
+| **RF14 — Gerenciar perfis de acesso** | **Implementação parcial; DoD pendente** | [Issue #181](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/181) e [PR #185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185). O PR apresenta evidências parciais de gestão de papéis e proteção de telas, mas não lista RF14 entre os requisitos rastreados nem comprova o atendimento integral das rotas de API. A descrição também aponta telas provisórias de aprovação e reembolso, remapeamento de contas antigas e validação com a DUOC ainda pendentes. |
+| **RF24 — Renovação periódica de senhas (Pós-MVP)** | **Implementação parcial; DoD pendente** | [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra expiração em 90 dias, troca obrigatória e revogação de sessões. Os testes apresentados não comprovam a restrição de reutilização das últimas cinco senhas. |
+| **Demais RFs aguardando ciclo ou pós-MVP** | **DoD Não Iniciado** | Requisitos ainda fora do ciclo atual ou da Release 2 em andamento. RF14 e RF24 estão descritos separadamente acima por possuírem evidências parciais específicas. |
+| **RNFs funcionais de ciclos futuros (`RNF01`, `RNF05`, `RNF06`, `RNF08`–`RNF12`)** | **DoD Não Iniciado** | Verificação nos ciclos que implementarem as funcionalidades correspondentes. |
 | **RNF15 — auditoria transacional** | **Pendente** | Nos incrementos que incluírem mutações abrangidas, comprovar a gravação atômica do registro de auditoria e a métrica de latência definida no requisito. |
 | **RNF16 — retenção de auditoria** | **Pendente para operação** | Prever e comprovar a política que impede a exclusão dos registros antes do prazo definido, antes da entrada em operação. |
 | **RNF17 — backup e restauração** | **Pendente para Cutover** | Comprovar rotina diária de backup e testes de restauração quando a infraestrutura operacional estiver disponível. |
@@ -116,6 +151,134 @@ Para evitar qualquer ambiguidade, **nenhum requisito fora do Incremento 1 possui
 As evidências visuais (prints de interface, logs de testes e critérios marcados) anexadas nos Pull Requests mergeados na `develop` são coletadas automaticamente para `docs/assets/images/evidencias/pr-<numero>/` via GitHub Actions:
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
+
+<!-- PR-227:START -->
+??? info "PR #227 — Feat/fechamento quinzenal diarias (Pnery2004 • 2026-11-30)"
+
+    - **Pull Request:** [#227](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227) • **Issues:** #209 • **Requisitos:** `CAR-03`, `RF01`, `RF05`, `RF06`, `RF21`, `RF27`, `RNF06`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 3 aceito(s), 5 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-227/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-227/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-227/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-227/02-evidencia-02.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-227:END -->
+
+<!-- PR-226:START -->
+??? info "PR #226 — docs: correção cronograma (EricAraujoBsB • 2026-11-30)"
+
+    - **Pull Request:** [#226](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/226) • **Issues:** #182, #203 • **Requisitos:** `CAR-01`, `CAR-08`, `CAR-09`, `CAR-10`, `RF01`, `RF11`, `RF13`, `RF15`, `RF19`, `RF22`, `RF23`, `RF27`, `RF29`, `RF32`, `RF35`, `RF37`, `RF40`, `RNF01`, `RNF02`, `RNF07`, `RNF15`, `RNF16`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 8 aceito(s), 0 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-226:END -->
+
+<!-- PR-222:START -->
+??? info "PR #222 — Docs: Esclarece a rastreabilidade e a validação dos requisitos (#192) (Matheus-S-Camargo • 2026-11-30)"
+
+    - **Pull Request:** [#222](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/222) • **Issues:** #192 • **Requisitos:** `RF01`, `RF02`, `RF04`, `RF11`, `RF25`, `RF32`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 1 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/01-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/02-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/02-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/03-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/03-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/04-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/04-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/05-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/05-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/06-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/06-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-222/07-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-222/07-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-222:END -->
+
+<!-- PR-219:START -->
+??? info "PR #219 — Docs/197 verificacao validacao (Gustavo2703 • 2026-11-30)"
+
+    - **Pull Request:** [#219](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/219) • **Issues:** #197 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RF01`, `RF02`, `RF03`, `RF04`, `RF13`, `RF17`, `RF18`, `RF19`, `RF22`, `RF23`, `RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 4 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/01-evidencias-da-entrega-3.png" alt="Evidências da Entrega 3">
+        <span class="req-evidence-media-caption">Evidências da Entrega 3 (<code>pr-219/01-evidencias-da-entrega-3.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/02-rastreabilidade-dos-feedbacks.png" alt="Rastreabilidade dos feedbacks">
+        <span class="req-evidence-media-caption">Rastreabilidade dos feedbacks (<code>pr-219/02-rastreabilidade-dos-feedbacks.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/03-registro-da-homologacao.png" alt="Registro da homologação">
+        <span class="req-evidence-media-caption">Registro da homologação (<code>pr-219/03-registro-da-homologacao.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/04-rastreabilidade-dos-testes.png" alt="Rastreabilidade dos testes">
+        <span class="req-evidence-media-caption">Rastreabilidade dos testes (<code>pr-219/04-rastreabilidade-dos-testes.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/05-registro-automatico-de-evidencias.png" alt="Registro automático de evidências">
+        <span class="req-evidence-media-caption">Registro automático de evidências (<code>pr-219/05-registro-automatico-de-evidencias.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/06-evidencias-visuais-do-incremento-1.png" alt="Evidências visuais do Incremento 1">
+        <span class="req-evidence-media-caption">Evidências visuais do Incremento 1 (<code>pr-219/06-evidencias-visuais-do-incremento-1.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-219:END -->
+
+<!-- PR-218:START -->
+??? info "PR #218 — Docs/resolver dependecias e esclarecimento (gih7915 • 2026-11-30)"
+
+    - **Pull Request:** [#218](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/218) • **Issues:** #202 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-03`, `CAR-04`, `CAR-05`, `CAR-07`, `RF01`, `RF09`, `RF13`, `RF17`, `RF18`, `RF21`, `RF28`, `RF29`, `RF32`, `RF35`, `RNF01`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 3 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-218:END -->
+
+<!-- PR-206:START -->
+??? info "PR #206 — docs: esclarecer status de verificação dos RFs (#194) (Matheus-S-Camargo • 2026-11-30)"
+
+    - **Pull Request:** [#206](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/206) • **Issues:** #181, #185, #194 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RF02`, `RF03`, `RF04`, `RF13`, `RF14`, `RF24`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 2 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-206/01-screenshot-39.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-206/01-screenshot-39.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-206:END -->
 
 <!-- PR-225:START -->
 ??? info "PR #225 — Feat/152 migration banco de dados (Pnery2004 • 2026-11-29)"
@@ -453,6 +616,7 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
+| `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.0` | 17/11/2026 | Desmembramento do DoD em documento próprio com evidências visuais em blocos expansíveis (largura total) e status explícito dos demais incrementos. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 24/11/2026 | Revisão dos registros do DoD para distinguir RNFs verificados, parcialmente verificados e pendentes no Incremento 1. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `1.2` | 29/11/2026 | Conciliação com Estratégias de ESW, Cronograma e Ata 08: registro do desvio de revisão postergada do PR #172 (avaliada em 30/11/2026) e atualização da homologação sociotécnica do Incremento 1 como atendida em 22/11/2026 (Ata 08). | Eric Araújo | — |
