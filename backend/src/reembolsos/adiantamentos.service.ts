@@ -1,14 +1,19 @@
-import { ConflictException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { Prisma, StatusAdiantamento, StatusColaborador, StatusContratoObra } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { garantirPeriodoAberto } from '../fechamento/periodo-fechado.util.js';
+import { dataUtc, hojeOperacional } from '../fechamento/periodo-quinzenal.util.js';
+import { emTransacaoSerializavel } from '../fechamento/transacao.util.js';
+import type { LiberarAdiantamentoDto } from './dto/liberar-adiantamento.dto.js';
 import type { CriarAdiantamentoDto } from './dto/criar-adiantamento.dto.js';
 import type { DeliberarReembolsoDto } from './dto/deliberar-reembolso.dto.js';
 
 const SELECT = {
   id: true, codigo: true, justificativa: true, valorCentavos: true, status: true,
   parecer: true, deliberadoEm: true, createdAt: true,
+  liberadoEm: true, referenciaLiberacao: true,
   solicitante: { select: { id: true, email: true } },
   contrato: { select: { id: true, codigo: true, nome: true } },
 } satisfies Prisma.SolicitacaoAdiantamentoSelect;
@@ -76,6 +81,40 @@ export class AdiantamentosService {
       const totais = await tx.solicitacaoAdiantamento.groupBy({ by: ['status'], _sum: { valorCentavos: true }, _count: { _all: true } });
       return { registros, totais: totais.map(t => ({ status: t.status, valorCentavos: t._sum.valorCentavos ?? 0, quantidade: t._count._all })) };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
+  }
+
+  // Registro de liberação integral após transferência efetivamente realizada fora do sistema.
+  async liberar(usuarioId: string, id: string, dto: LiberarAdiantamentoDto) {
+    return emTransacaoSerializavel(this.prisma, async (tx) => {
+      const autor = await tx.usuario.findUnique({ where: { id: usuarioId },
+        select: { email: true, papel: true, ativo: true } });
+      if (!autor?.ativo || autor.papel !== 'ADMIN_FINANCEIRO') {
+        throw new ForbiddenException('Somente o administrador financeiro pode registrar a liberação.');
+      }
+      const atual = await tx.solicitacaoAdiantamento.findUnique({ where: { id },
+        select: { codigo: true, status: true, liberadoEm: true, solicitanteId: true, valorCentavos: true } });
+      if (!atual) throw new NotFoundException('Adiantamento não encontrado.');
+      if (atual.solicitanteId === usuarioId) throw new ForbiddenException('Não é permitido liberar o próprio adiantamento.');
+      if (atual.status !== StatusAdiantamento.APROVADO || atual.liberadoEm) {
+        throw new ConflictException('Somente adiantamentos aprovados e ainda não liberados podem ser liberados.');
+      }
+      const agora = new Date();
+      await garantirPeriodoAberto(tx, dataUtc(hojeOperacional(agora)), 'A liberação');
+      const resultado = await tx.solicitacaoAdiantamento.updateMany({
+        where: { id, status: StatusAdiantamento.APROVADO, liberadoEm: null },
+        data: { liberadoEm: agora, liberadoPorId: usuarioId, referenciaLiberacao: dto.referencia },
+      });
+      if (resultado.count !== 1) throw new ConflictException('Outra liberação já foi registrada.');
+      // A mesma transação registra o desembolso e sua trilha; falha da auditoria cancela a operação.
+      await tx.trilhaAuditoria.create({ data: {
+        codigo: `EVT-${randomUUID().replaceAll('-', '').slice(0, 8).toUpperCase()}`,
+        modulo: 'ADIANTAMENTOS', acao: 'ADIANTAMENTO_LIBERADO', entidade: 'SolicitacaoAdiantamento',
+        entidadeId: id, registro: `Liberação ${atual.codigo}`, antes: 'APROVADO', depois: 'LIBERADO',
+        autorId: usuarioId, autorEmail: autor.email, autorPapel: autor.papel,
+        metadados: { valorCentavos: atual.valorCentavos, referencia: dto.referencia, liberadoEm: agora.toISOString() },
+      } });
+      return tx.solicitacaoAdiantamento.findUniqueOrThrow({ where: { id }, select: SELECT });
+    });
   }
 
   // RF29: transição atômica; aprovação não representa desembolso efetivo.

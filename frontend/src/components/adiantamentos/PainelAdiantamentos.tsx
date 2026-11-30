@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import Button from '../ui/Button'
+import { useAuth } from '../../auth/AuthContext'
 import { AdiantamentosApi } from '../../services/adiantamentos.service'
 import type { Adiantamento, TotalAdiantamentos } from '../../services/adiantamentos.service'
 import type { ContratoReembolso } from '../../types/reembolso-api'
@@ -14,6 +15,9 @@ export default function PainelAdiantamentos({ administrativo = false, onTotais }
   administrativo?: boolean
   onTotais?: (totais: TotalAdiantamentos[] | null) => void
 }) {
+  const { usuario } = useAuth()
+  const [liberacaoId, setLiberacaoId] = useState<string | null>(null)
+  const [referencia, setReferencia] = useState('')
   const [registros, setRegistros] = useState<Adiantamento[]>([])
   const [contratos, setContratos] = useState<ContratoReembolso[]>([])
   const [contratoId, setContratoId] = useState('')
@@ -60,6 +64,17 @@ export default function PainelAdiantamentos({ administrativo = false, onTotais }
     } catch (e) { setErro(e instanceof Error ? e.message : 'Falha na deliberação.') }
     finally { setOcupado(false) }
   }
+  async function liberar() {
+    if (!liberacaoId) return
+    setErro(''); setMensagem('')
+    if (referencia.trim().length < 10 || referencia.trim().length > 255) { setErro('Informe uma referência válida (10 a 255 caracteres).'); return }
+    setOcupado(true)
+    try {
+      await AdiantamentosApi.liberar(liberacaoId, referencia)
+      setLiberacaoId(null); setReferencia(''); setMensagem('Liberação registrada.'); atualizar()
+    } catch (e) { setErro(e instanceof Error ? e.message : 'Falha ao registrar liberação.') }
+    finally { setOcupado(false) }
+  }
   return <section className="rounded-xl border border-border bg-surface p-5 space-y-4">
     <h2 className="text-lg font-semibold text-dark">{administrativo ? 'Gestão de adiantamentos' : 'Meus adiantamentos operacionais'}</h2>
     <p className="text-xs text-muted">RF28 · RF29 · CAR-04. Aprovação autoriza a liberação; não comprova pagamento ou prestação de contas.</p>
@@ -77,13 +92,19 @@ export default function PainelAdiantamentos({ administrativo = false, onTotais }
     {carregando ? <p className="text-sm text-muted">Carregando adiantamentos...</p> : registros.length === 0 ? <p className="text-sm text-muted">Nenhum adiantamento registrado.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[620px] text-left text-sm"><thead className="bg-surface-subtle"><tr><th className="p-3">Código / contrato</th>{administrativo && <th className="p-3">Solicitante</th>}<th className="p-3">Valor</th><th className="p-3">Status / parecer</th>{administrativo && <th className="p-3">Ações</th>}</tr></thead><tbody>{registros.map(item => <tr className="border-t border-border" key={item.id}>
       <td className="p-3"><strong>{item.codigo}</strong><p>{item.contrato.nome}</p><p className="text-xs text-muted whitespace-pre-wrap break-words">{item.justificativa}</p></td>
       {administrativo && <td className="p-3">{item.solicitante.email}</td>}
-      <td className="p-3">{moeda(item.valorCentavos)}</td><td className="p-3">{nomes[item.status]}{item.parecer && <p className="text-xs text-muted whitespace-pre-wrap break-words">{item.parecer}</p>}</td>
-      {administrativo && <td className="p-3">{item.status === 'PENDENTE' && <button type="button" className="text-primary font-semibold underline" disabled={ocupado} onClick={() => { setSelecionado(item.id); setParecer('') }}>Deliberar</button>}</td>}
+      <td className="p-3">{moeda(item.valorCentavos)}</td><td className="p-3">{nomes[item.status]}{item.status === 'APROVADO' && <p className="text-xs font-semibold text-dark">{item.liberadoEm ? `Liberação registrada em ${new Date(item.liberadoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}` : 'Aguardando liberação'}</p>}{administrativo && item.referenciaLiberacao && <p className="text-xs text-muted break-words">Ref.: {item.referenciaLiberacao}</p>}{item.parecer && <p className="text-xs text-muted whitespace-pre-wrap break-words">{item.parecer}</p>}</td>
+      {administrativo && <td className="p-3">{item.status === 'PENDENTE' && <button type="button" className="text-primary font-semibold underline" disabled={ocupado} onClick={() => { setLiberacaoId(null); setSelecionado(item.id); setParecer('') }}>Deliberar</button>}{usuario?.papel === 'ADMIN_FINANCEIRO' && item.status === 'APROVADO' && !item.liberadoEm && <button type="button" className="text-primary font-semibold underline" disabled={ocupado} onClick={() => { setSelecionado(null); setLiberacaoId(item.id); setReferencia('') }}>Registrar liberação</button>}</td>}
     </tr>)}</tbody></table></div>}
     {administrativo && selecionado && <div className="space-y-3 border border-border rounded-lg p-4">
       <h3 className="font-semibold">Deliberar {registros.find(r => r.id === selecionado)?.codigo}</h3>
       <label className="block text-sm">Parecer<textarea className={campo} rows={3} maxLength={1500} value={parecer} onChange={e => setParecer(e.target.value)} /></label>
       <div className="flex flex-wrap gap-2"><Button disabled={ocupado} onClick={() => void deliberar('APROVAR')}>Aprovar</Button><Button variant="secondary" disabled={ocupado} onClick={() => void deliberar('REJEITAR')}>Rejeitar</Button><Button variant="secondary" disabled={ocupado} onClick={() => setSelecionado(null)}>Cancelar</Button></div>
+    </div>}
+    {administrativo && usuario?.papel === 'ADMIN_FINANCEIRO' && liberacaoId && <div className="space-y-3 border border-border rounded-lg p-4">
+      <h3 className="font-semibold">Registrar liberação — {registros.find(r => r.id === liberacaoId)?.codigo}</h3>
+      <p className="text-sm text-muted">Valor integral aprovado: {moeda(registros.find(r => r.id === liberacaoId)?.valorCentavos ?? 0)}. Confirme somente após a entrega efetiva dos recursos. O sistema não realiza transferências.</p>
+      <label className="block text-sm">Referência da operação (sem dados bancários ou pessoais)<input className={campo} required minLength={10} maxLength={255} value={referencia} onChange={e => setReferencia(e.target.value)} /></label>
+      <div className="flex flex-wrap gap-2"><Button disabled={ocupado || referencia.trim().length < 10} onClick={() => void liberar()}>Confirmar liberação integral</Button><Button variant="secondary" disabled={ocupado} onClick={() => setLiberacaoId(null)}>Cancelar</Button></div>
     </div>}
     <p className="text-xs text-muted">Até 100 solicitações recentes.</p>
   </section>

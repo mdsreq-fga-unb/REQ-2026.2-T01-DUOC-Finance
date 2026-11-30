@@ -6,6 +6,7 @@ import { RolesGuard } from '../auth/roles.guard.js';
 import { UsuarioDaSessao } from '../auth/usuario-autenticado.decorator.js';
 import { AdiantamentosService } from './adiantamentos.service.js';
 import { CriarAdiantamentoValidationPipe, type CriarAdiantamentoDto } from './dto/criar-adiantamento.dto.js';
+import { LiberarAdiantamentoValidationPipe, type LiberarAdiantamentoDto } from './dto/liberar-adiantamento.dto.js';
 import { DeliberarAdiantamentoValidationPipe } from './dto/deliberar-adiantamento.dto.js';
 import type { DeliberarReembolsoDto } from './dto/deliberar-reembolso.dto.js';
 
@@ -36,6 +37,14 @@ export class AdiantamentosController {
   @Get()
   @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)
   listarAdministrativo() { return this.service.listarAdministrativo(); }
+
+  @Post(':id/liberacao')
+  @Roles(Role.ADMIN_FINANCEIRO)
+  liberar(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string },
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body(LiberarAdiantamentoValidationPipe) dto: LiberarAdiantamentoDto) {
+    return this.service.liberar(usuario.usuarioId, id, dto);
+  }
 
   @Post(':id/deliberacao')
   @Roles(Role.ADMIN_SISTEMA, Role.ADMIN_FINANCEIRO)

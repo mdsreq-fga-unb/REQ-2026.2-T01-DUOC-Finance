@@ -111,6 +111,7 @@ model Usuario {
   reembolsosDeliberados SolicitacaoReembolso[] @relation("ReembolsosDeliberados")
   adiantamentosSolicitados SolicitacaoAdiantamento[] @relation("AdiantamentosSolicitados")
   adiantamentosDeliberados SolicitacaoAdiantamento[] @relation("AdiantamentosDeliberados")
+  adiantamentosLiberados SolicitacaoAdiantamento[] @relation("AdiantamentosLiberados")
   eventosAuditoria         TrilhaAuditoria[]         @relation("AuditoriaAutor")
   fechamentosGerados       FechamentoFinanceiro[]    @relation("FechamentosGerados")
   fechamentosHomologados   FechamentoFinanceiro[]    @relation("FechamentosHomologados")
@@ -492,6 +493,10 @@ model SolicitacaoAdiantamento {
 
   solicitante   Usuario      @relation("AdiantamentosSolicitados", fields: [solicitanteId], references: [id], onDelete: Restrict)
   deliberadoPor Usuario?     @relation("AdiantamentosDeliberados", fields: [deliberadoPorId], references: [id], onDelete: Restrict)
+  liberadoEm DateTime? @map("liberado_em")
+  liberadoPorId String? @map("liberado_por_id")
+  referenciaLiberacao String? @map("referencia_liberacao") @db.VarChar(255)
+  liberadoPor Usuario? @relation("AdiantamentosLiberados", fields: [liberadoPorId], references: [id], onDelete: Restrict)
   contrato      ContratoObra @relation(fields: [contratoId], references: [id], onDelete: Restrict)
 
   @@index([solicitanteId, createdAt])
