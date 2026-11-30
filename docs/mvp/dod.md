@@ -153,6 +153,16 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-226:START -->
+??? info "PR #226 — docs: correção cronograma (EricAraujoBsB • 2026-11-30)"
+
+    - **Pull Request:** [#226](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/226) • **Issues:** #182, #203 • **Requisitos:** `CAR-01`, `CAR-08`, `CAR-09`, `CAR-10`, `RF01`, `RF11`, `RF13`, `RF15`, `RF19`, `RF22`, `RF23`, `RF27`, `RF29`, `RF32`, `RF35`, `RF37`, `RF40`, `RNF01`, `RNF02`, `RNF07`, `RNF15`, `RNF16`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 8 aceito(s), 0 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-226:END -->
+
 <!-- PR-222:START -->
 ??? info "PR #222 — Docs: Esclarece a rastreabilidade e a validação dos requisitos (#192) (Matheus-S-Camargo • 2026-11-30)"
 
