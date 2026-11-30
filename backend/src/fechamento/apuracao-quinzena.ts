@@ -134,6 +134,7 @@ export async function apurarQuinzena(
         include: {
           contrato: { select: { codigo: true } },
           solicitante: { select: { email: true } },
+          adiantamento: { select: { id: true, codigo: true } },
         },
       }),
       cliente.solicitacaoReembolso.count({
@@ -259,6 +260,7 @@ export async function apurarQuinzena(
       categoria: r.categoria,
       valorAprovadoCentavos: r.valorAprovadoCentavos,
       comprovanteHashSha256: r.comprovanteHashSha256,
+      adiantamento: r.adiantamento ? { ...r.adiantamento, abatimentoCentavos: r.abatimentoCentavos } : undefined,
     })),
     pendencias: {
       rvtsAguardandoGestor,
