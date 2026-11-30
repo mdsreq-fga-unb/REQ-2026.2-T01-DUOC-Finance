@@ -1720,8 +1720,8 @@ for i in range(1, 41):
     lines.append('        <div class="req-checklist-header">')
     lines.append('          <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>')
     if rf_code in {"RF03", "RF04"}:
-        lines.append('          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>')
-        lines.append('          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>')
+        lines.append('          <span class="req-checklist-badge">Verificação parcial dos critérios (Incr. 1)</span>')
+        lines.append('          <span class="req-checklist-badge">Homologação do incremento realizada em 22/11/2026</span>')
     else:
         lines.append('          <span class="req-checklist-badge">3 de 3 Verificados</span>')
     lines.append('        </div>')

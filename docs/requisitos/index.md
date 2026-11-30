@@ -537,12 +537,12 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>
-          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>
+          <span class="req-checklist-badge">Verificação parcial dos critérios (Incr. 1)</span>
+          <span class="req-checklist-badge">Homologação do incremento realizada em 22/11/2026</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
@@ -559,8 +559,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">DoD — Qualidade Técnica & Não Funcionais</span>
@@ -584,8 +584,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes & DoR/DoD Comprovados</strong>
-              <p>Movimentação funcional (ModalAfastamento) + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e no <a href="../mvp/dor-dod/#registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026">Checklist DoR/DoD do Incremento 1</a>.</p>
+              <strong>Evidências de Execução e Testes</strong>
+              <p>Movimentação funcional (ModalAfastamento) + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a>; consulte o <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">alcance da verificação no DoD</a>.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -594,7 +594,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
             </div>
             <div class="req-evidence-content">
               <strong>Validação Sociotécnica & Ritos com a Cliente</strong>
-              <p>Fluxo validado presencialmente com Maria Beatryz na <a href="../governanca/atas/reuniao-06/">Ata de Reunião 06 (02/10/2026)</a> e sessões de refinamento operacional.</p>
+              <p>Protótipo avaliado na <a href="../governanca/atas/reuniao-06/">Ata 06 (02/10/2026)</a>. Homologação das funcionalidades demonstradas em 22/11/2026, conforme <a href="../mvp/dod/#homologacao-incrementos-1-e-2">registro no DoD e Ata 08</a>; não comprova o aceite individual de todos os critérios deste requisito.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -741,12 +741,12 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>
-          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>
+          <span class="req-checklist-badge">Verificação parcial dos critérios (Incr. 1)</span>
+          <span class="req-checklist-badge">Homologação do incremento realizada em 22/11/2026</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
@@ -763,8 +763,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="req-check-box" title="Verificação integral pendente">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"></polyline></svg>
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">DoD — Qualidade Técnica & Não Funcionais</span>
@@ -788,8 +788,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes & DoR/DoD Comprovados</strong>
-              <p>RvtController/Service + 36 testes Vitest de RVT/DTO/Evidências + prints no PR. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener">PR #170 (Issue #156) ↗</a> e no <a href="../mvp/dor-dod/#registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026">Checklist DoR/DoD do Incremento 1</a>.</p>
+              <strong>Evidências de Execução e Testes</strong>
+              <p>RvtController/Service + 36 testes Vitest de RVT/DTO/Evidências + prints no PR. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener">PR #170 (Issue #156) ↗</a>; consulte o <a href="../mvp/dod/#rastreabilidade-dos-testes-aos-criterios-de-aceitacao">alcance da verificação no DoD</a>.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -798,7 +798,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
             </div>
             <div class="req-evidence-content">
               <strong>Validação Sociotécnica & Ritos com a Cliente</strong>
-              <p>Fluxo validado presencialmente com Maria Beatryz na <a href="../governanca/atas/reuniao-06/">Ata de Reunião 06 (02/10/2026)</a> e sessões de refinamento operacional.</p>
+              <p>Protótipo avaliado na <a href="../governanca/atas/reuniao-06/">Ata 06 (02/10/2026)</a>. Homologação das funcionalidades demonstradas em 22/11/2026, conforme <a href="../mvp/dod/#homologacao-incrementos-1-e-2">registro no DoD e Ata 08</a>; não comprova o aceite individual de todos os critérios deste requisito.</p>
             </div>
           </div>
           <div class="req-evidence-card">
