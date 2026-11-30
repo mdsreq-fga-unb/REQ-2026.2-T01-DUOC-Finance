@@ -381,7 +381,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
             </div>
             <div class="req-evidence-content">
               <strong>Execução, Testes & DoR/DoD Comprovados</strong>
-              <p>Edição cadastral implementada + tsc -b 0 erros + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e no <a href="../mvp/dor-dod/#registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026">Checklist DoR/DoD do Incremento 1</a>.</p>
+              <p>No Incremento 1, a edição cadastral foi implementada, com build TypeScript sem erros e 18/18 testes frontend aprovados. Os registros desta entrega não comprovam a preservação da versão anterior da ficha nem a propagação em menos de 500 ms para fechamento e apropriação de custos. A validação da integração com esses módulos depende dos incrementos futuros. Evidências: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e <a href="../mvp/dor-dod/#registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026">Checklist DoR/DoD do Incremento 1</a>.</p>
             </div>
           </div>
           <div class="req-evidence-card">
@@ -537,8 +537,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3 de 3 Validados (Incr. 1)</span>
-          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
+          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>
         </div>
         <div class="req-checklist-item">
           <div class="req-check-box verified">
@@ -741,8 +741,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3 de 3 Validados (Incr. 1)</span>
-          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
+          <span class="req-checklist-badge">3 de 3 itens do checklist verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">UAT sociotécnica do incremento pendente</span>
         </div>
         <div class="req-checklist-item">
           <div class="req-check-box verified">
@@ -2455,7 +2455,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">DoR — Pré-condições & Regras de Domínio</span>
-            <p class="req-check-text">Requisito pronto para implementação sob validação obrigatória das Regras de Negócio condicionantes (<a href="#rn15" class="req-tag req-tag-rn" title="RN15 · Autenticação por JWT com Sessão Temporal Limitada"># RN15 ↗</a>) e perfil canônico de acesso <code>TODOS OS USUÁRIOS</code> autenticado.</p>
+            <p class="req-check-text">Pré-condições: conta de usuário previamente cadastrada e ativa, com e-mail corporativo e senha definidos; a regra RN15 deve estar especificada. O usuário autenticado é resultado do RF13, não uma pré-condição.</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -2608,8 +2608,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Aguardando · Incr. 3</span>
-      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/59" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #59 no GitHub">Issue #59 ↗</a>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Incr. 3</span>
+      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/59" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #59 no GitHub">Issue #59 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/181" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #181 no GitHub">Issue #181 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #185 no GitHub">PR #185 ↗</a>
     </div>
     <div class="req-title-row">
       <h3 class="req-card-title">RF14 - Gerenciar perfis de acesso</h3>
@@ -2645,7 +2645,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">Aguardando Ciclo · DoD Não Iniciado</span>
+          <span class="req-checklist-badge">Implementação parcial · DoD pendente</span>
           <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
         </div>
         <div class="req-checklist-item">
@@ -2704,6 +2704,13 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
               <strong>Design do Usuário & Protótipo de Alta Fidelidade</strong>
               <p><a href="https://www.figma.com/design/jJ5lOX1FJ52vpFGk8cimoM/DUOC-FINANCE?node-id=1-3" target="_blank" rel="noopener">Figma DUOC Finance (Node 1:3) ↗</a> • Telas aprovadas pela cliente parceira no DoR.</p>
             </div>
+          </div>
+          <div class="req-evidence-card">
+              <div class="req-evidence-icon" aria-hidden="true">↗</div>
+              <div class="req-evidence-content">
+                <strong>Implementação parcial — Issue #181 / PR #185</strong>
+                <p>O PR #185 apresenta a gestão de papéis, a proteção de menus e telas e testes de 28 combinações entre quatro perfis e sete telas. Isso é evidência parcial relacionada ao RF14; o PR rastreia formalmente outros requisitos. A descrição do PR informa que aprovação de diárias e reembolsos ainda são telas provisórias sem APIs próprias. Também permanecem pendentes a validação do remapeamento de contas antigas e a validação da matriz de acesso com a DUOC. O atendimento integral do RF14 não está comprovado.</p>
+              </div>
           </div>
         </div>
       </div>
@@ -4593,7 +4600,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">Pós-MVP · DoD Não Iniciado</span>
+          <span class="req-checklist-badge">Pós-MVP · Implementação parcial · DoD pendente</span>
           <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
         </div>
         <div class="req-checklist-item">
@@ -4651,6 +4658,13 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
             <div class="req-evidence-content">
               <strong>Design do Usuário & Protótipo de Alta Fidelidade</strong>
               <p><a href="https://www.figma.com/design/jJ5lOX1FJ52vpFGk8cimoM/DUOC-FINANCE?node-id=1-3" target="_blank" rel="noopener">Figma DUOC Finance (Node 1:3) ↗</a> • Telas aprovadas pela cliente parceira no DoR.</p>
+            </div>
+          </div>
+                    <div class="req-evidence-card">
+            <div class="req-evidence-icon" aria-hidden="true">↗</div>
+            <div class="req-evidence-content">
+              <strong>Implementação parcial — PR #172</strong>
+              <p>O PR #172 descreve a expiração da senha após 90 dias, a troca obrigatória e a revogação das sessões anteriores. Os testes apresentados também verificam a recusa da senha atual. Não há evidência de que o sistema impeça reutilizar qualquer uma das últimas cinco senhas, como exige a RF24. Portanto, o requisito continua Pós-MVP e seu atendimento integral não está comprovado. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener">PR #172 ↗</a></p>
             </div>
           </div>
         </div>
@@ -11035,6 +11049,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
+| `4.8` | 29/11/2026 | Esclarecimento da implementação parcial e das pendências de RF14 e RF24, com links para as evidências disponíveis. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.7` | 24/11/2026 | Revisão das evidências dos RNF02 e RNF03, do status do RNF04 e da aplicação do Pacote Transversal por incremento e operação. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.6` | 16/11/2026 | **Correções das issues #126 e #127:** alinhamento de RN02, RF32, RF35 e US35 sobre retificação de apontamentos pendentes ou rejeitados; definição do mínimo de 15 caracteres para a justificativa de estorno no RF21; separação das regras de formato e tamanho dos anexos (RF07 e RF22) dos critérios técnicos de segurança (RNF07); refinamento da métrica do RNF14 e manutenção do RNF08 restrito à auditabilidade dos estornos. | Matheus Saraiva Camargo | Equipe Cascata Ágil |
 | `4.5` | 10/11/2026 | **Reconciliação bidirecional dos vínculos:** sincronização dos RNs e RNFs de cada RF (DoR, DoD, aba de rastreabilidade e termos de busca) com os campos "RFs Executores" das RNs e "RFs Cobertos" dos RNFs, mantendo apenas vínculos sustentados pelo enunciado de cada regra; inclusões: RN01 em RF02, RN05 em RF05, RF06 e RF32 (reverso), RN07 em RF29, RN08 em RF07 e RF08, RN12 em RF09, RN14 em RF12, RN17 em RF16 e RN30 em RF35, além de RNF01, RNF03, RNF05 a RNF07, RNF09, RNF14 e RNF18 a RNF20 nos RFs correspondentes; remoções: RN10 de RF20 e RF32 (regra de ACID no rateio) e RN08 de RF21 (regra de comprovante fiscal), além dos vínculos reversos sem sustentação nos cards de RN e RNF; correção das citações nos critérios de RF06, RF20, RF21 (justificativa mínima de 20 caracteres, conforme RNF08), RF28 e RF32. | Paulo Nery | — |
