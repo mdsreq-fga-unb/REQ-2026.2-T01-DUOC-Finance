@@ -53,6 +53,7 @@ services:
     environment:
       API_PROXY_TARGET: http://backend:3000
       VITE_USE_POLLING: "true"
+      VITE_USE_REMOTE_API: "true"
     ports:
       - "5173:5173"
     volumes:

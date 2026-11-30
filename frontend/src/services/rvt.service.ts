@@ -28,7 +28,8 @@ import {
 } from "../utils/rvt";
 import { AuthApi, ErroAuth } from "./auth.service";
 
-const USE_REMOTE_API = import.meta.env.VITE_USE_REMOTE_API === "true";
+const USE_REMOTE_API =
+  import.meta.env.VITE_USE_REMOTE_API === "true" || import.meta.env.PROD;
 
 const STORAGE_KEY = "duoc_finance_rvt_v1";
 const RASCUNHO_KEY = "duoc_finance_rvt_rascunho_v1";

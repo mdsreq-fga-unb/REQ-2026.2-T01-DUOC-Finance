@@ -4,6 +4,7 @@ export interface UsuarioAutenticado {
   id: string
   email: string
   papel: Papel
+  colaboradorId?: string | null
 }
 
 interface TokensResposta {
