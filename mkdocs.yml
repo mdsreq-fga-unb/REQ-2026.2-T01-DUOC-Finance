@@ -87,7 +87,6 @@ nav:
       - 'Boas Práticas no GitHub': metodologia/organizacao-e-boas-praticas.md
   - 'Planejamento':                                                   
       - 'Cronograma': metodologia/cronograma.md
-      - 'Detalhamento de Ciclos & Semanas': metodologia/detalhamento-ciclos.md
       - 'Estratégias de Planejamento': metodologia/planejamento.md
   - 'Requisitos':
       - 'Catálogo Integrado de Requisitos': requisitos/index.md
@@ -115,5 +114,6 @@ nav:
           - 'Reunião 05 (24/09) — Priorização e Valor de Negócio': governanca/atas/reuniao-05.md
           - 'Reunião 06 (02/10) — Validação do Protótipo no Figma': governanca/atas/reuniao-06.md
           - 'Reunião 07 (16/11) — Gravação da Entrega 3 (PC3)': governanca/atas/reuniao-07.md
+          - 'Reunião 08 (22/11) — Homologação dos Incrementos 1 e 2': governanca/atas/reuniao-08.md
       - 'Lições Aprendidas': governanca/licoes-aprendidas.md
       - 'Referências Bibliográficas': governanca/referencias.md
