@@ -153,6 +153,41 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-219:START -->
+??? info "PR #219 — Docs/197 verificacao validacao (Gustavo2703 • 2026-11-30)"
+
+    - **Pull Request:** [#219](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/219) • **Issues:** #197 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RF01`, `RF02`, `RF03`, `RF04`, `RF13`, `RF17`, `RF18`, `RF19`, `RF22`, `RF23`, `RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 4 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/01-evidencias-da-entrega-3.png" alt="Evidências da Entrega 3">
+        <span class="req-evidence-media-caption">Evidências da Entrega 3 (<code>pr-219/01-evidencias-da-entrega-3.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/02-rastreabilidade-dos-feedbacks.png" alt="Rastreabilidade dos feedbacks">
+        <span class="req-evidence-media-caption">Rastreabilidade dos feedbacks (<code>pr-219/02-rastreabilidade-dos-feedbacks.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/03-registro-da-homologacao.png" alt="Registro da homologação">
+        <span class="req-evidence-media-caption">Registro da homologação (<code>pr-219/03-registro-da-homologacao.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/04-rastreabilidade-dos-testes.png" alt="Rastreabilidade dos testes">
+        <span class="req-evidence-media-caption">Rastreabilidade dos testes (<code>pr-219/04-rastreabilidade-dos-testes.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/05-registro-automatico-de-evidencias.png" alt="Registro automático de evidências">
+        <span class="req-evidence-media-caption">Registro automático de evidências (<code>pr-219/05-registro-automatico-de-evidencias.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-219/06-evidencias-visuais-do-incremento-1.png" alt="Evidências visuais do Incremento 1">
+        <span class="req-evidence-media-caption">Evidências visuais do Incremento 1 (<code>pr-219/06-evidencias-visuais-do-incremento-1.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-219:END -->
+
 <!-- PR-218:START -->
 ??? info "PR #218 — Docs/resolver dependecias e esclarecimento (gih7915 • 2026-11-30)"
 
