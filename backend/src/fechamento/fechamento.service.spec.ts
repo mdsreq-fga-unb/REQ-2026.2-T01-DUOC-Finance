@@ -180,6 +180,24 @@ describe('FechamentoService.gerarPrevia (RF05)', () => {
     );
   });
 
+  it('persiste valor líquido e vínculo de adiantamento na prévia CAR-04', async () => {
+    const { prisma, service } = criarMocks();
+    prisma.solicitacaoReembolso.findMany.mockResolvedValue([{
+      id: 'rb-1', codigo: 'DES-1', solicitante: { email: 'tecnico@duoc.com.br' },
+      contratoId: 'ctr-1', contrato: { codigo: 'OBR-1' }, dataDespesa: dia('2026-11-04'),
+      categoria: 'Material', valorAprovadoCentavos: 35_075, comprovanteHashSha256: 'a'.repeat(64),
+      adiantamento: { id: 'adi-1', codigo: 'ADI-1' }, abatimentoCentavos: 25_050,
+    }]);
+    await service.gerarPrevia('admin-1', Q1_NOV);
+    const { data } = prisma.fechamentoFinanceiro.create.mock.calls[0][0];
+    expect(data.totalReembolsosCentavos).toBe(10_025);
+    expect(data.totalGeralCentavos).toBe(120_025);
+    expect(data.itens.createMany.data).toContainEqual(expect.objectContaining({ tipo: 'REEMBOLSO',
+      reembolsoId: 'rb-1', valorCentavos: 10_025, memoria: expect.objectContaining({ adiantamentoId: 'adi-1', abatimentoCentavos: 25_050 }) }));
+    await expect(service.homologar('admin-1', 'fec-1', { hashItens: HASH_ESPERADO }, DEPOIS_DA_Q1)).rejects.toBeInstanceOf(ConflictException);
+    expect(prisma.fechamentoFinanceiro.updateMany).not.toHaveBeenCalled();
+  });
+
   it('usa a presença sugerida pelos RVTs enquanto não há confirmação', async () => {
     const { prisma, service } = criarMocks();
     prisma.presencaQuinzenal.findMany.mockResolvedValue([]);

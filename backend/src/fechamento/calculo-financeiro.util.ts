@@ -156,6 +156,7 @@ export interface ReembolsoParaConsolidar {
   categoria: string;
   valorAprovadoCentavos: number | null;
   comprovanteHashSha256: string | null;
+  adiantamento?: { id: string; codigo: string; abatimentoCentavos: number };
 }
 
 export type TipoItem = 'DIARIA' | 'COMISSAO' | 'REEMBOLSO';
@@ -262,9 +263,16 @@ export function consolidarFechamento(
     });
   }
 
+  const reembolsosIncluidos = new Set<string>();
   for (const r of reembolsos) {
     // RN08 — só entra despesa aprovada com comprovante fiscal registrado
     if (r.valorAprovadoCentavos === null || !r.comprovanteHashSha256) continue;
+    if (reembolsosIncluidos.has(r.reembolsoId)) throw new RangeError('Reembolso duplicado no lote.');
+    reembolsosIncluidos.add(r.reembolsoId);
+    const bruto = exigirInteiroNaoNegativo(r.valorAprovadoCentavos, 'Reembolso aprovado');
+    const abatimento = exigirInteiroNaoNegativo(r.adiantamento?.abatimentoCentavos ?? 0, 'Abatimento');
+    if (abatimento > bruto || (r.adiantamento && abatimento === 0n)) throw new RangeError('Abatimento incompatível com a despesa.');
+    const liquido = paraNumeroSeguro(bruto - abatimento, 'Reembolso líquido');
     itens.push({
       tipo: 'REEMBOLSO',
       beneficiario: r.solicitante,
@@ -278,8 +286,12 @@ export function consolidarFechamento(
         codigo: r.codigo,
         categoria: r.categoria,
         comprovanteSha256: r.comprovanteHashSha256,
+        // O valor bruto é custo da despesa; o líquido é o saldo a pagar, fora da base de diárias/comissões.
+        ...(r.adiantamento ? { adiantamentoId: r.adiantamento.id, adiantamentoCodigo: r.adiantamento.codigo,
+          valorBrutoCentavos: r.valorAprovadoCentavos, abatimentoCentavos: Number(abatimento),
+          valorLiquidoCentavos: liquido } : {}),
       },
-      valorCentavos: r.valorAprovadoCentavos,
+      valorCentavos: liquido,
     });
   }
 

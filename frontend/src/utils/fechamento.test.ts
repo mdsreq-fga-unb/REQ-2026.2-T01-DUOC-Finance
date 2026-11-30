@@ -43,6 +43,11 @@ describe('valores monetários em centavos inteiros', () => {
 })
 
 describe('memória de cálculo (regras da cliente)', () => {
+  it('mostra bruto, vínculo, abatimento e líquido do reembolso', () => {
+    expect(descreverMemoria({ tipo: 'REEMBOLSO', memoria: { codigo: 'DES-1', categoria: 'Material', comprovanteSha256: 'abcdef0123',
+      adiantamentoCodigo: 'ADI-1', valorBrutoCentavos: 35075, abatimentoCentavos: 25050, valorLiquidoCentavos: 10025 } }))
+      .toContain('bruto R$ 350,75 − adiantamento ADI-1 (R$ 250,50) = R$ 100,25')
+  })
   it('descreve diarista/PJ, CLT, comissão e reembolso', () => {
     expect(
       descreverMemoria({ tipo: 'DIARIA', memoria: { tipoContrato: 'DIARISTA', valorDiariaCentavos: 15000, presenca: 4 } }),

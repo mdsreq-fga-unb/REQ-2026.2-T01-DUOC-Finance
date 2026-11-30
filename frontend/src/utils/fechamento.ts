@@ -119,7 +119,11 @@ export function descreverMemoria(item: {
     return `${formatarCentavos(Number(m.valorDiariaCentavos))} × ${m.presenca} dia${Number(m.presenca) === 1 ? '' : 's'} de presença`
   }
   if (item.tipo === 'COMISSAO') return 'Valor lançado pelo Administrador Financeiro'
-  return `${m.codigo} · ${m.categoria} · comprovante ${String(m.comprovanteSha256).slice(0, 8)}`
+  const base = `${m.codigo} · ${m.categoria} · comprovante ${String(m.comprovanteSha256).slice(0, 8)}`
+  if (m.adiantamentoCodigo && typeof m.abatimentoCentavos === 'number') {
+    return `${base} · bruto ${formatarCentavos(Number(m.valorBrutoCentavos))} − adiantamento ${m.adiantamentoCodigo} (${formatarCentavos(m.abatimentoCentavos)}) = ${formatarCentavos(Number(m.valorLiquidoCentavos))}`
+  }
+  return base
 }
 
 export function hashCurto(hash: string): string {
