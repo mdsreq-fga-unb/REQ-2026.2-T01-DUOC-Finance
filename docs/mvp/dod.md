@@ -119,6 +119,16 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-218:START -->
+??? info "PR #218 — Docs/resolver dependecias e esclarecimento (gih7915 • 2026-11-30)"
+
+    - **Pull Request:** [#218](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/218) • **Issues:** #202 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-03`, `CAR-04`, `CAR-05`, `CAR-07`, `RF01`, `RF09`, `RF13`, `RF17`, `RF18`, `RF21`, `RF28`, `RF29`, `RF32`, `RF35`, `RNF01`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 3 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-218:END -->
+
 <!-- PR-206:START -->
 ??? info "PR #206 — docs: esclarecer status de verificação dos RFs (#194) (Matheus-S-Camargo • 2026-11-30)"
 
