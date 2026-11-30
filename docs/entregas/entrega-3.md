@@ -130,7 +130,7 @@ As capturas de tela do sistema e os resultados das suítes de testes estão disp
 
 ## 4. Considerações e Próximos Passos
 
-1. **Consolidação do Incremento 2:** Finalizar a integração e os testes das rotas de deliberação/retificação (`RF32`, `RF35`) e do fluxo de reembolsos e adiantamentos (`RF07`, `RF08`, `RF28`, `RF29`), distinguindo avanço implementado de aceite ainda pendente.
+1. **Consolidação do Incremento 2:** Finalizar a integração e os testes das rotas de deliberação/retificação (`RF32`, `RF35`) e do fluxo de reembolsos e adiantamentos (`RF07`, `RF08`, `RF28`, `RF29`), distinguindo a homologação das funcionalidades demonstradas em 22/11 da comprovação integral dos critérios técnicos.
 2. **Dependências do Ciclo 3:** Implementar e integrar o backend de colaboradores, o fechamento financeiro (`RF05`, `RF06`, `RF27`) e a apropriação de custos (`RF09`, além dos contratos e centros de custo associados), antes de apresentar o fechamento ponta a ponta.
 3. **Fechamento da Validação e UAT com a Cliente:** Concluir a conferência documental final da lista consolidada de `31 RFs` e validar em UAT do Ciclo 3 o procedimento assistido pós-fechamento (`RF05`/`RF06`/`RF35`), mantendo as decisões já confirmadas pela cliente na [Ata 05](../governanca/atas/reuniao-05.md) (`24/09/2026`) sobre a postergação do modo offline (`RNF01`) e a retirada do estorno automático em lote (`RF21`).
 4. **Proteção da capacidade:** Reavaliar a margem nominal de `3,5 horas` (`266,5 h` de demanda para `270 h` de capacidade). Ela não é suficiente para absorver, isoladamente, integração, correções pós-UAT e validação dos itens ainda não concluídos; reservar horas para retrabalho ou reduzir formalmente o escopo quando necessário.

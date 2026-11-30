@@ -27,9 +27,10 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
 
 <a id="incremento-1"></a>
 <a id="registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026"></a>
-## 2. Resultados do DoD — Incremento 1 (Concluído Tecnicamente)
+<a id="2-resultados-do-dod-incremento-1-concluido-tecnicamente"></a>
+## 2. Resultados do DoD — Incremento 1 (Registro do PC3 e revisão de evidências)
 
-Registro critério por critério para os **10 Requisitos Funcionais entregues no Incremento 1** ([`RF01`](../requisitos/index.md#rf01)–[`RF04`](../requisitos/index.md#rf04), [`RF13`](../requisitos/index.md#rf13), [`RF17`](../requisitos/index.md#rf17)–[`RF19`](../requisitos/index.md#rf19), [`RF22`](../requisitos/index.md#rf22), [`RF23`](../requisitos/index.md#rf23)) e os RNFs avaliados no incremento (`RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`).
+No PC3, o Incremento 1 foi registrado como concluído tecnicamente. A revisão posterior das evidências explicita lacunas que impedem afirmar o atendimento integral do DoD. Este quadro abrange os **10 Requisitos Funcionais do Incremento 1** ([`RF01`](../requisitos/index.md#rf01)–[`RF04`](../requisitos/index.md#rf04), [`RF13`](../requisitos/index.md#rf13), [`RF17`](../requisitos/index.md#rf17)–[`RF19`](../requisitos/index.md#rf19), [`RF22`](../requisitos/index.md#rf22), [`RF23`](../requisitos/index.md#rf23)) e os RNFs avaliados no incremento (`RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`).
 
 | Critério do DoD | Situação | Evidência Comprobatória (PRs &amp; Registros) |
 | :--- | :---: | :--- |
@@ -92,7 +93,7 @@ Registro critério por critério para os **10 Requisitos Funcionais entregues no
 
 ### Rastreabilidade dos testes aos critérios de aceitação
 
-O título e os estados do quadro acima correspondem ao registro histórico do PC3, não à comprovação integral de cada requisito. O [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra a aprovação das suítes de backend e frontend indicadas acima. A matriz associa os comportamentos exercitados pelos testes da [versão histórica integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/tree/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034) aos critérios do catálogo vigente. A aprovação é reportada por suíte; não foi realizada nova execução para esta revisão. Onde a evidência é parcial ou não foi localizada, a lacuna permanece explícita. Os identificadores históricos nos nomes dos testes não substituem os identificadores do catálogo.
+O quadro acima distingue o registro histórico do PC3 da revisão posterior das evidências; seus estados não equivalem à comprovação integral de cada requisito. O [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra a aprovação das suítes de backend e frontend indicadas acima. A matriz associa os comportamentos exercitados pelos testes da [versão histórica integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/tree/e8ecfec498f5e3ac5609c9a0a3b2e19496dd2034) aos critérios do catálogo vigente. A aprovação é reportada por suíte; não foi realizada nova execução para esta revisão. Onde a evidência é parcial ou não foi localizada, a lacuna permanece explícita. Os identificadores históricos nos nomes dos testes não substituem os identificadores do catálogo.
 
 | Requisito | Evidência histórica | Comportamento exercitado | Alcance e pendências |
 | :---: | :--- | :--- | :--- |
