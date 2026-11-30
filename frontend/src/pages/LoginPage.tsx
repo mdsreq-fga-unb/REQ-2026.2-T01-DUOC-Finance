@@ -254,10 +254,48 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          {/* Acesso requer credenciais reais; não oferecer contas demonstrativas. */}
+          {/* Acesso requer credenciais reais; atalhos apenas em DEV. */}
           <p className="text-center text-xs text-muted pt-2">
             Entre com suas credenciais corporativas autorizadas.
           </p>
+
+          {import.meta.env.DEV && (
+            <div className="rounded-xl border border-border bg-surface-subtle/60 p-3.5 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <span>Atalhos DEV</span>
+                <span>Ctrl+Shift+L ou Alt+Shift+1..4 / 0</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { rotulo: '1 · Admin Sistema', email: 'contateste01@duoc.com.br', senha: 'contateste27' },
+                  { rotulo: '2 · Financeiro', email: 'financeiro.teste@duoc.com.br', senha: 'financeiro2027' },
+                  { rotulo: '3 · Gestor Obras', email: 'gestor.teste@duoc.com.br', senha: 'gestorobras27' },
+                  { rotulo: '4 · Técnico Campo', email: 'tecnico.rbac.teste@duoc.com.br', senha: 'testetecnico27' },
+                ].map((perfil) => (
+                  <button
+                    key={perfil.email}
+                    type="button"
+                    disabled={isLoading}
+                    onClick={async () => {
+                      setIsLoading(true)
+                      try {
+                        await login(perfil.email, perfil.senha)
+                        toast.success(`Entrou como ${perfil.rotulo}`)
+                        navigate('/', { replace: true })
+                      } catch (err) {
+                        setPasswordError(err instanceof ErroAuth ? err.message : 'Falha no login DEV.')
+                      } finally {
+                        setIsLoading(false)
+                      }
+                    }}
+                    className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-left text-xs font-medium text-dark hover:border-primary hover:text-primary transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {perfil.rotulo}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

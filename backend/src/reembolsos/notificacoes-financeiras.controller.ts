@@ -8,7 +8,7 @@ import { NotificacoesFinanceirasService } from './notificacoes-financeiras.servi
 
 @Controller('notificacoes-financeiras')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(Role.TECNICO_CAMPO, Role.GESTOR_OBRAS, Role.ADMIN_FINANCEIRO)
+@Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO, Role.GESTOR_OBRAS, Role.ADMIN_FINANCEIRO)
 export class NotificacoesFinanceirasController {
   constructor(private readonly service: NotificacoesFinanceirasService) {}
 

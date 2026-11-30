@@ -1,5 +1,6 @@
-import { ConflictException, Injectable, NotFoundException, ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, Optional, ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { Prisma, StatusAdiantamento, StatusContratoObra } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CriarAdiantamentoDto } from './dto/criar-adiantamento.dto.js';
@@ -14,7 +15,10 @@ const SELECT = {
 
 @Injectable()
 export class AdiantamentosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly auditoria?: AuditoriaService,
+  ) {}
 
   // RF28: o titular vem exclusivamente da sessão. RN26 ainda depende do cadastro de alocação.
   async criar(usuarioId: string, dto: CriarAdiantamentoDto) {
@@ -63,7 +67,20 @@ export class AdiantamentosService {
           parecer: dto.parecer, deliberadoPorId: usuarioId, deliberadoEm: new Date() },
       });
       if (resultado.count !== 1) throw new ConflictException('Outra decisão já foi registrada.');
-      return tx.solicitacaoAdiantamento.findUniqueOrThrow({ where: { id }, select: SELECT });
+      const atualizado = await tx.solicitacaoAdiantamento.findUniqueOrThrow({ where: { id }, select: SELECT });
+      await this.auditoria?.registrar({
+        modulo: 'ADIANTAMENTOS',
+        acao: dto.decisao === 'APROVAR' ? 'ADIANTAMENTO_APROVADO' : 'ADIANTAMENTO_REJEITADO',
+        entidade: 'SolicitacaoAdiantamento',
+        entidadeId: id,
+        registro: `Deliberação ${atualizado.codigo}`,
+        antes: 'PENDENTE',
+        depois: atualizado.status,
+        motivo: dto.parecer,
+        autorId: usuarioId,
+        metadados: { valorCentavos: atualizado.valorCentavos },
+      });
+      return atualizado;
     });
   }
 }
