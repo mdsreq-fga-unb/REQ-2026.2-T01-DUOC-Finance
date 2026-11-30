@@ -155,6 +155,21 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-231:START -->
+??? info "PR #231 — Docs/197 complemento verificacao validacao (Gustavo2703 • 2026-11-30)"
+
+    - **Pull Request:** [#231](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/231) • **Issues:** #197 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RF01`, `RF02`, `RF03`, `RF04`, `RF13`, `RF17`, `RF18`, `RF19`, `RF22`, `RF23`, `RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 11 aceito(s), 3 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-231/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-231/01-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-231:END -->
+
 <!-- PR-228:START -->
 ??? info "PR #228 — docs: correção de estrategias da ESW e consolidação de informações e … (EricAraujoBsB • 2026-11-30)"
 
