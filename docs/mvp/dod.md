@@ -152,6 +152,21 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-230:START -->
+??? info "PR #230 — docs: relaciona protótipo Figma e frontend (#196) (Matheus-S-Camargo • 2026-11-30)"
+
+    - **Pull Request:** [#230](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/230) • **Issues:** #196 • **Requisitos:** `CAR-01`, `CAR-05`, `CAR-06`, `CAR-07`, `RF01`, `RF02`, `RF03`, `RF10`, `RF11`, `RF14`, `RF25`, `RF26`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 1 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-230/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-230/01-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-230:END -->
+
 <!-- PR-229:START -->
 ??? info "PR #229 — Feat/210 integracao fechamento (Gustavo2703 • 2026-11-30)"
 
