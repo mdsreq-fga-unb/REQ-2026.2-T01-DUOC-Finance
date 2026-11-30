@@ -153,6 +153,16 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-228:START -->
+??? info "PR #228 — docs: correção de estrategias da ESW e consolidação de informações e … (EricAraujoBsB • 2026-11-30)"
+
+    - **Pull Request:** [#228](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/228) • **Issues:** #191, #198 • **Requisitos:** `CAR-01`, `CAR-08`, `RF01`, `RF04`, `RF07`, `RF08`, `RF13`, `RF17`, `RF19`, `RF22`, `RF23`, `RF28`, `RF29`, `RF32`, `RF35`, `RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 8 aceito(s), 0 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-228:END -->
+
 <!-- PR-230:START -->
 ??? info "PR #230 — docs: relaciona protótipo Figma e frontend (#196) (Matheus-S-Camargo • 2026-11-30)"
 
