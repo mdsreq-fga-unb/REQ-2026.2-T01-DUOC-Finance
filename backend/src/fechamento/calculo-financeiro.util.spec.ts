@@ -137,6 +137,33 @@ const REEMBOLSO: ReembolsoParaConsolidar = {
   comprovanteHashSha256: 'c'.repeat(64),
 };
 
+describe('CAR-04 — abatimentos no fechamento', () => {
+  const vinculado = { ...REEMBOLSO, valorAprovadoCentavos: 35_075,
+    adiantamento: { id: 'adi-1', codigo: 'ADI-1', abatimentoCentavos: 25_050 } };
+  it('deduz somente a parcela vinculada do reembolso, não das diárias ou comissões', () => {
+    const lote = consolidarFechamento([CARLINHOS], [{ colaboradorId: 'colab-carlinhos', nome: 'Carlinhos', valorCentavos: 25_000 }], [vinculado], 10);
+    expect(lote.totais).toEqual({ diariasCentavos: 60_000, comissoesCentavos: 25_000, reembolsosCentavos: 10_025, geralCentavos: 95_025 });
+    expect(lote.itens.find(i => i.tipo === 'REEMBOLSO')).toMatchObject({ valorCentavos: 10_025,
+      memoria: { valorBrutoCentavos: 35_075, abatimentoCentavos: 25_050, valorLiquidoCentavos: 10_025, adiantamentoCodigo: 'ADI-1' } });
+  });
+  it('preserva item e comprovante mesmo quando todo o reembolso foi custeado pelo adiantamento', () => {
+    const lote = consolidarFechamento([], [], [{ ...vinculado, valorAprovadoCentavos: 25_050 }], 10);
+    expect(lote.itens).toHaveLength(1);
+    expect(lote.itens[0]).toMatchObject({ valorCentavos: 0, reembolsoId: 'rb-1' });
+    expect(lote.totais.geralCentavos).toBe(0);
+  });
+  it('não aceita abatimento maior que a despesa', () => {
+    expect(() => consolidarFechamento([], [], [{ ...vinculado, valorAprovadoCentavos: 1 }], 10)).toThrow(RangeError);
+  });
+  it('não conta a mesma despesa duas vezes', () => {
+    expect(() => consolidarFechamento([], [], [vinculado, vinculado], 10)).toThrow(/duplicado/);
+  });
+  it('invalida o hash de uma prévia anterior ao vínculo', () => {
+    expect(consolidarFechamento([], [], [vinculado], 10).hashItens).not.toBe(
+      consolidarFechamento([], [], [{ ...vinculado, adiantamento: undefined }], 10).hashItens);
+  });
+});
+
 describe('consolidarFechamento (RF05)', () => {
   it('monta diárias por colaborador, comissões lançadas e reembolsos, com totais exatos', () => {
     const c = consolidarFechamento(

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { CheckCircle2, Clock3, Eye, FileText, ReceiptText, Search, Wallet } from 'lucide-react'
 import Button from '../components/ui/Button'
 import PainelAdiantamentos from '../components/adiantamentos/PainelAdiantamentos'
+import PrestacaoAdiantamento from '../components/adiantamentos/PrestacaoAdiantamento'
 import type { TotalAdiantamentos } from '../services/adiantamentos.service'
 import { ReembolsosApi } from '../services/reembolsos.service'
 import type { ReembolsoApi, StatusReembolso } from '../types/reembolso-api'
@@ -64,6 +65,7 @@ export default function ReembolsosAdminPage(){
       {!carregando&&<p className="px-4 py-3 border-t border-border text-xs text-muted">{filtrados.length} solicitação(ões) exibidas (até 100 registros recentes)</p>}
     </section>
     <PainelAdiantamentos administrativo onTotais={setTotaisAdiantamentos}/>
-    {detalhe&&<section className="rounded-xl border border-border bg-surface p-6 space-y-2 text-sm"><h2 className="font-semibold text-lg">Conferência · {detalhe.codigo}</h2><p>{detalhe.categoria} · {dinheiro(detalhe.valorCentavos)}</p><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p>{detalhe.status==='PENDENTE'&&<Link className="text-primary font-semibold underline" to={`/reembolsos/administracao/${detalhe.id}/deliberar`}>Abrir deliberação</Link>}</section>}
+    {detalhe&&<section className="rounded-xl border border-border bg-surface p-6 space-y-2 text-sm"><h2 className="font-semibold text-lg">Conferência · {detalhe.codigo}</h2><p>{detalhe.categoria} · {dinheiro(detalhe.valorCentavos)}</p><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p>{detalhe.status==='APROVADO'&&<PrestacaoAdiantamento key={detalhe.id} reembolsoId={detalhe.id}/>}
+    {detalhe.status==='PENDENTE'&&<Link className="text-primary font-semibold underline" to={`/reembolsos/administracao/${detalhe.id}/deliberar`}>Abrir deliberação</Link>}</section>}
   </div>
 }

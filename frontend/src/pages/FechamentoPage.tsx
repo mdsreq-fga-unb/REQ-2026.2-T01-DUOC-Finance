@@ -446,14 +446,23 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
     [lote.itens, tipo],
   )
   const totalFiltrado = itens.reduce((s, i) => s + i.valorCentavos, 0)
+  const abatimentos = lote.itens.filter(i => i.tipo === 'REEMBOLSO').reduce((s, i) => s + Number(i.memoria.abatimentoCentavos ?? 0), 0)
 
   return (
     <>
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Totais do lote">
         <Total titulo="Diárias" centavos={lote.totais.diariasCentavos} Icone={Wallet} />
         <Total titulo="Comissões" centavos={lote.totais.comissoesCentavos} Icone={Coins} />
-        <Total titulo="Reembolsos" centavos={lote.totais.reembolsosCentavos} Icone={ReceiptText} />
+        <Total titulo="Reembolsos líquidos" centavos={lote.totais.reembolsosCentavos} Icone={ReceiptText} />
         <Total titulo="Total do lote" centavos={lote.totais.geralCentavos} Icone={CircleDollarSign} destaque />
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface p-4 text-sm space-y-1">
+        <h2 className="font-bold text-dark">Conferência de reembolsos e adiantamentos</h2>
+        <p>Despesas aprovadas: <strong>{formatarCentavos(lote.totais.reembolsosCentavos + abatimentos)}</strong></p>
+        <p>Valores custeados por adiantamentos vinculados: <strong>{formatarCentavos(abatimentos)}</strong></p>
+        <p>Saldo de reembolsos a pagar: <strong>{formatarCentavos(lote.totais.reembolsosCentavos)}</strong></p>
+        <p className="text-xs text-muted">Reembolsos indenizatórios separados de diárias e comissões. Adiantamentos sem vínculo não reduzem o lote.</p>
       </section>
 
       <section className="rounded-xl border border-border bg-surface shadow-xs overflow-hidden">

@@ -111,6 +111,7 @@ model Usuario {
   reembolsosDeliberados SolicitacaoReembolso[] @relation("ReembolsosDeliberados")
   adiantamentosSolicitados SolicitacaoAdiantamento[] @relation("AdiantamentosSolicitados")
   adiantamentosDeliberados SolicitacaoAdiantamento[] @relation("AdiantamentosDeliberados")
+  adiantamentosLiberados SolicitacaoAdiantamento[] @relation("AdiantamentosLiberados")
   eventosAuditoria         TrilhaAuditoria[]         @relation("AuditoriaAutor")
   fechamentosGerados       FechamentoFinanceiro[]    @relation("FechamentosGerados")
   fechamentosHomologados   FechamentoFinanceiro[]    @relation("FechamentosHomologados")
@@ -461,6 +462,12 @@ model SolicitacaoReembolso {
   contrato          ContratoObra     @relation(fields: [contratoId], references: [id], onDelete: Restrict)
   rvt               Rvt?             @relation(fields: [rvtId], references: [id], onDelete: Restrict)
 
+  /// Prestação de contas: parcela da despesa já custeada pelo adiantamento.
+  adiantamentoId String? @map("adiantamento_id")
+  abatimentoCentavos Int @default(0) @map("abatimento_centavos")
+  adiantamento SolicitacaoAdiantamento? @relation(fields: [adiantamentoId], references: [id], onDelete: Restrict)
+
+  @@index([adiantamentoId])
   @@index([solicitanteId, dataDespesa])
   @@index([contratoId, status])
   @@index([status, createdAt])
@@ -492,6 +499,11 @@ model SolicitacaoAdiantamento {
 
   solicitante   Usuario      @relation("AdiantamentosSolicitados", fields: [solicitanteId], references: [id], onDelete: Restrict)
   deliberadoPor Usuario?     @relation("AdiantamentosDeliberados", fields: [deliberadoPorId], references: [id], onDelete: Restrict)
+  liberadoEm DateTime? @map("liberado_em")
+  liberadoPorId String? @map("liberado_por_id")
+  referenciaLiberacao String? @map("referencia_liberacao") @db.VarChar(255)
+  liberadoPor Usuario? @relation("AdiantamentosLiberados", fields: [liberadoPorId], references: [id], onDelete: Restrict)
+  reembolsos SolicitacaoReembolso[]
   contrato      ContratoObra @relation(fields: [contratoId], references: [id], onDelete: Restrict)
 
   @@index([solicitanteId, createdAt])
@@ -650,6 +662,7 @@ model FechamentoItem {
 
   fechamento FechamentoFinanceiro @relation(fields: [fechamentoId], references: [id], onDelete: Cascade)
 
+  @@unique([fechamentoId, reembolsoId])
   @@index([fechamentoId, tipo])
   @@map("fechamento_itens")
 }

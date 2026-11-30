@@ -153,6 +153,84 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-230:START -->
+??? info "PR #230 — docs: relaciona protótipo Figma e frontend (#196) (Matheus-S-Camargo • 2026-11-30)"
+
+    - **Pull Request:** [#230](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/230) • **Issues:** #196 • **Requisitos:** `CAR-01`, `CAR-05`, `CAR-06`, `CAR-07`, `RF01`, `RF02`, `RF03`, `RF10`, `RF11`, `RF14`, `RF25`, `RF26`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 1 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-230/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-230/01-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-230:END -->
+
+<!-- PR-229:START -->
+??? info "PR #229 — Feat/210 integracao fechamento (Gustavo2703 • 2026-11-30)"
+
+    - **Pull Request:** [#229](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/229) • **Issues:** #210 • **Requisitos:** `CAR-03`, `CAR-04`, `CAR-08`, `RF05`, `RF06`, `RF07`, `RF08`, `RF21`, `RF28`, `RF29`, `RNF06`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 2 aceito(s), 6 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/01-01-rn26-sem-alocacao.png" alt="01-rn26-sem-alocacao">
+        <span class="req-evidence-media-caption">01-rn26-sem-alocacao (<code>pr-229/01-01-rn26-sem-alocacao.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/02-02-rn26-contrato-elegivel.png" alt="02-rn26-contrato-elegivel">
+        <span class="req-evidence-media-caption">02-rn26-contrato-elegivel (<code>pr-229/02-02-rn26-contrato-elegivel.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/03-03-rn26-solicitacao-pendente.png" alt="03-rn26-solicitacao-pendente">
+        <span class="req-evidence-media-caption">03-rn26-solicitacao-pendente (<code>pr-229/03-03-rn26-solicitacao-pendente.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/04-04-rn26-solicitacao-aprovada.png" alt="04-rn26-solicitacao-aprovada">
+        <span class="req-evidence-media-caption">04-rn26-solicitacao-aprovada (<code>pr-229/04-04-rn26-solicitacao-aprovada.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/05-05-liberacao-administrativa.png" alt="05-liberacao-administrativa">
+        <span class="req-evidence-media-caption">05-liberacao-administrativa (<code>pr-229/05-05-liberacao-administrativa.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/06-06-liberacao-historico-tecnico.png" alt="06-liberacao-historico-tecnico">
+        <span class="req-evidence-media-caption">06-liberacao-historico-tecnico (<code>pr-229/06-06-liberacao-historico-tecnico.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/07-07-liberacao-auditoria.png" alt="07-liberacao-auditoria">
+        <span class="req-evidence-media-caption">07-liberacao-auditoria (<code>pr-229/07-07-liberacao-auditoria.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/08-08-vinculo-abatimento.png" alt="08-vinculo-abatimento">
+        <span class="req-evidence-media-caption">08-vinculo-abatimento (<code>pr-229/08-08-vinculo-abatimento.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/09-09-fechamento-previa.png" alt="09-fechamento-previa">
+        <span class="req-evidence-media-caption">09-fechamento-previa (<code>pr-229/09-09-fechamento-previa.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/10-10-memoria-calculo.png" alt="10-memoria-calculo">
+        <span class="req-evidence-media-caption">10-memoria-calculo (<code>pr-229/10-10-memoria-calculo.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/11-11-vinculo-postgresql.png" alt="11-vinculo-postgresql">
+        <span class="req-evidence-media-caption">11-vinculo-postgresql (<code>pr-229/11-11-vinculo-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/12-12-vinculo-auditoria-postgresql.png" alt="12-vinculo-auditoria-postgresql">
+        <span class="req-evidence-media-caption">12-vinculo-auditoria-postgresql (<code>pr-229/12-12-vinculo-auditoria-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-229/13-13-sem-duplicidade-previa.png" alt="13-sem-duplicidade-previa">
+        <span class="req-evidence-media-caption">13-sem-duplicidade-previa (<code>pr-229/13-13-sem-duplicidade-previa.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-229:END -->
+
 <!-- PR-227:START -->
 ??? info "PR #227 — Feat/fechamento quinzenal diarias (Pnery2004 • 2026-11-30)"
 

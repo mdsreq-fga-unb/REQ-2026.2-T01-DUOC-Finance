@@ -39,6 +39,19 @@ Os requisitos citados estão especificados no [Capítulo 8 — Especificação d
 
 A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no Figma. Ela não comprova a validação do frontend navegável, a execução de testes do software ou a homologação do incremento (UAT). A validação do frontend e a ciência formal da cliente sobre esta ata permanecem como ações pendentes; a UAT deve ser registrada separadamente.
 
+### Comparação posterior com o frontend navegável
+
+Em 30/11/2026, foi feita uma inspeção visual do app local com o perfil `ADMIN_FINANCEIRO` e dados demonstrativos. Ela não foi uma validação com a cliente.
+
+| Área apresentada no Figma | O que foi observado no frontend local | Situação |
+| :--- | :--- | :--- |
+| **Colaboradores** | A tela local mostra remuneração e filtro por regime; o protótipo mostra data de admissão e outra organização dos indicadores. | Diferenças visuais observadas; motivo não registrado. |
+| **Visão Geral** | O protótipo destaca RVTs pendentes, reembolsos e líquido da quinzena. A tela local mostra colaboradores, pendências, obras e custos por contrato. | Diferenças de indicadores observadas; motivo não registrado. |
+| **Análise de Custos** | O protótipo apresenta orçamento, saldo, alertas e filtros por centro de custo. No app local foi encontrado um resumo de custos por contrato na Visão Geral, mas não uma tela equivalente de indicadores. | Equivalência não confirmada no perfil acessado. |
+| **Perfis e Permissões** | O protótipo mostra uma matriz de acesso para `ADMIN_SISTEMA`. A tela local acessada, como `ADMIN_FINANCEIRO`, mostra dados do próprio perfil e segurança da conta. | São telas de funções e perfis diferentes; a gestão de permissões não foi verificada no app. |
+
+Essas observações não alteram a decisão D1, que registra somente a aprovação do protótipo no Figma. Os registros consultados não explicam o motivo das diferenças nem comprovam a validação do frontend pela cliente. As diferenças que possam afetar a compreensão dos indicadores, custos ou permissões devem ser apresentadas à cliente para apreciação.
+
 ---
 
 ## 4. Decisões Tomadas
@@ -64,8 +77,7 @@ A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no
 
 | Ação Determinada | Responsável | Objetivo / Descrição | Prazo | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **Construir o frontend navegável** | Equipe Cascata Ágil | Transpor as telas aprovadas para o frontend com dados mockados, conforme a orientação da [Reunião 04](reuniao-04.md) de que a prototipação no RAD corresponde ao frontend funcional. | A definir | Pendente |
-| **Validar no frontend com a cliente** | Eric Araújo | Conduzir a sessão de validação no frontend navegável, condição do [DoR](../../mvp/dor-dod.md#definition-of-ready-dor) para iniciar a lógica e a persistência. | A definir | Pendente |
+| **Validar o frontend navegável com a cliente** | Eric Araújo | Apresentar as diferenças registradas nesta ata, documentar quais serão mantidas ou ajustadas e registrar o resultado da avaliação. | A definir | Pendente |
 | **Obter ciência da cliente sobre esta ata** | Eric Araújo | Enviar esta ata à cliente para confirmação por escrito, já que a sessão não foi gravada. | A definir | Pendente |
 
 ---
@@ -75,3 +87,4 @@ A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `1.0` | 28/10/2026 | Registro da sessão presencial de 02/10/2026 de validação do protótipo de alta fidelidade no Figma, elaborado a partir do relato do condutor da sessão. | Paulo Nery | — |
+| `1.1` | 30/11/2026 | Registro da comparação posterior entre o protótipo no Figma e o frontend local; validação com a cliente permanece pendente. | Matheus Saraiva | Matheus Ribeiro |
