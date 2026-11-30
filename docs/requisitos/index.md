@@ -11049,6 +11049,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
+| `4.9` | 30/11/2026 | Complemento à Issue #197: alinhamento dos estados de verificação de RNF07, RNF13, RNF14 e RNF20 e das evidências técnicas e de homologação de RF03 e RF04 ao DoD e à Ata 08. | Gustavo Bonifácio | — |
 | `4.8` | 29/11/2026 | Esclarecimento da implementação parcial e das pendências de RF14 e RF24, com links para as evidências disponíveis. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.7` | 24/11/2026 | Revisão das evidências dos RNF02 e RNF03, do status do RNF04 e da aplicação do Pacote Transversal por incremento e operação. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.6` | 16/11/2026 | **Correções das issues #126 e #127:** alinhamento de RN02, RF32, RF35 e US35 sobre retificação de apontamentos pendentes ou rejeitados; definição do mínimo de 15 caracteres para a justificativa de estorno no RF21; separação das regras de formato e tamanho dos anexos (RF07 e RF22) dos critérios técnicos de segurança (RNF07); refinamento da métrica do RNF14 e manutenção do RNF08 restrito à auditabilidade dos estornos. | Matheus Saraiva Camargo | Equipe Cascata Ágil |

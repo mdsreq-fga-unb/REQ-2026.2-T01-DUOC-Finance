@@ -678,6 +678,7 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
-| `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.0` | 17/11/2026 | Desmembramento do DoD em documento próprio com evidências visuais em blocos expansíveis (largura total) e status explícito dos demais incrementos. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 24/11/2026 | Revisão dos registros do DoD para distinguir RNFs verificados, parcialmente verificados e pendentes no Incremento 1. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
+| `1.2` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
+| `1.3` | 30/11/2026 | Atendimento à Issue #197 (PR #219 e complemento): rastreabilidade dos testes aos critérios de aceitação, reconciliação dos estados de verificação dos RNFs e registro da homologação posterior na Ata 08, com versão, ambiente e ressalvas. | Gustavo Bonifácio | — |
