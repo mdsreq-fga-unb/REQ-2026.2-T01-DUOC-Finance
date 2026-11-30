@@ -12,7 +12,7 @@ Cada página de entrega reúne o mapeamento sistemático dos requisitos exigidos
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **Entrega 1** | *Fase 1: Planejamento de Requisitos* (Ponto de Controle 1) | 11/08/2026 a 08/09/2026 | :white_check_mark: **Concluída** | [Acessar Entrega 1](entrega-1.md) | [Assistir Gravação](entrega-1.md#3-video-da-apresentacao-da-entrega-1) • [(YouTube)](https://youtu.be/OZ9LhKuI364) |
 | **Entrega 2** | *Fase 2: Design do Usuário* (Ponto de Controle 2) | 15/09 a 15/10/2026 | :white_check_mark: **Concluída** | [Acessar Entrega 2](entrega-2.md) | [Assistir Gravação](entrega-2.md#3-video-da-apresentacao-da-entrega-2) • [(YouTube)](https://youtu.be/JF_cYRJM7vk) |
-| **Entrega 3** | *Fase 3: Construção Rápida* (Ponto de Controle 3) | 20/10 a 17/11/2026 | :white_check_mark: **Concluída** | [Acessar Entrega 3](entrega-3.md) | [Espaço Reservado (16/11)](entrega-3.md#3-video-da-apresentacao-da-entrega-3) |
+| **Entrega 3** | *Fase 3: Construção Rápida* (Ponto de Controle 3) | 20/10 a 17/11/2026 | :white_check_mark: **Concluída** *(homologação realizada em 22/11 — [Ata 08](../governanca/atas/reuniao-08.md))* | [Acessar Entrega 3](entrega-3.md) | [Assistir Gravação](entrega-3.md#3-video-da-apresentacao-da-entrega-3) • [(YouTube)](https://youtu.be/U_35Or_Tm7M) |
 | **Entrega 4** | *Fase 4: Transição / Cutover* (Ponto de Controle 4 — Final) | 24/11 a 01/12/2026 | :warning: **Em Desenvolvimento** | [Acessar Entrega 4](entrega-4.md) | *A gravar* |
 
 ---
@@ -52,7 +52,7 @@ Para assegurar máxima transparência, rastreabilidade acadêmica e clareza para
     ---
     Incremento 1 entregue (Colaboradores, Auth/RBAC e RVT), organização Cap. 12, Boas Práticas no GitHub, evidências visuais e avanço do Incremento 2.
     
-    *(Status: Concluída)*
+    *(Status: Concluída — homologação prorrogada e realizada em 22/11/2026, [Ata 08](../governanca/atas/reuniao-08.md))*
 
 -   **[Entrega 4 — Validação e Entrega Final (Ponto de Controle 4)](entrega-4.md)**
     
@@ -72,3 +72,4 @@ Para assegurar máxima transparência, rastreabilidade acadêmica e clareza para
 | `1.0` | 07/09/2026 | Estruturação inicial do Painel Geral de Entregas e vinculação dos marcos | Matheus Ribeiro |  |
 | `1.1` | 07/09/2026 | Sincronização dos períodos de execução e fases RAD das 4 entregas com o cronograma oficial | Matheus Ribeiro | Eric Araújo |
 | `1.2` | 08/09/2026 | Vinculação do link direto oficial do vídeo da Entrega 1 no YouTube | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `1.3` | 29/11/2026 | Conciliação do status e link de gravação da Entrega 3 (PC3) com `entrega-3.md` e registro da homologação realizada em 22/11/2026 (Ata 08). | Eric Araújo | — |

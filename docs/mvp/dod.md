@@ -35,14 +35,14 @@ Registro critério por critério para os **10 Requisitos Funcionais entregues no
 | :--- | :---: | :--- |
 | **Incremento funcional (Docker / Staging)** | **Atendido** | PostgreSQL (`5432`), API NestJS (`3000`) e Frontend React (`5173`) operacionais; fluxos integrados nos PRs [#167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167), [#170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170) e [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172). |
 | **Testes automatizados (Backend e Frontend)** | **Atendido** | **107/107 testes backend** aprovados em 15 suítes Vitest + **18/18 testes frontend** aprovados em 3 suítes ([PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) e [PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)). |
-| **Código, tipagem e inspeção por pares (CI/CD)** | **Atendido** | Checks `lint`, `tsc --noEmit` e `npm run build` em `.github/workflows/ci.yml` ([PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)) + checklist de revisão preenchido nos PRs. |
+| **Código, tipagem e inspeção por pares (CI/CD)** | **Atendido com desvio de processo** | Checks `lint`, `tsc --noEmit` e `npm run build` aprovados em `.github/workflows/ci.yml` ([PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)) e checklist preenchido nos PRs. **Desvio assumido:** no [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) (`Feat/155 rbac seguranca sessao`), o *merge* ocorreu sem aprovação formal de revisor registrada no GitHub, descumprindo o portão pré-merge do DoD; não há revisão posterior formalizada no PR, permanecendo o desvio documentado em [Estratégias de ESW](../metodologia/estrategias-esw.md#conciliacao-das-praticas-de-esw-com-as-evidencias-por-incremento). |
 | **RNF02 — desempenho da consulta cadastral** | **Pendente de verificação específica** | Os registros existentes divergem: informam `0,020s` e `0,337s` em `/api/health`, além de `0,011s` e `0,055s` em `/api/rvt/contratos-ativos`. Esses endpoints não correspondem à consulta cadastral de colaboradores e não comprovam o limite de `2,0s`. Falta medir essa consulta e registrar ambiente, volume de dados, número de requisições e método. |
 | **RNF03 — proteção de dados em repouso e em trânsito** | **Parcialmente verificado** | O teste de `bcrypt` com custo `>= 10` comprova o hash das senhas. Não comprova a criptografia em repouso dos demais dados pessoais e cadastrais nem a proteção do tráfego. A descrição do PR #172 menciona HTTPS, mas não apresenta evidência da verificação de TLS. |
 | **RNF04 — usabilidade no preenchimento de apontamentos** | **Pendente de verificação** | A Ata 06 registra a aprovação guiada do protótipo, mas não um teste da tarefa com usuários em primeiro uso. Os registros consultados não informam número de passos nem taxa de conclusão. Falta comprovar os critérios mensuráveis do RNF04. |
 | **Outros RNFs verificados no incremento** | **Atendido** | `RNF07` (SHA-256 + MIME real), `RNF13` (JWT 900s), `RNF14` (RBAC HTTP 401/403) e `RNF20` (validação DTO). |
 | **Documentação — Docs as Code** | **Atendido** | Catálogo atualizado com evidências visuais ([PR #174](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/174)) e `mkdocs build --strict` sem erros nem links quebrados. |
 | **Validação do protótipo** | **Realizada** | Aprovação das telas, campos e fluxos apresentados no Figma em 02/10/2026, conforme [Ata 06](../governanca/atas/reuniao-06.md). Não constitui aceite do sistema integrado. |
-| **Homologação sociotécnica do incremento (posição no PC3)** | **Pendente de UAT** | Sessão do fluxo integrado prevista para 27/11/2026 ([Semana 12](../metodologia/cronograma.md)). Ver [registro posterior da homologação](#homologacao-incrementos-1-e-2). |
+| **Homologação sociotécnica do incremento (posição no PC3)** | **Pendente de UAT** | Sessão do fluxo integrado prevista para 27/11/2026 ([Semana 12](../metodologia/cronograma.md#semana-12)). Ver [registro posterior da homologação](#homologacao-incrementos-1-e-2). |
 
 ### Evidências Visuais Comprobatórias (DoD — Incremento 1)
 
@@ -121,7 +121,7 @@ Em **22/11/2026**, foi realizada uma sessão conjunta de homologação com a cli
 
 **Resultado e encaminhamentos:** não foram registrados novos pedidos de alteração naquele momento. A equipe decidiu prosseguir com o desenvolvimento, mantendo a verificação da conformidade dos perfis, a apresentação complementar das funcionalidades e a possibilidade de coleta adicional de feedback. A sessão foi realizada, mas o aceite formal e integral dos critérios não está inequivocamente documentado; permanecem as pendências técnicas registradas neste DoD.
 
-**Fonte:** anotações e transcrição da reunião de 22/11/2026 (registro preliminar; ata formal a publicar pela equipe).
+**Fonte:** [Ata da Reunião 08](../governanca/atas/reuniao-08.md) e transcrição da reunião de 22/11/2026 ([Issue #182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/182)).
 
 ---
 
@@ -698,3 +698,4 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 | `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.0` | 17/11/2026 | Desmembramento do DoD em documento próprio com evidências visuais em blocos expansíveis (largura total) e status explícito dos demais incrementos. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 24/11/2026 | Revisão dos registros do DoD para distinguir RNFs verificados, parcialmente verificados e pendentes no Incremento 1. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
+| `1.2` | 30/11/2026 | Restauração da separação entre validação do protótipo (Ata 06) e posição no PC3 (Pendente de UAT) no Incremento 1; registro explícito do desvio de revisão sem aprovação formal no PR #172 e vinculação direta à Ata 08 (`reuniao-08.md`) no registro posterior da homologação. | Eric Araújo | — |
