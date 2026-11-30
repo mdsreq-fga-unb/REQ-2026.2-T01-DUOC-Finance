@@ -5,6 +5,8 @@ Este capítulo consolida o **Catálogo Geral de Requisitos de Software** do sist
 
 Todos os elementos estão interligados por **vínculos bidirecionais navegáveis**: ao consultar um Requisito Funcional, é possível transicionar diretamente para suas Regras de Negócio e Requisitos Não Funcionais condicionantes e, a partir de qualquer regra ou métrica, retornar imediatamente aos requisitos que a executam.
 
+**Organização do backlog.** Este catálogo é o backlog do produto. Cada requisito funcional corresponde a uma história de usuário (US01 a US40, relação 1:1 com RF01 a RF40), agrupada por Objetivo Específico (OE) e Característica (CAR), com prioridade (quadrante da Matriz 4 × 4), destinação (MVP ou Pós-MVP) e status de execução por incremento. A equipe não mantém um User Story Map separado: a leitura por jornada, com atividades, perfis e histórias por incremento, está em [Organização do Backlog](priorizacao.md#organizacao-do-backlog-por-jornada), e a ordem de execução considerando as dependências entre requisitos está em [Ordem de Execução](priorizacao.md#ordem-de-execucao).
+
 <a id="catalogo-funcionais"></a><a id="especificacao-modular-dos-requisitos"></a><a id="catalogo-geral-consolidado"></a><a id="atores-do-sistema-e-matriz-canonica-de-papeis-rbac"></a>
 Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicamente entre os **91 Itens Estruturantes** do catálogo (**40 Requisitos Funcionais**, **31 Regras de Negócio** e **20 Requisitos Não Funcionais**). Cada card consolida a especificação oficial, critérios de aceitação DoR/DoD e rastreabilidade direta com os **elementos estruturantes do projeto** como <a href="../visao-produto/solucao-proposta/#oe1-padronizar-e-unificar-os-dados" class="req-tag req-tag-oe"># OEs ↗</a>, <a href="../visao-produto/solucao-proposta/#23-caracteristicas-do-produto-car" class="req-tag req-tag-car"># CARs ↗</a>, <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix"># Matriz 4 × 4 ↗</a>, <a href="governanca-conformidade/" class="req-tag req-tag-law"># Governança & CLT/LGPD ↗</a>, <a href="#catalogo-regras-de-negocio" class="req-tag req-tag-rn"># RNs ↗</a> e <a href="#catalogo-nao-funcionais" class="req-tag req-tag-rnf"># RNFs ↗</a>.
 
@@ -956,7 +958,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) gera um extrato preliminar consolidado para a competência mensal e contratos de obra selecionados, computando estritamente os apontamentos de campo previamente homologados pelo Gestor Operacional de Obras (RF32, RN05) e aplicando as fórmulas de diárias técnicas e comissões simplificadas parametrizadas (RN25, RN31) para conferência supervisionada antes do fechamento definitivo.</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) gera um extrato preliminar consolidado para a competência quinzenal e contratos de obra selecionados, computando estritamente os apontamentos de campo previamente homologados pelo Gestor Operacional de Obras (RF32, RN05) e aplicando as fórmulas de diárias técnicas e comissões simplificadas parametrizadas (RN25, RN31) para conferência supervisionada antes do fechamento definitivo.</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -1086,6 +1088,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>1,20</strong>). Destinação: <strong>MVP</strong>.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q2">Ver Posição no Mapa da Matriz 4×4 ↗</a>
       </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF32</strong> (apontamentos homologados, RN05) e <strong>RF27</strong> (tabela de diárias vigente, RN25/RN31). Inicia a integração após a estabilização do RF32; seu DoD só é declarado após o DoD do RF32. É pré-requisito do <strong>RF06</strong>.</span>
+        <a href="priorizacao/#rf05-dependencia-rf32" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
+      </div>
     </div>
 
   </div>
@@ -1141,7 +1147,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>), após conferir o extrato preliminar consolidado (RF05), confirma formalmente a homologação do lote da competência mensal dos contratos selecionados. A confirmação encerra a competência, processando exclusivamente apontamentos homologados e despesas com comprovante fiscal validado (RN05, RN08), bloqueia compulsoriamente os apontamentos e despesas contra qualquer modificação direta, grava o carimbo de homologação com UTC e autor na trilha de auditoria (RN17) e emite o extrato financeiro definitivo para conciliação contábil; eventuais retificações posteriores durante a vigência do MVP seguem o Procedimento Operacional de Exceção Assistida (solicitação justificada pelo Gestor, autorização e reabertura pelo Administrador Financeiro, retificação pontual via <a href="#rf35" class="req-tag req-tag-rf"># RF35 ↗</a> com preservação da trilha de auditoria [RN17, RNF15, RNF16] e nova homologação via RF06; o estorno automatizado em lote <a href="#rf21" class="req-tag req-tag-rf"># RF21 ↗</a> constitui funcionalidade evolutiva pós-MVP).</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>), após conferir o extrato preliminar consolidado (RF05), confirma formalmente a homologação do lote da competência quinzenal dos contratos selecionados. A confirmação encerra a competência, processando exclusivamente apontamentos homologados e despesas com comprovante fiscal validado (RN05, RN08), bloqueia compulsoriamente os apontamentos e despesas contra qualquer modificação direta, grava o carimbo de homologação com UTC e autor na trilha de auditoria (RN17) e emite o extrato financeiro definitivo para conciliação contábil; eventuais retificações posteriores durante a vigência do MVP seguem o Procedimento Operacional de Exceção Assistida (solicitação justificada pelo Gestor, autorização e reabertura pelo Administrador Financeiro, retificação pontual via <a href="#rf35" class="req-tag req-tag-rf"># RF35 ↗</a> com preservação da trilha de auditoria [RN17, RNF15, RNF16] e nova homologação via RF06; o estorno automatizado em lote <a href="#rf21" class="req-tag req-tag-rf"># RF21 ↗</a> constitui funcionalidade evolutiva pós-MVP).</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -1696,7 +1702,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) dispara a apropriação de custos da competência mensal, e os valores de apontamentos e diárias homologados pelo Gestor Operacional de Obras (RF32, RN05), juntamente com os reembolsos aprovados pelo Administrador Financeiro (RF08) são alocados diretamente aos respectivos contratos ativos e centros de custo cadastrados (RF33, RF34), sem duplicar nem sobrepor os relatórios de folha CLT legados (RN09, RN10, RN11).</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) dispara a apropriação de custos da competência quinzenal, e os valores de apontamentos e diárias homologados pelo Gestor Operacional de Obras (RF32, RN05), juntamente com os reembolsos aprovados pelo Administrador Financeiro (RF08) são alocados diretamente aos respectivos contratos ativos e centros de custo cadastrados (RF33, RF34), sem duplicar nem sobrepor os relatórios de folha CLT legados (RN09, RN10, RN11).</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -1825,6 +1831,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-metrics-footer">
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>0,90</strong>). Destinação: <strong>MVP</strong>.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q2">Ver Posição no Mapa da Matriz 4×4 ↗</a>
+      </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF06</strong> (diárias homologadas), <strong>RF08</strong> (reembolsos aprovados), <strong>RF33</strong> (contratos) e <strong>RF34</strong> (ao menos um centro de custo por contrato, RN11). É pré-requisito do <strong>RF10</strong> e do <strong>RF11</strong>.</span>
+        <a href="priorizacao/#rf09-contratos-centros-de-custo" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
       </div>
     </div>
 
@@ -3821,7 +3831,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
           <div class="req-check-body">
             <span class="req-check-tag">Critério Funcional Oficial (Verificável)</span>
-            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) seleciona a competência mensal e os contratos de obras e importa as presenças homologadas disponibilizadas pelo painel (*dashboard*) do sistema externo *FLIT*. Os registros importados são vinculados a cada colaborador e contrato na competência selecionada, viabilizando a apuração financeira de horas sem modificar os dados de origem no *FLIT*.</p>
+            <p class="req-check-text">O Administrador Financeiro (<code>ADMIN_FINANCEIRO</code>) seleciona a competência quinzenal e os contratos de obras e importa as presenças homologadas disponibilizadas pelo painel (*dashboard*) do sistema externo *FLIT*. Os registros importados são vinculados a cada colaborador e contrato na competência selecionada, viabilizando a apuração financeira de horas sem modificar os dados de origem no *FLIT*.</p>
           </div>
         </div>
         <div class="req-checklist-item">
@@ -6214,6 +6224,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>2,40</strong>). Destinação: <strong>MVP</strong>.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q1">Ver Posição no Mapa da Matriz 4×4 ↗</a>
       </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF04</strong> (apontamentos submetidos). É pré-requisito do <strong>RF05</strong> e, por meio do fechamento homologado, do <strong>RF09</strong> (RN05).</span>
+        <a href="priorizacao/#rf05-dependencia-rf32" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
+      </div>
     </div>
 
   </div>
@@ -6398,6 +6412,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-metrics-footer">
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>1,80</strong>). Destinação: <strong>MVP</strong>. Estimativa ratificada após a decomposição: as 8 h cobrem apenas o cadastro; a atualização (RF37/US37) e a consulta (RF38/US38) possuem histórias e estimativas próprias.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q1">Ver Posição no Mapa da Matriz 4×4 ↗</a>
+      </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Evolui a estrutura mínima de contratos já usada por RF04, RF32 e RF07, sem criar cadastro paralelo. É pré-requisito do <strong>RF34</strong>, <strong>RF37</strong>, <strong>RF38</strong> e <strong>RF09</strong>.</span>
+        <a href="priorizacao/#rf09-contratos-centros-de-custo" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
       </div>
     </div>
 
@@ -6584,12 +6602,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
         <span>Cálculo formal: <code>EC = (ES + CX + LC) / 3</code> e <code>IP = VB / EC</code> (Score: <strong>1,80</strong>). Destinação: <strong>MVP</strong>. Estimativa ratificada após a decomposição: as 8 h cobrem apenas o cadastro; a atualização (RF39/US39) e os tetos orçamentários (RF40/US40) possuem histórias e estimativas próprias.</span>
         <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix req-tag-matrix-q1">Ver Posição no Mapa da Matriz 4×4 ↗</a>
       </div>
+      <div class="req-metrics-footer">
+        <span><strong>Dependências de execução:</strong> Depende de <strong>RF33</strong> (contrato ativo). É pré-requisito do <strong>RF09</strong>: contrato sem centro de custo não recebe apropriação (RN11).</span>
+        <a href="priorizacao/#rf09-contratos-centros-de-custo" class="req-tag req-tag-matrix">Ver ordem de execução ↗</a>
+      </div>
     </div>
 
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf35" data-type="rf" data-rf="RF35" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="TECNICO_CAMPO" data-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar horas, escopo e anexos de um apontamento ainda pendente de homologação dentro de 5 dias úteis, para que eu corrija erros sem depender de reabertura pela gestão. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-search-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar horas, escopo e anexos de um apontamento ainda pendente de homologação dentro de 5 dias úteis, para que eu corrija erros sem depender de reabertura pela gestão. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-exec="dev">
+<details class="req-card req-card-rf req-card-oe1" id="rf35" data-type="rf" data-rf="RF35" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="TECNICO_CAMPO" data-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar um apontamento pendente ou rejeitado dentro do prazo aplicável, para corrigir os dados e reenviá-lo para homologação. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-search-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar um apontamento pendente ou rejeitado dentro do prazo aplicável, para corrigir os dados e reenviá-lo para homologação. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-exec="dev">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
@@ -7748,6 +7770,8 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
 
 As **31 Regras de Negócio (RN01 a RN31)** governam a lógica de domínio, integridade contábil, controles temporais e políticas de segurança da informação do ***DUOC Finance***. Cada card abaixo detalha a regra oficial e lista os **Requisitos Funcionais Executores** correspondentes em links bidirecionais navegáveis:
 
+**Evidências históricas de segurança e RBAC:** consulte a [correspondência entre os identificadores dos PRs #172 e #185 e o catálogo vigente](rastreabilidade.md#reconciliacao-entre-catalogo-e-evidencias-de-implementacao).
+
 <details class="req-card req-card-rn req-card-oe1" id="rn01" data-type="rn" data-rn="RN01" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-text="rn01 unicidade e validação cadastral por cpf oe1 módulo 1 car-01 integridade cadastral os dados cadastrais de colaboradores utilizam o cpf como identificador unívoco no sistema, validando os dígitos verificadores pelo algoritmo oficial e impedindo registros duplicados. rf01 rf02 regra negocio dominio" data-search-text="rn01 unicidade e validação cadastral por cpf oe1 módulo 1 car-01 integridade cadastral os dados cadastrais de colaboradores utilizam o cpf como identificador unívoco no sistema, validando os dígitos verificadores pelo algoritmo oficial e impedindo registros duplicados. rf01 rf02 regra negocio dominio">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
@@ -7809,7 +7833,7 @@ As **31 Regras de Negócio (RN01 a RN31)** governam a lógica de domínio, integ
   </div>
 </details>
 
-<details class="req-card req-card-rn req-card-oe1" id="rn02" data-type="rn" data-rn="RN02" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; após submissão e homologação, a edição é bloqueada, permitindo retificação apenas após deliberação de recusa com justificativa obrigatória. rf04 rf32 rf35 regra negocio dominio" data-search-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; após submissão e homologação, a edição é bloqueada, permitindo retificação apenas após deliberação de recusa com justificativa obrigatória. rf04 rf32 rf35 regra negocio dominio">
+<details class="req-card req-card-rn req-card-oe1" id="rn02" data-type="rn" data-rn="RN02" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; enquanto pendente de homologação, o técnico pode retificá-lo até cinco dias úteis após o envio mais recente; se rejeitado, abre-se novo prazo de cinco dias úteis a partir da notificação da rejeição; cada reenvio inicia nova janela; apontamentos homologados não podem ser retificados. rf04 rf32 rf35 regra negocio dominio" data-search-text="rn02 janela temporal para submissão e edição de apontamento oe1 módulo 1 car-02 controle de apontamentos o apontamento diário de campo (rvt) deve ser submetido até as 23h59 do dia subsequente à prestação do serviço; enquanto pendente de homologação, o técnico pode retificá-lo até cinco dias úteis após o envio mais recente; se rejeitado, abre-se novo prazo de cinco dias úteis a partir da notificação da rejeição; cada reenvio inicia nova janela; apontamentos homologados não podem ser retificados. rf04 rf32 rf35 regra negocio dominio">
 
   <summary class="req-card-summary">
     <div class="req-summary-chips">
@@ -9661,7 +9685,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
 
 <a id="rnfs-transversais"></a>
 !!! info "Pacote Transversal de Atributos de Qualidade (T)"
-    Os requisitos **RNF03** (Criptografia AES-256 / TLS 1.3), **RNF14** (Autorização RBAC em 100% dos endpoints), **RNF15** (Consistência e Atomicidade de Logs), **RNF16** (Retenção Quinquenal CLT Art. 11), **RNF17** (Rotina de Backup Diário), **RNF18** (Disponibilidade ≥ 99,5%), **RNF19** (Acessibilidade WCAG 2.1 AA) e **RNF20** (Validação de Schema em Escritas) compõem o **Pacote Transversal (T)** obrigatório, aplicando-se de forma pervasiva a todas as telas, rotinas e histórias de usuário do produto.
+    O Pacote Transversal (T) é obrigatório, mas sua verificação depende do escopo e do ambiente. Em cada incremento, verificar os controles aplicáveis às funcionalidades entregues: proteção de dados (RNF03), autorização (RNF14), auditoria transacional quando houver mutações abrangidas (RNF15), acessibilidade das telas implementadas (RNF19) e validação das escritas da API (RNF20). A política de retenção (RNF16) deve ser prevista no módulo de auditoria e comprovada antes da operação. Backup e restauração (RNF17) e disponibilidade mensal de 99,5% (RNF18) dependem da infraestrutura operacional e são verificados no Cutover. A classificação transversal não significa que todos esses requisitos estejam implementados ou verificados em cada incremento.
 
 <details class="req-card req-card-rnf req-card-oe1" id="rnf01" data-type="rnf" data-rnf="RNF01" data-oe="oe1" data-mvp="pos-mvp" data-quad="q3" data-text="rnf01 operar em modo offline para coleta de dados em canteiros sem conectividade urps+ confiabilidade produto — confiabilidade módulo 1 / oe1 a aplicação web responsiva (web app / pwa) em dispositivo móvel deve armazenar localmente, sem perda de dados, no mínimo 100 apontamentos com fotos compactadas sem sinal de rede; exibir alerta visual quando o armazenamento local atingir 80% da capacidade; e sincronizar automaticamente em até 30 segundos após restabelecida a conexão. rf04 rf19 rf22 rf35 requisito nao funcional atributo qualidade dod" data-search-text="rnf01 operar em modo offline para coleta de dados em canteiros sem conectividade urps+ confiabilidade produto — confiabilidade módulo 1 / oe1 a aplicação web responsiva (web app / pwa) em dispositivo móvel deve armazenar localmente, sem perda de dados, no mínimo 100 apontamentos com fotos compactadas sem sinal de rede; exibir alerta visual quando o armazenamento local atingir 80% da capacidade; e sincronizar automaticamente em até 30 segundos após restabelecida a conexão. rf04 rf19 rf22 rf35 requisito nao funcional atributo qualidade dod">
 
@@ -9737,7 +9761,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-scope">Módulo 1 / OE1</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Verificação pendente · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
     </div>
     <div class="req-title-row">
@@ -9794,7 +9818,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Latência medida em Docker/Staging: /api/health em 0,337s e /api/rvt/contratos-ativos em 0,055s (abaixo do teto de 2,0s). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Verificação pendente · Incr. 1):</strong> As medições registradas em <code>/api/health</code> e <code>/api/rvt/contratos-ativos</code> não correspondem à consulta cadastral de colaboradores. Os registros também divergem quanto aos tempos medidos e não informam as condições de carga. Portanto, não comprovam o limite do RNF02; falta medir a busca e paginação da ficha cadastral e registrar ambiente, volume de dados e método. <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
       </div>
     </div>
   </div>
@@ -9806,7 +9830,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-transversal">Pacote Transversal (T)</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcialmente verificado · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
     </div>
     <div class="req-title-row">
@@ -9863,7 +9887,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Hash bcrypt com custo >= 10 comprovado em senha.util.spec.ts (2 testes) e JWT HS256 em jwt.util.spec.ts (7 testes). <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Parcialmente verificado · Incr. 1):</strong> O teste de <code>bcrypt</code> com custo >= 10 comprova o hash de senhas. Os registros consultados não comprovam criptografia AES-256 em repouso dos demais dados cadastrais nem verificação de TLS 1.3 em trânsito; essas partes permanecem pendentes. <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
       </div>
     </div>
   </div>
@@ -9874,7 +9898,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
     <div class="req-summary-chips">
       <span class="req-pill req-pill-scope">Módulo 1 / OE1</span>
     
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Verificado · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Verificação pendente · Incr. 1</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #170 no GitHub">PR #170 ↗</a>
     </div>
     <div class="req-title-row">
@@ -9931,7 +9955,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
         <span class="req-checklist-title">Evidência & Situação de Verificação (DoD)</span>
       </div>
       <div class="req-desc-box">
-        <p class="req-desc-text"><strong>Situação (Verificado · Incr. 1):</strong> Fluxo móvel de RVT implementado e demonstrado com capturas de tela anexadas no PR #170. <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
+        <p class="req-desc-text"><strong>Situação (Verificação pendente · Incr. 1):</strong> A <a href="../governanca/atas/reuniao-06.md">Ata 06</a> registra a avaliação guiada do protótipo pela cliente, aprovado sem alterações. Esse registro não comprova a execução da tarefa por usuários em primeiro uso, o limite de cinco passos ou a taxa de conclusão mínima de 90%. O PR #170 comprova a implementação do fluxo, mas não esse teste de usabilidade. <a href="../mvp/dod/#incremento-1">Ver resultado geral e evidências do DoD (Incr. 1) ↗</a></p>
       </div>
     </div>
   </div>
@@ -11025,7 +11049,8 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
-| `4.7` | 29/11/2026 | Esclarecimento da implementação parcial e das pendências de RF14 e RF24, com links para as evidências disponíveis. | Matheus Saraiva | Matheus Ribeiro |
+| `4.8` | 29/11/2026 | Esclarecimento da implementação parcial e das pendências de RF14 e RF24, com links para as evidências disponíveis. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
+| `4.7` | 24/11/2026 | Revisão das evidências dos RNF02 e RNF03, do status do RNF04 e da aplicação do Pacote Transversal por incremento e operação. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.6` | 16/11/2026 | **Correções das issues #126 e #127:** alinhamento de RN02, RF32, RF35 e US35 sobre retificação de apontamentos pendentes ou rejeitados; definição do mínimo de 15 caracteres para a justificativa de estorno no RF21; separação das regras de formato e tamanho dos anexos (RF07 e RF22) dos critérios técnicos de segurança (RNF07); refinamento da métrica do RNF14 e manutenção do RNF08 restrito à auditabilidade dos estornos. | Matheus Saraiva Camargo | Equipe Cascata Ágil |
 | `4.5` | 10/11/2026 | **Reconciliação bidirecional dos vínculos:** sincronização dos RNs e RNFs de cada RF (DoR, DoD, aba de rastreabilidade e termos de busca) com os campos "RFs Executores" das RNs e "RFs Cobertos" dos RNFs, mantendo apenas vínculos sustentados pelo enunciado de cada regra; inclusões: RN01 em RF02, RN05 em RF05, RF06 e RF32 (reverso), RN07 em RF29, RN08 em RF07 e RF08, RN12 em RF09, RN14 em RF12, RN17 em RF16 e RN30 em RF35, além de RNF01, RNF03, RNF05 a RNF07, RNF09, RNF14 e RNF18 a RNF20 nos RFs correspondentes; remoções: RN10 de RF20 e RF32 (regra de ACID no rateio) e RN08 de RF21 (regra de comprovante fiscal), além dos vínculos reversos sem sustentação nos cards de RN e RNF; correção das citações nos critérios de RF06, RF20, RF21 (justificativa mínima de 20 caracteres, conforme RNF08), RF28 e RF32. | Paulo Nery | — |
 | `4.4` | 10/11/2026 | **Histórias dos requisitos decompostos:** criação das histórias próprias US37 a US40 para RF37 a RF40 (correspondência 1:1 US*nn* ↔ RF*nn*, 40 histórias); restrição dos enunciados de US33 e US34 ao cadastro, eliminando a sobreposição com atualização, consulta e tetos orçamentários; ratificação das 8 h de RF33 e RF34 como estimativa restrita ao cadastro; correção do filtro "Evolutivo Pós-MVP" (atributo `data-mvp` sem acento nos 9 RFs pós-MVP) e dos contadores do filtro (80 itens no MVP e 11 pós-MVP). | Paulo Nery | — |

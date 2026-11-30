@@ -29,14 +29,17 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
 <a id="registro-da-aplicacao-do-dod-incremento-1-atualizado-em-16112026"></a>
 ## 2. Resultados do DoD — Incremento 1 (Concluído Tecnicamente)
 
-Registro critério por critério para os **10 Requisitos Funcionais entregues no Incremento 1** ([`RF01`](../requisitos/index.md#rf01)–[`RF04`](../requisitos/index.md#rf04), [`RF13`](../requisitos/index.md#rf13), [`RF17`](../requisitos/index.md#rf17)–[`RF19`](../requisitos/index.md#rf19), [`RF22`](../requisitos/index.md#rf22), [`RF23`](../requisitos/index.md#rf23)) e os **7 RNFs verificados** (`RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`).
+Registro critério por critério para os **10 Requisitos Funcionais entregues no Incremento 1** ([`RF01`](../requisitos/index.md#rf01)–[`RF04`](../requisitos/index.md#rf04), [`RF13`](../requisitos/index.md#rf13), [`RF17`](../requisitos/index.md#rf17)–[`RF19`](../requisitos/index.md#rf19), [`RF22`](../requisitos/index.md#rf22), [`RF23`](../requisitos/index.md#rf23)) e os RNFs avaliados no incremento (`RNF02`, `RNF03`, `RNF04`, `RNF07`, `RNF13`, `RNF14`, `RNF20`).
 
 | Critério do DoD | Situação | Evidência Comprobatória (PRs &amp; Registros) |
 | :--- | :---: | :--- |
 | **Incremento funcional (Docker / Staging)** | **Atendido** | PostgreSQL (`5432`), API NestJS (`3000`) e Frontend React (`5173`) operacionais; fluxos integrados nos PRs [#167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167), [#170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170) e [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172). |
 | **Testes automatizados (Backend e Frontend)** | **Atendido** | **107/107 testes backend** aprovados em 15 suítes Vitest + **18/18 testes frontend** aprovados em 3 suítes ([PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) e [PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)). |
 | **Código, tipagem e inspeção por pares (CI/CD)** | **Atendido** | Checks `lint`, `tsc --noEmit` e `npm run build` em `.github/workflows/ci.yml` ([PR #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168)) + checklist de revisão preenchido nos PRs. |
-| **RNFs verificáveis no incremento** | **Atendido** | `RNF02` (latência `0,020s` em `/api/health` e `0,011s` em `/api/rvt/contratos-ativos`), `RNF03` (`bcrypt` custo >= 10), `RNF07` (SHA-256 + MIME real), `RNF13` (JWT 900s), `RNF14` (RBAC HTTP 401/403) e `RNF20` (DTOs). |
+| **RNF02 — desempenho da consulta cadastral** | **Pendente de verificação específica** | Os registros existentes divergem: informam `0,020s` e `0,337s` em `/api/health`, além de `0,011s` e `0,055s` em `/api/rvt/contratos-ativos`. Esses endpoints não correspondem à consulta cadastral de colaboradores e não comprovam o limite de `2,0s`. Falta medir essa consulta e registrar ambiente, volume de dados, número de requisições e método. |
+| **RNF03 — proteção de dados em repouso e em trânsito** | **Parcialmente verificado** | O teste de `bcrypt` com custo `>= 10` comprova o hash das senhas. Não comprova a criptografia em repouso dos demais dados pessoais e cadastrais nem a proteção do tráfego. A descrição do PR #172 menciona HTTPS, mas não apresenta evidência da verificação de TLS. |
+| **RNF04 — usabilidade no preenchimento de apontamentos** | **Pendente de verificação** | A Ata 06 registra a aprovação guiada do protótipo, mas não um teste da tarefa com usuários em primeiro uso. Os registros consultados não informam número de passos nem taxa de conclusão. Falta comprovar os critérios mensuráveis do RNF04. |
+| **Outros RNFs verificados no incremento** | **Atendido** | `RNF07` (SHA-256 + MIME real), `RNF13` (JWT 900s), `RNF14` (RBAC HTTP 401/403) e `RNF20` (validação DTO). |
 | **Documentação — Docs as Code** | **Atendido** | Catálogo atualizado com evidências visuais ([PR #174](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/174)) e `mkdocs build --strict` sem erros nem links quebrados. |
 | **Homologação sociotécnica do incremento** | **Pendente de UAT** | Protótipos e telas validados na [Ata 06](../governanca/atas/reuniao-06.md); sessão formal de UAT do fluxo integrado em Staging com Maria Beatryz prevista para 27/11/2026 ([Semana 12](../metodologia/detalhamento-ciclos.md#semana-12)). |
 
@@ -97,10 +100,15 @@ Para evitar qualquer ambiguidade, **nenhum requisito fora do Incremento 1 possui
 | :--- | :---: | :--- |
 | **Incremento 2 em Desenvolvimento (6 RFs):** [`RF07`](../requisitos/index.md#rf07), [`RF08`](../requisitos/index.md#rf08), [`RF28`](../requisitos/index.md#rf28), [`RF29`](../requisitos/index.md#rf29), [`RF32`](../requisitos/index.md#rf32), [`RF35`](../requisitos/index.md#rf35) | **DoD Pendente (Em Execução)** | Implementação das rotas e telas de deliberação/reembolsos, testes automatizados, PR revisado e homologação em UAT. |
 | **Prontos para Dev (12 RFs):** [`RF05`](../requisitos/index.md#rf05), [`RF06`](../requisitos/index.md#rf06), [`RF27`](../requisitos/index.md#rf27), [`RF09`](../requisitos/index.md#rf09)–[`RF11`](../requisitos/index.md#rf11), [`RF33`](../requisitos/index.md#rf33), [`RF34`](../requisitos/index.md#rf34), [`RF37`](../requisitos/index.md#rf37)–[`RF40`](../requisitos/index.md#rf40) | **DoD Não Iniciado** | Aguardando início da codificação nos próximos ciclos do Incremento 2/3. |
-| **RF14 — Gerenciar perfis de acesso** | **Implementação parcial; DoD pendente** | [Issue #181](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/181) e [PR #185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185). Embora esteja ligado à Issue #181, o PR #185 não lista RF14 entre os requisitos rastreados; ele serve aqui como evidência parcial de gestão de papéis e proteção de telas. Não comprova o atendimento integral das rotas de API. A descrição também aponta telas provisórias de aprovação e reembolso, remapeamento de contas antigas e validação com a DUOC ainda pendentes. |
+| **RF14 — Gerenciar perfis de acesso** | **Implementação parcial; DoD pendente** | [Issue #181](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/181) e [PR #185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185). O PR apresenta evidências parciais de gestão de papéis e proteção de telas, mas não lista RF14 entre os requisitos rastreados nem comprova o atendimento integral das rotas de API. A descrição também aponta telas provisórias de aprovação e reembolso, remapeamento de contas antigas e validação com a DUOC ainda pendentes. |
 | **RF24 — Renovação periódica de senhas (Pós-MVP)** | **Implementação parcial; DoD pendente** | [PR #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) registra expiração em 90 dias, troca obrigatória e revogação de sessões. Os testes apresentados não comprovam a restrição de reutilização das últimas cinco senhas. |
-| **RF25, RF26 e demais itens Pós-MVP (8 RFs)** | **DoD Não Iniciado** | Itens ainda fora do ciclo atual ou da Release 2 em andamento. |
-| **RNFs de Ciclos Futuros / Produção (`RNF05`, `RNF06`, `RNF08`–`RNF12`, `RNF15`–`RNF19`, `RNF01`)** | **DoD Não Iniciado** | Verificação condicionada à entrega do motor financeiro, auditoria e infraestrutura de produção (*Cutover*). |
+| **Demais RFs aguardando ciclo ou pós-MVP** | **DoD Não Iniciado** | Requisitos ainda fora do ciclo atual ou da Release 2 em andamento. RF14 e RF24 estão descritos separadamente acima por possuírem evidências parciais específicas. |
+| **RNFs funcionais de ciclos futuros (`RNF01`, `RNF05`, `RNF06`, `RNF08`–`RNF12`)** | **DoD Não Iniciado** | Verificação nos ciclos que implementarem as funcionalidades correspondentes. |
+| **RNF15 — auditoria transacional** | **Pendente** | Nos incrementos que incluírem mutações abrangidas, comprovar a gravação atômica do registro de auditoria e a métrica de latência definida no requisito. |
+| **RNF16 — retenção de auditoria** | **Pendente para operação** | Prever e comprovar a política que impede a exclusão dos registros antes do prazo definido, antes da entrada em operação. |
+| **RNF17 — backup e restauração** | **Pendente para Cutover** | Comprovar rotina diária de backup e testes de restauração quando a infraestrutura operacional estiver disponível. |
+| **RNF18 — disponibilidade mensal** | **Pendente para produção** | Comprovar a meta de 99,5% por monitoramento contínuo em ambiente produtivo. |
+| **RNF19 — acessibilidade das interfaces** | **Pendente de verificação por incremento** | Avaliar os critérios WCAG nas telas entregues em cada incremento; essa verificação não depende da entrada em produção. |
 
 ---
 
@@ -110,6 +118,209 @@ Para evitar qualquer ambiguidade, **nenhum requisito fora do Incremento 1 possui
 As evidências visuais (prints de interface, logs de testes e critérios marcados) anexadas nos Pull Requests mergeados na `develop` são coletadas automaticamente para `docs/assets/images/evidencias/pr-<numero>/` via GitHub Actions:
 
 <!-- AUTO-EVIDENCIAS-PR:START -->
+
+<!-- PR-225:START -->
+??? info "PR #225 — Feat/152 migration banco de dados (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#225](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/225) • **Issues:** #152 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-03`, `CAR-04`, `CAR-05`, `CAR-07`, `CAR-08`, `RF04`, `RF23`, `RF32`, `RF35`, `RNF06`, `RNF07`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 1 aceito(s), 7 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-225:END -->
+
+<!-- PR-223:START -->
+??? info "PR #223 — Implementa Trilha de Auditoria e ajustes quanto a conexão das apis e estrutura visual da aplicação (Szervinsk • 2026-11-29)"
+
+    - **Pull Request:** [#223](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223) • **Issues:** #212 • **Requisitos:** `CAR-07`, `CAR-08`, `RF14`, `RF15`, `RF16`, `RF24`, `RNF07`, `RNF19`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 4 aceito(s), 4 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/01-tela-de-trilha-de-auditoria.png" alt="Tela de Trilha de Auditoria">
+        <span class="req-evidence-media-caption">Tela de Trilha de Auditoria (<code>pr-223/01-tela-de-trilha-de-auditoria.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/02-filtros-e-exportacao-csv-json.png" alt="Filtros e exportação CSV/JSON">
+        <span class="req-evidence-media-caption">Filtros e exportação CSV/JSON (<code>pr-223/02-filtros-e-exportacao-csv-json.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/03-bloqueio-rbac-403.png" alt="Bloqueio RBAC 403">
+        <span class="req-evidence-media-caption">Bloqueio RBAC 403 (<code>pr-223/03-bloqueio-rbac-403.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/04-nova-organizacao-do-sidebar.png" alt="Nova organização do Sidebar">
+        <span class="req-evidence-media-caption">Nova organização do Sidebar (<code>pr-223/04-nova-organizacao-do-sidebar.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/05-testes-frontend-lint.png" alt="Testes frontend lint">
+        <span class="req-evidence-media-caption">Testes frontend lint (<code>pr-223/05-testes-frontend-lint.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/06-testes-backend-lint.png" alt="Testes backend lint">
+        <span class="req-evidence-media-caption">Testes backend lint (<code>pr-223/06-testes-backend-lint.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-223/07-suites-de-testes-da-trilha-de-auditoria-e-rbac.png" alt="Suítes de testes da Trilha de Auditoria e RBAC">
+        <span class="req-evidence-media-caption">Suítes de testes da Trilha de Auditoria e RBAC (<code>pr-223/07-suites-de-testes-da-trilha-de-auditoria-e-rbac.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-223:END -->
+
+<!-- PR-221:START -->
+??? info "PR #221 — Feat/210 adiantamentos operacionais (Gustavo2703 • 2026-11-29)"
+
+    - **Pull Request:** [#221](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/221) • **Issues:** #210 • **Requisitos:** `CAR-03`, `CAR-04`, `RF07`, `RF08`, `RF28`, `RF29`, `RNF06`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 8 aceito(s), 8 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/01-01-adiantamento-pendente-postgresql.png" alt="01-adiantamento-pendente-postgresql">
+        <span class="req-evidence-media-caption">01-adiantamento-pendente-postgresql (<code>pr-221/01-01-adiantamento-pendente-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/02-02-gestao-adiantamentos.png" alt="02-gestao-adiantamentos">
+        <span class="req-evidence-media-caption">02-gestao-adiantamentos (<code>pr-221/02-02-gestao-adiantamentos.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/03-03-deliberacoes-postgresql.png" alt="03-deliberacoes-postgresql">
+        <span class="req-evidence-media-caption">03-deliberacoes-postgresql (<code>pr-221/03-03-deliberacoes-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/04-04-leitura-notificacoes-adiantamentos-postgresql.png" alt="04-leitura-notificacoes-adiantamentos-postgresql">
+        <span class="req-evidence-media-caption">04-leitura-notificacoes-adiantamentos-postgresql (<code>pr-221/04-04-leitura-notificacoes-adiantamentos-postgresql.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/05-05-notificacao-reembolso-nao-lida.png" alt="05-notificacao-reembolso-nao-lida">
+        <span class="req-evidence-media-caption">05-notificacao-reembolso-nao-lida (<code>pr-221/05-05-notificacao-reembolso-nao-lida.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/06-06-notificacao-reembolso-lida.png" alt="06-notificacao-reembolso-lida">
+        <span class="req-evidence-media-caption">06-notificacao-reembolso-lida (<code>pr-221/06-06-notificacao-reembolso-lida.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-221/07-07-leitura-notificacoes-reembolsos-postgresql.png" alt="07-leitura-notificacoes-reembolsos-postgresql">
+        <span class="req-evidence-media-caption">07-leitura-notificacoes-reembolsos-postgresql (<code>pr-221/07-07-leitura-notificacoes-reembolsos-postgresql.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-221:END -->
+
+<!-- PR-216:START -->
+??? info "PR #216 — Docs/193 reconciliacao rastreabilidade (Gustavo2703 • 2026-11-29)"
+
+    - **Pull Request:** [#216](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/216) • **Issues:** #181, #193 • **Requisitos:** `CAR-07`, `RF14`, `RF18`, `RF25`, `RNF01`, `RNF03`, `RNF07`, `RNF13`, `RNF14`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 3 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/01-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/01-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/02-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/02-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/03-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/03-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/04-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/04-image.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-216/05-image.png" alt="image">
+        <span class="req-evidence-media-caption">image (<code>pr-216/05-image.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-216:END -->
+
+<!-- PR-207:START -->
+??? info "PR #207 — docs: revisar evidências e status dos RNFs (#195) (Matheus-S-Camargo • 2026-11-29)"
+
+    - **Pull Request:** [#207](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/207) • **Issues:** #195 • **Requisitos:** `CAR-01`, `CAR-02`, `CAR-07`, `RNF02`, `RNF03`, `RNF04`, `RNF15`, `RNF16`, `RNF17`, `RNF18`, `RNF19`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 5 aceito(s), 3 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-207/01-screenshot-40.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-207/01-screenshot-40.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-207:END -->
+
+<!-- PR-214:START -->
+??? info "PR #214 — alinha ambiguidades mvp (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#214](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/214) • **Issues:** #126, #190 • **Requisitos:** `CAR-02`, `CAR-03`, `CAR-05`, `CAR-06`, `RF05`, `RF06`, `RF09`, `RF20`, `RF21`, `RF33`, `RF34`, `RF35`, `RF37`, `RF40`, `RNF08`
+    - **CI / Verificações:** 1/3 check(s) aprovado(s) • **Critérios marcados:** 7 aceito(s), 0 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-214/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-214/02-evidencia-02.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-214/03-evidencia-03.png" alt="Evidência 03">
+        <span class="req-evidence-media-caption">Evidência 03 (<code>pr-214/03-evidencia-03.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-214:END -->
+
+<!-- PR-215:START -->
+??? info "PR #215 — Docs/ordem execucao dependencias (Pnery2004 • 2026-11-29)"
+
+    - **Pull Request:** [#215](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/215) • **Issues:** #201 • **Requisitos:** `CAR-02`, `CAR-03`, `CAR-04`, `CAR-05`, `CAR-06`, `RF04`, `RF05`, `RF06`, `RF09`, `RF22`, `RF25`, `RF26`, `RF27`, `RF32`, `RF33`, `RF34`, `RF39`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 7 aceito(s), 0 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-215/01-evidencia-01.png" alt="Evidência 01">
+        <span class="req-evidence-media-caption">Evidência 01 (<code>pr-215/01-evidencia-01.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-215/02-evidencia-02.png" alt="Evidência 02">
+        <span class="req-evidence-media-caption">Evidência 02 (<code>pr-215/02-evidencia-02.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-215:END -->
+
+<!-- PR-220:START -->
+??? info "PR #220 — Feat/rateio por contrato e custos (gih7915 • 2026-11-29)"
+
+    - **Pull Request:** [#220](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/220) • **Issues:** #211 • **Requisitos:** `CAR-05`, `CAR-06`, `RF09`, `RF10`, `RF11`, `RF33`, `RF37`, `RF38`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 3 aceito(s), 5 pendente(s)
+
+    <div class="req-evidence-media-grid">
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/01-evidencia-testes-backend.png" alt="evidencia-testes-backend">
+        <span class="req-evidence-media-caption">evidencia-testes-backend (<code>pr-220/01-evidencia-testes-backend.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/02-evidencia-testes-frontend.png" alt="evidencia-testes-frontend">
+        <span class="req-evidence-media-caption">evidencia-testes-frontend (<code>pr-220/02-evidencia-testes-frontend.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/03-evidencia-dashboard.png" alt="evidencia-dashboard">
+        <span class="req-evidence-media-caption">evidencia-dashboard (<code>pr-220/03-evidencia-dashboard.png</code>)</span>
+      </div>
+      <div class="req-evidence-media-card">
+        <img src="../../assets/images/evidencias/pr-220/04-evidencia-contratos-rateio.png" alt="evidencia-contratos-rateio">
+        <span class="req-evidence-media-caption">evidencia-contratos-rateio (<code>pr-220/04-evidencia-contratos-rateio.png</code>)</span>
+      </div>
+    </div>
+
+<!-- PR-220:END -->
 
 <!-- PR-189:START -->
 ??? info "PR #189 — Feat/184 prestacao contas reembolsos (Gustavo2703 • 2026-11-21)"
@@ -246,3 +457,4 @@ As evidências visuais (prints de interface, logs de testes e critérios marcado
 | :---: | :---: | :--- | :--- | :--- |
 | `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |
 | `1.0` | 17/11/2026 | Desmembramento do DoD em documento próprio com evidências visuais em blocos expansíveis (largura total) e status explícito dos demais incrementos. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `1.1` | 24/11/2026 | Revisão dos registros do DoD para distinguir RNFs verificados, parcialmente verificados e pendentes no Incremento 1. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |

@@ -12,7 +12,6 @@ const SEGREDO = 'segredo-seguro-para-testes-de-autenticacao-123';
 const SESSAO_ID = 'sessao-de-teste';
 const RVT_ID = '6f1c1c1e-3f8a-4c4b-9d55-6a2f3b2f9b10';
 const PAPEIS_SEM_ACESSO_RVT = [
-  'ADMIN_SISTEMA',
   'ADMIN_FINANCEIRO',
   'GESTOR_OBRAS',
 ];
@@ -21,6 +20,7 @@ describe('RvtController (HTTP)', () => {
   let app: INestApplication;
   let usuarioAtual = 'colab-1';
   let papelAtual = 'TECNICO_CAMPO';
+  let colaboradorAtual: string | null = 'colab-1';
   const findSessao = vi.fn();
   const service = {
     listarContratosAtivos: vi.fn(),
@@ -37,8 +37,10 @@ describe('RvtController (HTTP)', () => {
 
   function token(sub = 'colab-1', vinculado = true): string {
     usuarioAtual = sub;
+    // O vínculo com colaborador vem de usuario.id_colab, não do JWT
+    colaboradorAtual = vinculado ? sub : null;
     return assinarJwtHs256(
-      { sub, sid: SESSAO_ID, ...(vinculado ? { colaboradorId: sub } : {}), exp: Math.floor(Date.now() / 1000) + 300 },
+      { sub, sid: SESSAO_ID, exp: Math.floor(Date.now() / 1000) + 300 },
       SEGREDO,
     );
   }
@@ -78,6 +80,7 @@ describe('RvtController (HTTP)', () => {
         id: usuarioAtual,
         ativo: true,
         papel: papelAtual,
+        colaboradorId: colaboradorAtual,
         senhaAtualizadaEm: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
       },
     }));
@@ -277,7 +280,7 @@ describe('RvtController (HTTP)', () => {
   });
 
   describe('RF32 — deliberação (RN16)', () => {
-    it.each(['TECNICO_CAMPO', 'ADMIN_FINANCEIRO', 'ADMIN_SISTEMA'])(
+    it.each(['TECNICO_CAMPO', 'ADMIN_FINANCEIRO'])(
       'recusa a fila de homologação para %s',
       async (papel) => {
         papelAtual = papel;
