@@ -1,5 +1,5 @@
 import { AuthApi } from './auth.service'
-import type { StatusReembolso } from '../types/reembolso-api'
+import type { ContratoReembolso, StatusReembolso } from '../types/reembolso-api'
 
 export interface Adiantamento {
   id: string
@@ -28,6 +28,7 @@ function post(dados: object): RequestInit {
   return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) }
 }
 export const AdiantamentosApi = {
+  contratosElegiveis: () => enviar<ContratoReembolso[]>('/api/adiantamentos/contratos-elegiveis'),
   meus: () => enviar<Adiantamento[]>('/api/adiantamentos/meus'),
   administrativos: () => enviar<PainelAdiantamentos>('/api/adiantamentos'),
   criar: (dados: { contratoId: string; justificativa: string; valorCentavos: number }) => enviar<Adiantamento>('/api/adiantamentos', post(dados)),

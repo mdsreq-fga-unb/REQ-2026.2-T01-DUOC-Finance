@@ -21,6 +21,12 @@ export class AdiantamentosController {
     return this.service.criar(usuario.usuarioId, dto);
   }
 
+  @Get('contratos-elegiveis')
+  @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
+  listarContratosElegiveis(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string }) {
+    return this.service.listarContratosElegiveis(usuario.usuarioId);
+  }
+
   @Get('meus')
   @Roles(Role.ADMIN_SISTEMA, Role.TECNICO_CAMPO)
   listarMeus(@UsuarioDaSessao() usuario: UsuarioAutenticado & { usuarioId: string }) {

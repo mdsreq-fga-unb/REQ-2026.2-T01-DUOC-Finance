@@ -3,7 +3,6 @@ import type { FormEvent } from 'react'
 import Button from '../ui/Button'
 import { AdiantamentosApi } from '../../services/adiantamentos.service'
 import type { Adiantamento, TotalAdiantamentos } from '../../services/adiantamentos.service'
-import { ReembolsosApi } from '../../services/reembolsos.service'
 import type { ContratoReembolso } from '../../types/reembolso-api'
 import { valorEmCentavos } from '../../utils/adiantamentos'
 
@@ -31,7 +30,7 @@ export default function PainelAdiantamentos({ administrativo = false, onTotais }
     let ativo = true
     const consulta = administrativo
       ? AdiantamentosApi.administrativos().then(d => { if (ativo) { setRegistros(d.registros); onTotais?.(d.totais) } })
-      : Promise.all([AdiantamentosApi.meus(), ReembolsosApi.listarContratosAtivos()]).then(([itens, obras]) => { if (ativo) { setRegistros(itens); setContratos(obras) } })
+      : Promise.all([AdiantamentosApi.meus(), AdiantamentosApi.contratosElegiveis()]).then(([itens, obras]) => { if (ativo) { setRegistros(itens); setContratos(obras) } })
     void consulta.catch(e => { if (ativo) { setErro(e instanceof Error ? e.message : 'Falha ao consultar adiantamentos.'); onTotais?.(null) } })
       .finally(() => { if (ativo) setCarregando(false) })
     return () => { ativo = false }
@@ -72,7 +71,8 @@ export default function PainelAdiantamentos({ administrativo = false, onTotais }
         <label className="text-sm">Valor (R$)<input className={campo} required inputMode="decimal" placeholder="0,00" value={valor} onChange={e => setValor(e.target.value)} /></label>
       </div>
       <label className="block text-sm">Justificativa<textarea className={campo} rows={3} required minLength={10} maxLength={2000} value={justificativa} onChange={e => setJustificativa(e.target.value)} /></label>
-      <Button type="submit" disabled={ocupado || carregando}>Solicitar adiantamento</Button>
+      {!carregando && !erro && contratos.length === 0 && <p className="text-sm text-muted">Nenhum contrato ativo com alocação para sua conta. Solicite a regularização do vínculo à administração.</p>}
+      <Button type="submit" disabled={ocupado || carregando || !contratoId || !contratos.some(c => c.id === contratoId)}>Solicitar adiantamento</Button>
     </form>}
     {carregando ? <p className="text-sm text-muted">Carregando adiantamentos...</p> : registros.length === 0 ? <p className="text-sm text-muted">Nenhum adiantamento registrado.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[620px] text-left text-sm"><thead className="bg-surface-subtle"><tr><th className="p-3">Código / contrato</th>{administrativo && <th className="p-3">Solicitante</th>}<th className="p-3">Valor</th><th className="p-3">Status / parecer</th>{administrativo && <th className="p-3">Ações</th>}</tr></thead><tbody>{registros.map(item => <tr className="border-t border-border" key={item.id}>
       <td className="p-3"><strong>{item.codigo}</strong><p>{item.contrato.nome}</p><p className="text-xs text-muted whitespace-pre-wrap break-words">{item.justificativa}</p></td>

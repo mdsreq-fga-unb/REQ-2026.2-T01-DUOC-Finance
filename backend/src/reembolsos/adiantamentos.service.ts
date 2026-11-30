@@ -1,7 +1,7 @@
-import { ConflictException, Injectable, NotFoundException, Optional, ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { AuditoriaService } from '../auditoria/auditoria.service.js';
-import { Prisma, StatusAdiantamento, StatusContratoObra } from '../generated/prisma/client.js';
+import { Prisma, StatusAdiantamento, StatusColaborador, StatusContratoObra } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CriarAdiantamentoDto } from './dto/criar-adiantamento.dto.js';
 import type { DeliberarReembolsoDto } from './dto/deliberar-reembolso.dto.js';
@@ -13,6 +13,16 @@ const SELECT = {
   contrato: { select: { id: true, codigo: true, nome: true } },
 } satisfies Prisma.SolicitacaoAdiantamentoSelect;
 
+// RN26: vínculo persistido entre a conta ativa, o colaborador ativo e a obra.
+function filtroAlocacao(usuarioId: string): Prisma.ObraColaboradorWhereInput {
+  return {
+    colaborador: {
+      status: StatusColaborador.ATIVO,
+      usuario: { is: { id: usuarioId, ativo: true } },
+    },
+  };
+}
+
 @Injectable()
 export class AdiantamentosService {
   constructor(
@@ -20,17 +30,19 @@ export class AdiantamentosService {
     @Optional() private readonly auditoria?: AuditoriaService,
   ) {}
 
-  // RF28: o titular vem exclusivamente da sessão. RN26 ainda depende do cadastro de alocação.
+  // RF28/RN26: o titular vem da sessão e a alocação é verificada no banco.
   async criar(usuarioId: string, dto: CriarAdiantamentoDto) {
     return this.prisma.$transaction(async (tx) => {
       const contrato = await tx.contratoObra.findUnique({ where: { id: dto.contratoId }, select: { status: true } });
       if (!contrato || contrato.status !== StatusContratoObra.ATIVO) {
         throw new UnprocessableEntityException('Selecione um contrato de obra ativo.');
       }
-      // TODO(#208/#211): substituir o modo de teste por consulta de alocação real (RN26).
-      // Sem a fonte de alocação, não autorizar criação fora de desenvolvimento explicitamente habilitado.
-      if (process.env.NODE_ENV !== 'development' || process.env.ADIANTAMENTOS_TESTE_LOCAL !== 'true') {
-        throw new ServiceUnavailableException('Validação de alocação do colaborador ainda indisponível.');
+      const alocacao = await tx.obraColaborador.findFirst({
+        where: { obraId: dto.contratoId, ...filtroAlocacao(usuarioId) },
+        select: { obraId: true },
+      });
+      if (!alocacao) {
+        throw new UnprocessableEntityException('Você precisa estar alocado neste contrato de obra como colaborador ativo (RN26).');
       }
       return tx.solicitacaoAdiantamento.create({
         data: { codigo: `ADI-${randomUUID().replaceAll('-', '').slice(0, 24).toUpperCase()}`,
@@ -39,6 +51,17 @@ export class AdiantamentosService {
         select: SELECT,
       });
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  }
+
+  listarContratosElegiveis(usuarioId: string) {
+    return this.prisma.contratoObra.findMany({
+      where: {
+        status: StatusContratoObra.ATIVO,
+        colaboradores: { some: filtroAlocacao(usuarioId) },
+      },
+      select: { id: true, codigo: true, nome: true },
+      orderBy: { nome: 'asc' },
+    });
   }
 
   listarMeus(usuarioId: string) {
