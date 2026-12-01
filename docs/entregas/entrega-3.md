@@ -101,7 +101,7 @@ A gravação oficial do Ponto de Controle 3 (realizada em **16/11/2026**) aprese
 </div>
 
 > Caso o player incorporado acima apresente restrições de rede ou dispositivo, utilize o acesso direto:
-> **[Assistir à Apresentação da Entrega 3 no YouTube (Link Direto: youtu.be/U_35Or_Tm7M)](https://youtu.be/U_35Or_Tm7M?si=qBFOgzxUXoIFzxFE)**
+> **[Assistir à Apresentação da Entrega 3 no YouTube](https://youtu.be/U_35Or_Tm7M?si=qBFOgzxUXoIFzxFE)**
 
 
 ### Distribuição dos Temas por Integrante
@@ -119,7 +119,7 @@ A gravação oficial do Ponto de Controle 3 (realizada em **16/11/2026**) aprese
 
 A [verificação dos requisitos por avaliação em pares](../requisitos/feedback.md) registra os achados, as deliberações e as alterações decorrentes. A [verificação técnica do Incremento 1](../mvp/dod.md#incremento-1) concentra as evidências de execução, a inspeção por PR e os testes associados aos critérios de aceitação. A aprovação das suítes não comprova, isoladamente, o atendimento integral dos requisitos.
 
-A [validação do protótipo](../governanca/atas/reuniao-06.md) no Figma não equivale à homologação do sistema integrado, ainda pendente no fechamento do PC3. A [sessão de homologação realizada em 22/11/2026](../mvp/dod.md#homologacao-incrementos-1-e-2) está registrada no DoD como evento posterior à entrega, com seus resultados e limitações.
+A [validação do protótipo](../governanca/atas/reuniao-06.md) no Figma não equivale à homologação do sistema integrado, ainda pendente no fechamento do PC3. A [correspondência entre o protótipo e os incrementos implementados](../governanca/atas/reuniao-06.md#correspondencia-com-o-incremento-1-e-divergencias-prototipo-frontend) está detalhada na Ata 06, e a [sessão de homologação realizada em 22/11/2026](../mvp/dod.md#homologacao-incrementos-1-e-2) está registrada no DoD como evento posterior à entrega, com seus resultados e limitações.
 
 As capturas de tela do sistema e os resultados das suítes de testes estão disponíveis nas [Evidências Visuais do Incremento 1](../mvp/dod.md#evidencias-visuais-comprobatorias-dod-incremento-1).
 

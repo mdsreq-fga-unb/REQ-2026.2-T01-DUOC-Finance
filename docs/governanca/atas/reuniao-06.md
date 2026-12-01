@@ -39,18 +39,17 @@ Os requisitos citados estão especificados no [Capítulo 8 — Especificação d
 
 A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no Figma. Ela não comprova a validação do frontend navegável, a execução de testes do software ou a homologação do incremento (UAT). A validação do frontend e a ciência formal da cliente sobre esta ata permanecem como ações pendentes; a UAT deve ser registrada separadamente.
 
-### Comparação posterior com o frontend navegável
+<a id="correspondencia-com-o-incremento-1-e-divergencias-prototipo-frontend"></a>
+### 3.1. Correspondência com os Incrementos e Divergências Protótipo × Frontend
 
-Em 30/11/2026, foi feita uma inspeção visual do app local com o perfil `ADMIN_FINANCEIRO` e dados demonstrativos. Ela não foi uma validação com a cliente.
+Para atender à rastreabilidade entre representação e código ([Issue #196](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/196)), a tabela abaixo distingue o que pertence ao **Incremento 1** do que foi implementado nos **Incrementos 2 e 3**, registrando as diferenças entre o Figma (02/10) e o frontend React:
 
-| Área apresentada no Figma | O que foi observado no frontend local | Situação |
-| :--- | :--- | :--- |
-| **Colaboradores** | A tela local mostra remuneração e filtro por regime; o protótipo mostra data de admissão e outra organização dos indicadores. | Diferenças visuais observadas; motivo não registrado. |
-| **Visão Geral** | O protótipo destaca RVTs pendentes, reembolsos e líquido da quinzena. A tela local mostra colaboradores, pendências, obras e custos por contrato. | Diferenças de indicadores observadas; motivo não registrado. |
-| **Análise de Custos** | O protótipo apresenta orçamento, saldo, alertas e filtros por centro de custo. No app local foi encontrado um resumo de custos por contrato na Visão Geral, mas não uma tela equivalente de indicadores. | Equivalência não confirmada no perfil acessado. |
-| **Perfis e Permissões** | O protótipo mostra uma matriz de acesso para `ADMIN_SISTEMA`. A tela local acessada, como `ADMIN_FINANCEIRO`, mostra dados do próprio perfil e segurança da conta. | São telas de funções e perfis diferentes; a gestão de permissões não foi verificada no app. |
-
-Essas observações não alteram a decisão D1, que registra somente a aprovação do protótipo no Figma. Os registros consultados não explicam o motivo das diferenças nem comprovam a validação do frontend pela cliente. As diferenças que possam afetar a compreensão dos indicadores, custos ou permissões devem ser apresentadas à cliente para apreciação.
+| Fluxo / Tela | Incremento no RAD | Diferenças entre Protótipo Figma e Frontend Implementado | Decisão Vigente e Encaminhamento |
+| :--- | :---: | :--- | :--- |
+| **Colaboradores** (`RF01`–`RF03`) | **Incr. 1** | Campos e validações mantidos; na entrega do Incr. 1/PC3 operava em `localStorage` (sem `/api/colaboradores` no PostgreSQL). | Decisão vigente: manter interface aprovada e concluir persistência remota no backlog técnico (`#208`). |
+| **Perfis e Permissões** (`RF14`) | **Incr. 1 / Incr. 2** | No frontend, os 4 papéis canônicos foram consolidados (`ADMIN_SISTEMA`, `ADMIN_FINANCEIRO`, `GESTOR_OBRAS`, `TECNICO_CAMPO`) e a tela de **Gestão de Acessos** foi integrada à central **Configurações e Perfil** (`/configuracoes`). | Aprovado na implementação RBAC (`PR #185`); validação de UX com a cliente na sessão UAT. |
+| **Visão Geral e Análise de Custos** (`RF10`, `RF11`) | **Incr. 3** | O dashboard inicial teve cartões estáticos no Incr. 1 e passou a consumir indicadores reais e rateio por contrato no Incr. 3 (`PR #220`). | Validado tecnicamente em `PR #220`; submeter visão consolidada à aprovação da cliente no UAT. |
+| **RVT, Reembolsos, Fechamento e Auditoria** | **Incr. 2 / Incr. 3** | Inclusão de criação via modal nas listagens (`Meus Apontamentos` e `Meus Reembolsos`), notificações financeiras (`PR #221`) e **Trilha de Auditoria (`CAR-08`)** (`PR #223`). | Fluxos incorporados sem alteração de regra de negócio; apresentar na homologação final (UAT). |
 
 ---
 

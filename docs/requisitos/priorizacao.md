@@ -541,7 +541,7 @@ O Índice de Prioridade (`IP = VB / EC`) define **o que entra no MVP** e serve d
 
 ### Sequência por incremento
 
-A tabela reflete o status de execução registrado em cada card do [Catálogo Integrado de Requisitos](index.md). O planejamento semanal está em [Cronograma — Detalhamento de Ciclos & Semanas](../metodologia/cronograma.md#ciclo-1).
+A tabela reflete o status de execução registrado em cada card do [Catálogo Integrado de Requisitos](index.md). O planejamento semanal está em [Cronograma — Detalhamento de Ciclos & Semanas](../metodologia/detalhamento-ciclos.md#ciclo-1).
 
 | Incremento | Trecho da jornada entregue | RFs e status no catálogo | Pré-requisitos que precisam estar prontos |
 | :---: | :--- | :--- | :--- |
