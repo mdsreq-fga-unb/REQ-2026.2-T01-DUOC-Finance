@@ -48,7 +48,7 @@ export default function ConfiguracoesPage({ abaInicial = 'perfil' }: { abaInicia
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-bold text-dark">Configurações e Perfil</h1>
           <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-            Conta · CAR-07
+            Conta e Preferências
           </span>
         </div>
         <p className="mt-1 text-xs text-muted leading-relaxed">
@@ -85,7 +85,7 @@ export default function ConfiguracoesPage({ abaInicial = 'perfil' }: { abaInicia
             }`}
           >
             <ShieldCheck className="h-4 w-4" />
-            Gestão de Acessos (RF14)
+            Gestão de Acessos
           </button>
         )}
       </div>
@@ -121,7 +121,7 @@ export default function ConfiguracoesPage({ abaInicial = 'perfil' }: { abaInicia
               <h2 className="text-base font-bold text-dark">Segurança da conta</h2>
             </div>
             <p className="text-sm text-muted">
-              A renovação de senha encerra todas as sessões ativas para proteger sua conta corporativa (RF24).
+              A renovação de senha encerra todas as sessões ativas para proteger sua conta corporativa.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button

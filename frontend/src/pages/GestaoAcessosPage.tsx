@@ -126,7 +126,7 @@ export default function GestaoAcessosPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary">Segurança · RF14</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">Segurança e Acessos</p>
           <h1 className="mt-1 text-2xl font-bold text-dark">Gestão de acessos</h1>
           <p className="mt-1 text-sm text-muted">Gerencie os quatro papéis e o status das contas do sistema.</p>
         </div>

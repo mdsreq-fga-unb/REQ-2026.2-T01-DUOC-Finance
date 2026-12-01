@@ -1,8 +1,13 @@
+import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { PERMISSOES, possuiPapel } from '../auth/permissoes'
 import Button from '../components/ui/Button'
 import { useEffect, useState } from 'react'
 import { ContratosApi, type Indicadores, type StatusContrato } from '../services/contratos.service'
+import { RvtService } from '../services/rvt.service'
+import type { Rvt } from '../types/rvt'
+import { ReembolsosApi } from '../services/reembolsos.service'
+import type { ReembolsoApi } from '../types/reembolso-api'
 
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
@@ -10,6 +15,8 @@ export default function DashboardPage() {
   const { usuario } = useAuth()
   const podeVerIndicadores = possuiPapel(usuario?.papel, PERMISSOES.contratos)
   const [indicadores, setIndicadores] = useState<Indicadores | null>(null)
+  const [meusRvts, setMeusRvts] = useState<Rvt[]>([])
+  const [meusReembolsos, setMeusReembolsos] = useState<ReembolsoApi[]>([])
   const [erro, setErro] = useState('')
   const [inicio, setInicio] = useState('')
   const [fim, setFim] = useState('')
@@ -17,13 +24,21 @@ export default function DashboardPage() {
   const [carregando, setCarregando] = useState(false)
 
   useEffect(() => {
-    if (!podeVerIndicadores) return
     let ativo = true
-    ContratosApi.indicadores()
-      .then((dados) => { if (ativo) setIndicadores(dados) })
-      .catch((falha) => { if (ativo) setErro(falha instanceof Error ? falha.message : 'Não foi possível carregar os indicadores.') })
+    if (podeVerIndicadores) {
+      ContratosApi.indicadores()
+        .then((dados) => { if (ativo) setIndicadores(dados) })
+        .catch((falha) => { if (ativo) setErro(falha instanceof Error ? falha.message : 'Não foi possível carregar os indicadores.') })
+    } else if (usuario) {
+      Promise.allSettled([RvtService.listarMeusApontamentos(), ReembolsosApi.meus()])
+        .then(([rvtsRes, reembRes]) => {
+          if (!ativo) return
+          if (rvtsRes.status === 'fulfilled') setMeusRvts(rvtsRes.value)
+          if (reembRes.status === 'fulfilled') setMeusReembolsos(reembRes.value)
+        })
+    }
     return () => { ativo = false }
-  }, [podeVerIndicadores])
+  }, [podeVerIndicadores, usuario])
 
   async function filtrarIndicadores(novoInicio = inicio, novoFim = fim, novoStatus = statusFiltro) {
     setCarregando(true)
@@ -53,9 +68,93 @@ export default function DashboardPage() {
           </span>
         </div>
         <p className="text-xs text-muted mt-1 leading-relaxed">
-          Indicadores reais de contratos, colaboradores ativos, pendências e apropriação de custos.
+          {podeVerIndicadores
+            ? 'Indicadores reais de contratos, colaboradores ativos, pendências e apropriação de custos.'
+            : 'Resumo operacional dos seus apontamentos de campo, reembolsos e acessos autorizados.'}
         </p>
       </header>
+
+      {!podeVerIndicadores && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
+              <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+                Meus Apontamentos (RVT)
+              </span>
+              <p className="text-3xl font-bold text-primary mt-2">{meusRvts.length}</p>
+              <p className="text-xs text-muted mt-1">
+                {meusRvts.filter((r) => r.status === 'PENDENTE').length} pendente(s) de deliberação
+              </p>
+            </div>
+            <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
+              <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+                Meus Reembolsos
+              </span>
+              <p className="text-3xl font-bold text-gold mt-2">{meusReembolsos.length}</p>
+              <p className="text-xs text-muted mt-1">
+                {meusReembolsos.filter((r) => r.status === 'PENDENTE').length} em análise financeira
+              </p>
+            </div>
+            <div className="bg-surface border border-border p-5 rounded-xl shadow-xs">
+              <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+                Perfil de Acesso
+              </span>
+              <p className="text-lg font-bold text-dark mt-2">Técnico de Campo</p>
+              <p className="text-xs text-muted mt-1">Alçada restrita aos seus lançamentos</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section className="rounded-xl border border-border bg-surface p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold text-dark">Últimos Apontamentos RVT</h2>
+                <Link to="/rvt/historico" className="text-xs font-semibold text-primary hover:underline">
+                  Ver todos →
+                </Link>
+              </div>
+              {meusRvts.length === 0 ? (
+                <p className="text-xs text-muted py-4">Nenhum apontamento registrado até o momento.</p>
+              ) : (
+                <ul className="divide-y divide-border text-sm">
+                  {meusRvts.slice(0, 4).map((rvt) => (
+                    <li key={rvt.id} className="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-medium text-dark">{rvt.contrato?.codigo ?? 'Contrato'} — {rvt.horasTrabalhadas}h</p>
+                        <p className="text-xs text-muted">{new Date(rvt.dataJornada).toLocaleDateString('pt-BR')}</p>
+                      </div>
+                      <span className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-xs font-semibold text-dark">{rvt.status}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className="rounded-xl border border-border bg-surface p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold text-dark">Últimos Reembolsos</h2>
+                <Link to="/reembolsos" className="text-xs font-semibold text-primary hover:underline">
+                  Ver todos →
+                </Link>
+              </div>
+              {meusReembolsos.length === 0 ? (
+                <p className="text-xs text-muted py-4">Nenhuma solicitação de reembolso registrada.</p>
+              ) : (
+                <ul className="divide-y divide-border text-sm">
+                  {meusReembolsos.slice(0, 4).map((item) => (
+                    <li key={item.id} className="py-2.5 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-medium text-dark">{item.categoria} — {moeda.format(item.valorCentavos / 100)}</p>
+                        <p className="text-xs text-muted">{new Date(item.dataDespesa).toLocaleDateString('pt-BR')}</p>
+                      </div>
+                      <span className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-xs font-semibold text-dark">{item.status}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+        </div>
+      )}
 
       {podeVerIndicadores && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

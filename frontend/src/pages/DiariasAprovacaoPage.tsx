@@ -77,7 +77,7 @@ export default function DiariasAprovacaoPage() {
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-bold text-dark">Aprovação de Diárias</h1>
           <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-            RF27 · CAR-03
+            Diárias & Presença
           </span>
         </div>
         <p className="text-xs text-muted mt-1 leading-relaxed">
@@ -236,7 +236,7 @@ function AbaPresenca({ irParaCargos }: { irParaCargos: () => void }) {
           <Lock className="w-5 h-5 text-dark shrink-0 mt-0.5" />
           <p className="text-dark">
             Quinzena homologada no fechamento <strong>{fila.fechamento?.codigo}</strong>. As presenças estão travadas;
-            para corrigir, estorne o lote em <Link to="/fechamento" className="text-primary font-semibold underline">Fechamento</Link> (RF21).
+            para corrigir, estorne o lote em <Link to="/fechamento" className="text-primary font-semibold underline">Fechamento</Link>.
           </p>
         </div>
       )}
@@ -249,8 +249,8 @@ function AbaPresenca({ irParaCargos }: { irParaCargos: () => void }) {
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex items-start gap-3 text-sm text-amber-800">
           <Hourglass className="w-5 h-5 shrink-0 mt-0.5" />
           <p>
-            {fila.pendencias.rvtsAguardandoGestor} apontamento(s) desta quinzena ainda aguardam homologação do Gestor de Obras (RF32).
-            Só contam na presença depois de homologados (RN05) e bloqueiam o fechamento até lá.
+            {fila.pendencias.rvtsAguardandoGestor} apontamento(s) desta quinzena ainda aguardam homologação do Gestor de Obras.
+            Só contam na presença depois de homologados e bloqueiam o fechamento até lá.
           </p>
         </div>
       )}
@@ -397,7 +397,7 @@ function AbaPresenca({ irParaCargos }: { irParaCargos: () => void }) {
       {corrigindo && (
         <ModalJustificativa
           titulo={`Corrigir presença de ${corrigindo.colaborador.nome}`}
-          descricao={`Os RVTs sugerem ${corrigindo.colaborador.presencaSugerida} dia(s); a presença passará a ${corrigindo.dias} dia(s). A justificativa vai para a trilha de auditoria (RN17).`}
+          descricao={`Os RVTs sugerem ${corrigindo.colaborador.presencaSugerida} dia(s); a presença passará a ${corrigindo.dias} dia(s). A justificativa vai para a trilha de auditoria.`}
           rotuloConfirmar="Confirmar correção"
           placeholder="Ex.: No sábado 07/11 houve só entrega de material, sem jornada."
           ajuda="Obrigatória, mínimo de 15 caracteres."

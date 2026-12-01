@@ -132,7 +132,7 @@ export default function FechamentoPage() {
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold text-dark">Fechamento Financeiro</h1>
             <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-              RF05 · RF06 · RF21 · CAR-03
+              Fechamento Financeiro
             </span>
           </div>
           <p className="text-xs text-muted mt-1 leading-relaxed">
@@ -229,7 +229,7 @@ export default function FechamentoPage() {
               <div className="rounded-lg bg-surface-subtle border border-border p-3 flex items-start gap-2 text-xs text-dark">
                 <Lock className="w-4 h-4 shrink-0 mt-0.5" />
                 Período travado: RVTs, presenças, comissões e reembolsos de {formatarDataIso(lote.periodoInicio)} a {formatarDataIso(lote.periodoFim)} não
-                podem ser criados nem alterados. O estorno (RF21) reabre a quinzena e preserva este lote no histórico.
+                podem ser criados nem alterados. O estorno reabre a quinzena e preserva este lote no histórico.
               </div>
             )}
             {lote?.status === 'PREVIA' && motivoBloqueioHomologacao && (
@@ -247,7 +247,7 @@ export default function FechamentoPage() {
               </h2>
               <ul className="text-sm text-amber-800 space-y-1 list-disc pl-5">
                 {painel.pendencias.rvtsAguardandoGestor > 0 && (
-                  <li>{painel.pendencias.rvtsAguardandoGestor} apontamento(s) aguardando homologação do Gestor de Obras (RF32).</li>
+                  <li>{painel.pendencias.rvtsAguardandoGestor} apontamento(s) aguardando homologação do Gestor de Obras.</li>
                 )}
                 {painel.pendencias.presencasSemConfirmacao > 0 && (
                   <li>
@@ -288,7 +288,7 @@ export default function FechamentoPage() {
               <FileSearch className="w-8 h-8 text-muted mx-auto" />
               <p className="text-sm font-semibold text-dark">Gere a prévia para conferir os valores da quinzena</p>
               <p className="text-xs text-muted">
-                Entram as diárias pela presença confirmada e pelos valores do cargo, as comissões lançadas e os reembolsos aprovados com comprovante (RN08).
+                Entram as diárias pela presença confirmada e pelos valores do cargo, as comissões lançadas e os reembolsos aprovados com comprovante.
               </p>
             </section>
           )}
@@ -314,12 +314,12 @@ export default function FechamentoPage() {
           descricao={
             <>
               O lote de {formatarCentavos(lote.totais.geralCentavos)} ficará preservado como <strong>estornado</strong> e a quinzena será reaberta
-              para correções. Depois, gere nova prévia e homologue novamente (RF21).
+              para correções. Depois, gere nova prévia e homologue novamente.
             </>
           }
           rotuloConfirmar="Confirmar estorno"
           placeholder="Ex.: Presença do Carlinhos confirmada com 5 dias, mas foram 4."
-          ajuda="Obrigatória, mínimo de 15 caracteres. Fica registrada com autor e horário (RN17)."
+          ajuda="Obrigatória, mínimo de 15 caracteres. Fica registrada com autor e horário."
           onCancelar={() => setEstornando(false)}
           onConfirmar={async (justificativa) => {
             await FechamentoApi.estornar(lote.id, justificativa)
@@ -572,7 +572,7 @@ function DetalheLote({ lote }: { lote: FechamentoDetalhe }) {
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-4 shadow-xs space-y-3" aria-label="Trilha de auditoria">
-        <h2 className="text-sm font-bold text-dark flex items-center gap-1.5"><History className="w-4 h-4 text-primary" /> Trilha de auditoria (RN17)</h2>
+        <h2 className="text-sm font-bold text-dark flex items-center gap-1.5"><History className="w-4 h-4 text-primary" /> Trilha de auditoria</h2>
         <ol className="space-y-2">
           {lote.eventos.map((e, idx) => (
             <li key={`${e.ocorridoEm}-${idx}`} className="flex items-start gap-3 text-xs">
@@ -653,7 +653,7 @@ function ModalHomologacao({
             <div>
               <h3 id="titulo-homologacao" className="text-base font-bold text-dark">Homologar {lote.codigo}?</h3>
               <p className="text-xs text-muted mt-1">
-                O lote será encerrado e o período de {formatarDataIso(lote.periodoInicio)} a {formatarDataIso(lote.periodoFim)} ficará travado (RF06).
+                O lote será encerrado e o período de {formatarDataIso(lote.periodoInicio)} a {formatarDataIso(lote.periodoFim)} ficará travado.
               </p>
             </div>
           </div>

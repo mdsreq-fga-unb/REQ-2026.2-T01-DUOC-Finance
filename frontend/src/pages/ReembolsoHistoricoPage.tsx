@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ClipboardList, FileClock, Plus } from 'lucide-react'
+import { ClipboardList, Download, FileClock, Plus } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
 import ReembolsoSolicitacaoPage from './ReembolsoSolicitacaoPage'
@@ -59,7 +59,7 @@ export default function ReembolsoHistoricoPage() {
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-bold text-dark">Meus reembolsos</h1>
           <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-            RF07 · CAR-04
+            Reembolsos
           </span>
         </div>
         <p className="text-xs text-muted mt-1 leading-relaxed">Acompanhe solicitações, status e pareceres financeiros.</p>
@@ -83,11 +83,48 @@ export default function ReembolsoHistoricoPage() {
       {!carregando && <p className="border-t border-border px-5 py-3 text-xs text-muted">{filtrados.length} de {registros.length} solicitações exibidas</p>}
     </section>
     {(usuario?.papel === 'TECNICO_CAMPO' || usuario?.papel === 'ADMIN_SISTEMA') && <PainelAdiantamentos/>}
-    {detalhe && <section className="rounded-xl border border-border bg-surface p-6 shadow-xs space-y-3 text-sm"><h2 className="text-lg font-semibold">{detalhe.codigo} · {nomes[detalhe.status]}</h2><p>{detalhe.descricao}</p><p><strong>Parecer:</strong> {detalhe.parecer||'Aguardando análise.'}</p><button className="text-primary font-semibold underline disabled:opacity-50 cursor-pointer" disabled={baixando===detalhe.id} onClick={()=>void baixar(detalhe)}>{baixando===detalhe.id?'Baixando...':'Baixar comprovante fiscal'}</button></section>}
+    <Modal
+      aberto={!!detalhe}
+      titulo={detalhe ? `Detalhes · ${detalhe.codigo}` : 'Detalhes do reembolso'}
+      subtitulo={detalhe ? `${detalhe.categoria} · ${dinheiro(detalhe.valorCentavos)}` : undefined}
+      onFechar={() => setDetalheId(null)}
+      larguraMax="max-w-2xl"
+    >
+      {detalhe && (
+        <div className="space-y-4 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-border bg-surface-subtle/50 p-4">
+            <div><span className="text-xs text-muted block">Contrato / Obra</span><strong className="text-dark">{detalhe.contrato.nome}</strong></div>
+            <div><span className="text-xs text-muted block">Status</span><span className={'inline-block mt-0.5 border rounded-full px-2.5 py-0.5 text-xs font-semibold '+classes[detalhe.status]}>{nomes[detalhe.status]}</span></div>
+            <div><span className="text-xs text-muted block">Data da despesa</span><strong className="text-dark">{dataBR(detalhe.dataDespesa)}</strong></div>
+            <div><span className="text-xs text-muted block">Valor solicitado</span><strong className="text-dark">{dinheiro(detalhe.valorCentavos)}</strong></div>
+          </div>
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1">Descrição</span>
+            <p className="text-dark leading-relaxed">{detalhe.descricao}</p>
+          </div>
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted block mb-1">Parecer financeiro</span>
+            <p className="text-dark leading-relaxed">{detalhe.parecer || 'Aguardando análise.'}</p>
+          </div>
+          <div className="pt-3 border-t border-border">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={baixando === detalhe.id}
+              onClick={() => void baixar(detalhe)}
+            >
+              <Download className="h-4 w-4" />
+              {baixando === detalhe.id ? 'Baixando...' : `Baixar comprovante (${detalhe.comprovante.nomeOriginal})`}
+            </Button>
+          </div>
+        </div>
+      )}
+    </Modal>
     <Modal
       aberto={modalAberto}
       titulo="Solicitar reembolso"
-      subtitulo="RF07 · CAR-04 · Registre sua despesa operacional vinculada a um contrato de obra."
+      subtitulo="Registre sua despesa operacional vinculada a um contrato de obra."
       onFechar={() => setModalAberto(false)}
       larguraMax="max-w-4xl"
     >

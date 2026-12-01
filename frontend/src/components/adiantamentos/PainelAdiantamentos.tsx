@@ -77,7 +77,7 @@ export default function PainelAdiantamentos({ administrativo = false, onTotais }
   }
   return <section className="rounded-xl border border-border bg-surface p-5 space-y-4">
     <h2 className="text-lg font-semibold text-dark">{administrativo ? 'Gestão de adiantamentos' : 'Meus adiantamentos operacionais'}</h2>
-    <p className="text-xs text-muted">RF28 · RF29 · CAR-04. Aprovação autoriza a liberação; não comprova pagamento ou prestação de contas.</p>
+    <p className="text-xs text-muted">Aprovação autoriza a liberação; não comprova pagamento ou prestação de contas.</p>
     {erro && <div role="alert" className="text-sm text-red-700">{erro} <button type="button" className="underline" onClick={() => { setErro(''); atualizar() }}>Atualizar</button></div>}
     {mensagem && <output className="block text-sm text-primary">{mensagem}</output>}
     {!administrativo && <form onSubmit={e => void solicitar(e)} className="space-y-3">

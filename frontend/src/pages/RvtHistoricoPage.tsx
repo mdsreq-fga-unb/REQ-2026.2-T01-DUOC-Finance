@@ -108,7 +108,7 @@ export default function RvtHistoricoPage() {
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold text-dark">Meus Apontamentos</h1>
             <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-              RVT · CAR-02
+              Apontamento de Campo
             </span>
           </div>
           <p className="text-xs text-muted mt-1 leading-relaxed">
@@ -311,7 +311,7 @@ export default function RvtHistoricoPage() {
       <Modal
         aberto={modalNovoAberto}
         titulo="Novo Apontamento (RVT)"
-        subtitulo="RF04 · CAR-02 · Registro de horas, escopo e evidências da jornada"
+        subtitulo="Registro de horas, escopo e evidências da jornada"
         onFechar={() => setModalNovoAberto(false)}
         larguraMax="max-w-3xl"
       >

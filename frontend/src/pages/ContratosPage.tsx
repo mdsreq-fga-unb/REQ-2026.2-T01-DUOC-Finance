@@ -166,7 +166,7 @@ export default function ContratosPage() {
     <div className="space-y-6 pb-12">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary">CAR-05 · RF33/RF37/RF38</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">Gestão de Contratos</p>
           <h1 className="mt-1 text-2xl font-bold text-dark">Contratos de obra</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -278,7 +278,7 @@ export default function ContratosPage() {
         <section className="rounded-xl border border-border bg-surface p-5 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">RF09 / RF10 · Rateio por contrato</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">Rateio por contrato</p>
               <h2 className="text-lg font-bold text-dark">{contratoRateio.codigo} · {contratoRateio.nome}</h2>
             </div>
             <Button size="sm" variant="ghost" onClick={() => { setContratoRateio(null); setRateio(null) }} aria-label="Fechar rateio">

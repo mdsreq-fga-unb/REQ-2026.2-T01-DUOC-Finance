@@ -134,10 +134,10 @@ function derivar(rvt: RvtLocal, agora = new Date()): Rvt {
 /** Mesma trava aplicada pelo backend antes de qualquer alteração do autor */
 function garantirRetificavelLocal(rvt: Rvt | undefined): Rvt {
   if (!rvt) throw new Error("Apontamento não encontrado.");
-  if (rvt.status === "HOMOLOGADO") throw new Error("Apontamento homologado não pode ser alterado (RN02).");
+  if (rvt.status === "HOMOLOGADO") throw new Error("Apontamento homologado não pode ser alterado.");
   if (!rvt.podeRetificar) {
     throw new Error(
-      `O prazo de retificação terminou em ${rvt.prazoRetificacao ? formatarPrazo(rvt.prazoRetificacao) : "data anterior"} (RN02).`
+      `O prazo de retificação terminou em ${rvt.prazoRetificacao ? formatarPrazo(rvt.prazoRetificacao) : "data anterior"}.`
     );
   }
   return rvt;
@@ -264,7 +264,7 @@ export const RvtService = {
     // Modo local: aplica as mesmas regras do backend
     const contrato = SEED_CONTRATOS.find((c) => c.id === dto.contratoId);
     if (!contrato) {
-      throw new Error("Selecione um contrato de obra ativo para registrar o apontamento (RN04).");
+      throw new Error("Selecione um contrato de obra ativo para registrar o apontamento.");
     }
 
     const lista = lerLocal();
@@ -274,7 +274,7 @@ export const RvtService = {
     if (jaApontadas + dto.horasTrabalhadas > LIMITE_HORAS_DIARIAS) {
       const restantes = Math.max(LIMITE_HORAS_DIARIAS - jaApontadas, 0);
       throw new Error(
-        `Limite de ${LIMITE_HORAS_DIARIAS}h diárias excedido (RN05): já existem ${formatarHoras(jaApontadas)} apontadas nesta data; restam ${formatarHoras(restantes)}.`
+        `Limite de ${LIMITE_HORAS_DIARIAS}h diárias excedido: já existem ${formatarHoras(jaApontadas)} apontadas nesta data; restam ${formatarHoras(restantes)}.`
       );
     }
 
@@ -367,7 +367,7 @@ export const RvtService = {
     if (jaApontadas + novasHoras > LIMITE_HORAS_DIARIAS) {
       const restantes = Math.max(LIMITE_HORAS_DIARIAS - jaApontadas, 0);
       throw new Error(
-        `Limite de ${LIMITE_HORAS_DIARIAS}h diárias excedido (RN05): já existem ${formatarHoras(jaApontadas)} apontadas nesta data; restam ${formatarHoras(restantes)}.`
+        `Limite de ${LIMITE_HORAS_DIARIAS}h diárias excedido: já existem ${formatarHoras(jaApontadas)} apontadas nesta data; restam ${formatarHoras(restantes)}.`
       );
     }
 

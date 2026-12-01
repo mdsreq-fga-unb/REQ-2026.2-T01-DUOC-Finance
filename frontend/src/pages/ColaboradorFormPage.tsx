@@ -159,10 +159,10 @@ export default function ColaboradorFormPage() {
 
     const cleanCPF = unmaskCPF(cpf)
     if (!cleanCPF) {
-      newErrors.cpf = 'O CPF é obrigatório (RN01).'
+      newErrors.cpf = 'O CPF é obrigatório.'
     } else if (!validateCPF(cleanCPF)) {
       newErrors.cpf =
-        'CPF inválido conforme algoritmo da Receita Federal (RN01).'
+        'CPF inválido conforme algoritmo da Receita Federal.'
     }
 
     if (!email.trim()) {
@@ -179,7 +179,7 @@ export default function ColaboradorFormPage() {
       newErrors.remuneracao = 'A remuneração deve ser maior que zero.'
     }
 
-    // Validações bancárias (RN02)
+    // Validações bancárias
     if (!banco.trim()) newErrors.banco = 'Selecione a instituição bancária.'
     if (!agencia.trim()) newErrors.agencia = 'A agência é obrigatória.'
     if (!conta.trim()) newErrors.conta = 'A conta com dígito é obrigatória.'
@@ -269,8 +269,8 @@ export default function ColaboradorFormPage() {
             </h1>
             <p className="text-xs text-muted mt-0.5">
               {isEditing
-                ? `Editando matrícula de ${existingColaborador?.nome} (RF02)`
-                : 'Cadastro unificado de dados pessoais, bancários e regime trabalhista (RF01)'}
+                ? `Editando matrícula de ${existingColaborador?.nome}`
+                : 'Cadastro unificado de dados pessoais, bancários e regime trabalhista'}
             </p>
           </div>
         </div>
@@ -306,7 +306,7 @@ export default function ColaboradorFormPage() {
                 1. Dados Pessoais
               </h2>
               <p className="text-xs text-muted">
-                Identificação única do colaborador com validação de CPF (RN01)
+                Identificação única do colaborador com validação de CPF
               </p>
             </div>
           </div>
@@ -504,7 +504,7 @@ export default function ColaboradorFormPage() {
           </div>
         </div>
 
-        {/* SEÇÃO 3: Dados Bancários (RN02) */}
+        {/* SEÇÃO 3: Dados Bancários */}
         <div className="bg-surface border border-border rounded-xl p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2.5 pb-2 border-b border-border/60">
             <div className="w-7 h-7 rounded-lg bg-primary-light text-primary flex items-center justify-center">
@@ -512,7 +512,7 @@ export default function ColaboradorFormPage() {
             </div>
             <div>
               <h2 className="text-sm font-bold text-dark uppercase tracking-wider">
-                3. Dados Bancários & Pagamentos (RN02)
+                3. Dados Bancários & Pagamentos
               </h2>
               <p className="text-xs text-muted">
                 Contas bancárias validadas para emissão de fechamentos e diárias
@@ -654,7 +654,7 @@ export default function ColaboradorFormPage() {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-dark">
-                  Gestão de Afastamentos & Desligamento (RF03 / RN23)
+                  Gestão de Afastamentos & Desligamento
                 </h4>
                 <p className="text-xs text-muted mt-0.5 max-w-xl">
                   Registra ocorrências médicas, afastamentos ou encerramento

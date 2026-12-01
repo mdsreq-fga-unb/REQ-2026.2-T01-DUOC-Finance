@@ -115,7 +115,7 @@ export default function ReembolsoSolicitacaoPage({
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-bold text-dark">Solicitar reembolso</h1>
           <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-            RF07 · CAR-04
+            Reembolsos
           </span>
         </div>
         <p className="mt-1 text-xs text-muted leading-relaxed">Registre sua despesa operacional vinculada a um contrato de obra.</p>

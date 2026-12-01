@@ -135,7 +135,7 @@ export default function AuditoriaPage() {
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold text-dark">Trilha de auditoria</h1>
             <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-              CAR-08 · RF15/RF16
+              Governança e Auditoria
             </span>
           </div>
           <p className="mt-1 text-xs text-muted leading-relaxed">
