@@ -49,6 +49,7 @@ A tabela a seguir reúne os principais artefatos técnicos e documentais relacio
 | **Planejamento** | Cronograma e Detalhamento dos Ciclos | Acompanhamento da execução dos incrementos, replanejamentos e atividades de transição. | [Acessar Cronograma](../metodologia/cronograma.md) |
 | **Arquitetura** | Modelagem do Banco de Dados | Estrutura de persistência e relacionamentos entre as entidades do sistema. | [Acessar Modelagem](../mvp/modelagem_bd.md) |
 | **Implementação** | Código-fonte do DUOC Finance | Implementação dos módulos do sistema, histórico de desenvolvimento, Pull Requests e testes automatizados. | [Acessar Repositório](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance) |
+| **Apresentação** | Slides da Apresentação Final (PDF) | Apresentação consolidada do produto, arquitetura, testes e encerramento do projeto. | [Abrir Slides (PDF)](../assets/pdf/DUOC_Finance_Apresentacao_Final.pdf){ target="_blank" rel="noopener" } |
 | **Governança** | Atas de Reuniões | Registro das interações, decisões e validações realizadas com a empresa parceira. | [Acessar Atas](../governanca/atas/index.md) |
 
 ### 2.1. Consolidação dos Incrementos Funcionais
@@ -191,6 +192,18 @@ O encerramento acadêmico do projeto consolida os resultados técnicos e metodol
 
 ---
 
+## 6. Apresentação Final (Slides)
+
+A apresentação final desta entrega é realizada por meio dos slides consolidados abaixo (sem gravação em vídeo):
+
+* **[Abrir / Baixar Apresentação Final (PDF)](../assets/pdf/DUOC_Finance_Apresentacao_Final.pdf){ target="_blank" rel="noopener" }**
+
+<iframe src="../../assets/pdf/DUOC_Finance_Apresentacao_Final.pdf" width="100%" height="620" style="border: 1px solid var(--md-default-fg-color--lightest); border-radius: 8px;" title="Apresentação Final — DUOC Finance (PDF)">
+  Seu navegador não suporta visualização embutida de PDF. <a href="../../assets/pdf/DUOC_Finance_Apresentacao_Final.pdf" target="_blank" rel="noopener">Clique aqui para abrir o PDF</a>.
+</iframe>
+
+---
+
 ## Histórico de Versão
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
@@ -200,3 +213,4 @@ O encerramento acadêmico do projeto consolida os resultados técnicos e metodol
 | `1.1` | 30/11/2026 | Atualização das evidências da release #232, dos limites técnicos, do escopo e da retrospectiva final. | Gustavo Bonifácio | — |
 | `1.2` | 30/11/2026 | Remoção da seção de vídeo e reorganização das seções do PC4. | Gustavo Bonifácio | — |
 | `1.3` | 30/11/2026 | Incorporação das evidências dos PRs #233 e #234 e do roteiro de UAT final. | Gustavo Bonifácio | — |
+| `1.4` | 01/12/2026 | Inclusão da seção de Apresentação Final com os slides em PDF (`DUOC_Finance_Apresentacao_Final.pdf`). | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |

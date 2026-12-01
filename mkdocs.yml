@@ -75,8 +75,9 @@ extra_javascript:
 
 
 nav:
+  - 'Início': index.md
   - 'Visão do Produto':
-      - 'Apresentação do Produto': index.md
+      - 'Apresentação do Produto': visao-produto/apresentacao.md
       - 'Cenário Atual & Diagnóstico': visao-produto/cenario-atual.md
       - 'Solução Proposta, OEs & CARs': visao-produto/solucao-proposta.md
       - 'Intervenção Social & Cultural': visao-produto/intervencao-social.md
