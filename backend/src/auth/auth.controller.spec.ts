@@ -11,11 +11,18 @@ describe('AuthController | HTTP', () => {
   const renovar = vi.fn();
   const logout = vi.fn();
   const trocarSenha = vi.fn();
+  const solicitarRecuperacao = vi.fn();
+  const redefinirSenha = vi.fn();
 
   beforeAll(async () => {
     const modulo = await Test.createTestingModule({
       controllers: [AuthController],
-      providers: [{ provide: AuthService, useValue: { login, renovar, logout, trocarSenha } }],
+      providers: [
+        {
+          provide: AuthService,
+          useValue: { login, renovar, logout, trocarSenha, solicitarRecuperacao, redefinirSenha },
+        },
+      ],
     }).compile();
     app = modulo.createNestApplication();
     app.setGlobalPrefix('api');
@@ -27,6 +34,8 @@ describe('AuthController | HTTP', () => {
     renovar.mockReset();
     logout.mockReset();
     trocarSenha.mockReset();
+    solicitarRecuperacao.mockReset();
+    redefinirSenha.mockReset();
   });
   afterAll(async () => app.close());
 
@@ -143,5 +152,34 @@ describe('AuthController | HTTP', () => {
       .expect(400);
     expect(renovar).not.toHaveBeenCalled();
     expect(logout).not.toHaveBeenCalled();
+  });
+
+  it('solicita recuperação de senha por HTTP 200 sem enumeração', async () => {
+    solicitarRecuperacao.mockResolvedValue({
+      mensagem: 'Se o e-mail ou CPF informado estiver cadastrado e ativo, enviamos um link de acesso válido por 30 minutos.',
+      expiraEmMinutos: 30,
+    });
+    await request(app.getHttpServer())
+      .post('/api/auth/recuperar-senha')
+      .send({ identificador: 'usuario@duoc.com.br' })
+      .expect(200)
+      .expect((res) => {
+        expect(res.body.expiraEmMinutos).toBe(30);
+      });
+    expect(solicitarRecuperacao).toHaveBeenCalledWith('usuario@duoc.com.br');
+  });
+
+  it('redefine senha com link/código por HTTP 204 e recusa payload vazio com 400', async () => {
+    redefinirSenha.mockResolvedValue(undefined);
+    await request(app.getHttpServer())
+      .post('/api/auth/redefinir-senha')
+      .send({ token: 'abc.def', novaSenha: 'NovaSenhaForte!2026' })
+      .expect(204);
+    expect(redefinirSenha).toHaveBeenCalledWith('abc.def', 'NovaSenhaForte!2026');
+
+    await request(app.getHttpServer())
+      .post('/api/auth/redefinir-senha')
+      .send({ token: '', novaSenha: '' })
+      .expect(400);
   });
 });
