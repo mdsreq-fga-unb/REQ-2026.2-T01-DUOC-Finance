@@ -1,6 +1,7 @@
 # Reunião 09 — Roteiro e Ata de Homologação Final (UAT · Incrementos 3 e 4)
 
-> **Status do Documento:** **Rascunho / Roteiro Preparatório (Pendente de Realização com a Cliente)**  
+> **Status do Documento:** **Rascunho / Roteiro Preparatório (Pendente de Realização com a Cliente)**
+>
 > Este documento consolida o roteiro de validação sociotécnica para a sessão de homologação do **Incremento 3** e encerramento do **Cutover**, devendo ser preenchido e assinado após a apresentação real à cliente **Maria Beatryz (DUOC Engenharia)**.
 
 ---
