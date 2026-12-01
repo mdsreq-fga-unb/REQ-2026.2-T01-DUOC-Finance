@@ -118,6 +118,14 @@ As suítes executadas, seus resultados e as evidências visuais encontram-se dis
 
 A aprovação dos testes constitui evidência de conformidade com os cenários efetivamente verificados, não implicando, isoladamente, a comprovação integral de todos os requisitos ou a aceitação do produto pela cliente.
 
+### 4.2.1. Resultado consolidado da release final
+
+A [release de contenção #232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232), integrada à `main` em 30/11/2026, registra 43 suítes de backend (467/467 testes), 9 suítes de frontend (82/82 testes), lint, build e compilação estrita do MkDocs aprovados. O [registro de fechamento do DoD](../mvp/dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) apresenta os resultados, as limitações e os critérios ainda sem comprovação integral.
+
+A adaptação do ambiente à Vercel e ao Supabase foi documentada no [PR #224](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224), com evidências de healthcheck e login publicado. O ambiente publicado não substitui a comprovação de upload, persistência ponta a ponta, RNFs operacionais ou aceite. A integração de colaboradores/RVT ([#208](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/208)) e os testes complementares/UAT ([#213](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/213)) permanecem registrados como pendências da release.
+
+A linha de corte de 31 RFs no MVP foi preservada. RF15, RF16 e RF21 tiveram implementação antecipada, com as respectivas limitações de verificação, sem reclassificação automática do escopo. A [reconciliação de rastreabilidade](../requisitos/rastreabilidade.md#reconciliacao-do-escopo-e-da-execucao-no-pc4) detalha essa distinção.
+
 ### 4.3. Histórico de Validação com a Cliente
 
 A participação da empresa parceira ocorreu em diferentes momentos do ciclo de desenvolvimento, contribuindo para a definição, priorização e avaliação da solução.
@@ -178,6 +186,8 @@ Ao longo do semestre, a equipe Cascata Ágil evoluiu de uma compreensão inicial
 | **Lições Aprendidas** | Importância da validação contínua, da manutenção de evidências verificáveis, da consistência entre requisitos e implementação e do planejamento antecipado das atividades dependentes de stakeholders externos. |
 | **Oportunidades de Melhoria** | Estabelecimento de janelas alternativas de homologação, adoção de mecanismos assíncronos de validação quando acordados com a cliente e manutenção contínua da rastreabilidade. |
 
+A retrospectiva documental da Unidade 4 e as propostas de melhoria estão consolidadas em [Lições Aprendidas](../governanca/licoes-aprendidas.md#retrospectiva-unidade-4).
+
 ### 6.2. Considerações sobre o Impacto Sociotécnico
 
 A solução desenvolvida busca reduzir a fragmentação das informações administrativas e financeiras, ampliar a rastreabilidade das operações e proporcionar maior controle sobre os custos associados aos contratos da organização.
@@ -194,3 +204,4 @@ O encerramento acadêmico do projeto consolida os resultados técnicos e metodol
 | :---: | :---: | :--- | :--- | :--- |
 | `0.1` | 07/09/2026 | Criação da página com alerta de documento em desenvolvimento | Matheus Ribeiro | Eric Araújo |
 | `1.0` | 30/11/2026 | Consolidação da Entrega 4, registro dos artefatos finais, atividades de V&V, ressalva sobre a homologação final e autoavaliação crítica do projeto. | Gustavo Bonifácio | — |
+| `1.1` | 30/11/2026 | Atualização das evidências da release #232, dos limites técnicos, do escopo e da retrospectiva final. | Gustavo Bonifácio | — |
