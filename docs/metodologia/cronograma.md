@@ -2299,7 +2299,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Homologação UAT &amp; Revisão Final</span>
                 <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 30/11</span>
-                <span class="tooltip-chip-desc">Consolidação da release #232, recuperação de acesso em implementação parcial, testes e revisão documental. UAT final pendente por indisponibilidade de agenda da cliente; sem nova data confirmada.</span>
+                <span class="tooltip-chip-desc">Consolidação da release #232, regressão automatizada (467 testes backend + 82 frontend), benchmark de latência (PR #233), atualização das evidências de DoR/DoD e roteiro preparatório de UAT (Reunião 09). Recuperação de acesso parcialmente implementada. Homologação final pendente por indisponibilidade de agenda da cliente, sem nova data confirmada.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>

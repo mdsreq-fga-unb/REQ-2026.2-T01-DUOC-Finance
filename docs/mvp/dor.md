@@ -289,6 +289,10 @@ O **DoR** é o acordo de prontidão para iniciar a construção da lógica de ne
           <img src="../../assets/images/evidencias-final/incr1-login-recuperar-enviar-email.png" alt="Recuperação de senha RF17" loading="lazy">
           <span class="req-evidence-media-caption">Recuperação de Acesso (RF17)</span>
         </div>
+        <div class="req-evidence-media-card">
+          <img src="../../assets/images/terminal-teste-benchmark.png" alt="Benchmark de latência e regressão" loading="lazy">
+          <span class="req-evidence-media-caption">Benchmark de latência e regressão (RNF01/RNF05)</span>
+        </div>
       </div>
     </div>
 

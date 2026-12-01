@@ -879,9 +879,10 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
         <div class="ciclo-col-box is-work">
           <div class="ciclo-col-title">Escopo &amp; Atividades (Transição &amp; Aceite)</div>
           <ul>
-            <li><strong>27–28/11:</strong> Janela originalmente prevista para correções e estabilização. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224">PR #224</a> foi integrado em 29/11 com adaptação Vercel/Supabase e evidências de healthcheck/login; validação integral do ambiente permanece pendente;</li>
-            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 e integração da <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">release #232</a> à main em 30/11: testes, build, lint e documentação aprovados conforme o PR. RF17: fluxo de recuperação disponível parcialmente; envio efetivo de e-mail não comprovado;</li>
-            <li><strong>01/12:</strong> Marco acadêmico previsto: publicação do PC4 e apresentação final; não implica conclusão do UAT ou assinatura do aceite;</li>
+            <li><strong>27–28/11:</strong> Janela originalmente prevista para correções e estabilização. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224">PR #224</a> foi integrado em 29/11, com adaptação Vercel/Supabase e evidências de healthcheck e login; validação integral do ambiente permanece pendente;</li>
+            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 e integração da <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">release #232</a> à main, com 467 testes backend e 82 frontend aprovados, lint, build e documentação. Recuperação de acesso (RF17) parcialmente implementada; envio efetivo de e-mail não comprovado. Execução do benchmark de latência (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233">PR #233</a>), atualização das evidências de DoR/DoD e elaboração do roteiro de UAT (<a href="../../governanca/atas/reuniao-09/">Reunião 09</a>);</li>
+            <li><strong>Fechamento técnico:</strong> Integração de colaboradores e RVT com PostgreSQL (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a>), com 476 testes backend e 85 frontend aprovados conforme o PR. Validação ponta a ponta em Staging e homologação final ainda pendentes;</li>
+            <li><strong>01/12:</strong> Marco acadêmico previsto para publicação do PC4 e apresentação final, sem implicar conclusão do UAT ou assinatura do Termo de Aceite;</li>
             <li><strong>03/12:</strong> Encerramento oficial da disciplina.</li>
           </ul>
         </div>

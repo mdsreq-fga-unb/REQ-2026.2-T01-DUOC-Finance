@@ -8,14 +8,43 @@ import type {
   ColaboradorFilters,
 } from '../types/colaborador'
 import { unmaskCPF } from '../utils/masks'
+import { AuthApi, ErroAuth } from './auth.service'
 
 const STORAGE_KEY = 'duoc_finance_colaboradores_v1'
 
-// Flag para determinar integração com API remota (/api/colaboradores)
-// Como o backend ainda está na fase de infraestrutura base (apenas /api/health),
-// mantemos 'false' por padrão para evitar erros 502 (Bad Gateway) do proxy do Vite.
-// Alterne VITE_USE_REMOTE_API=true no ambiente quando o controlador NestJS for publicado.
-const USE_REMOTE_API = import.meta.env.VITE_USE_REMOTE_API === 'true'
+// Em staging/produção ou com VITE_USE_REMOTE_API=true, opera 100% via API NestJS (/api/colaboradores)
+// sem fallback silencioso para mocks locais.
+const USE_REMOTE_API =
+  import.meta.env.VITE_USE_REMOTE_API === 'true' || import.meta.env.PROD
+
+async function requisicao<T>(url: string, init: RequestInit = {}): Promise<T> {
+  let res: Response
+  try {
+    res = await AuthApi.requisicaoAutenticada(url, init)
+  } catch (erro) {
+    if (erro instanceof ErroAuth && erro.status === 401) {
+      throw new Error('Sua sessão expirou. Entre novamente para continuar.')
+    }
+    throw new Error('Sem conexão com o servidor ao acessar colaboradores.')
+  }
+
+  if (!res.ok) {
+    const corpo = await res.json().catch(() => null)
+    const mensagem = Array.isArray(corpo?.message)
+      ? corpo.message.join(' ')
+      : corpo?.message
+    if (res.status === 401) {
+      throw new Error('Sua sessão expirou. Entre novamente para continuar.')
+    }
+    if (res.status === 403) {
+      throw new Error(
+        mensagem || 'Sem permissão para gerenciar colaboradores (RBAC).',
+      )
+    }
+    throw new Error(mensagem || `Erro ${res.status} ao comunicar com o servidor.`)
+  }
+  return res.json() as Promise<T>
+}
 
 // Carga inicial (Seed) para demonstração e desenvolvimento do DUOC Finance
 const SEED_COLABORADORES: Colaborador[] = [
@@ -152,25 +181,23 @@ export const ColaboradoresService = {
     page: number
     totalPages: number
   }> {
-    // Tenta chamada HTTP real se a flag de API remota estiver habilitada
+    // Chamada HTTP real quando a API remota estiver habilitada (sem fallback silencioso)
     if (USE_REMOTE_API) {
-      try {
-        const query = new URLSearchParams()
-        if (filters.search) query.append('search', filters.search)
-        if (filters.status && filters.status !== 'Todos')
-          query.append('status', filters.status)
-        if (filters.regime && filters.regime !== 'Todos')
-          query.append('regime', filters.regime)
-        if (filters.page) query.append('page', String(filters.page))
-        if (filters.limit) query.append('limit', String(filters.limit))
+      const query = new URLSearchParams()
+      if (filters.search) query.append('search', filters.search)
+      if (filters.status && filters.status !== 'Todos')
+        query.append('status', filters.status)
+      if (filters.regime && filters.regime !== 'Todos')
+        query.append('regime', filters.regime)
+      if (filters.page) query.append('page', String(filters.page))
+      if (filters.limit) query.append('limit', String(filters.limit))
 
-        const res = await fetch(`/api/colaboradores?${query.toString()}`)
-        if (res.ok) {
-          return await res.json()
-        }
-      } catch {
-        // Fallback para persistência local
-      }
+      return requisicao<{
+        data: Colaborador[]
+        total: number
+        page: number
+        totalPages: number
+      }>(`/api/colaboradores?${query.toString()}`)
     }
 
     // Processamento local de filtros
@@ -218,14 +245,7 @@ export const ColaboradoresService = {
    */
   async getColaboradorById(id: string): Promise<Colaborador> {
     if (USE_REMOTE_API) {
-      try {
-        const res = await fetch(`/api/colaboradores/${id}`)
-        if (res.ok) {
-          return await res.json()
-        }
-      } catch {
-        // Fallback
-      }
+      return requisicao<Colaborador>(`/api/colaboradores/${id}`)
     }
 
     const list = getStoredColaboradores()
@@ -241,18 +261,11 @@ export const ColaboradoresService = {
    */
   async createColaborador(dto: CreateColaboradorDTO): Promise<Colaborador> {
     if (USE_REMOTE_API) {
-      try {
-        const res = await fetch('/api/colaboradores', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(dto),
-        })
-        if (res.ok) {
-          return await res.json()
-        }
-      } catch {
-        // Fallback
-      }
+      return requisicao<Colaborador>('/api/colaboradores', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dto),
+      })
     }
 
     const list = getStoredColaboradores()
@@ -287,18 +300,11 @@ export const ColaboradoresService = {
     dto: UpdateColaboradorDTO,
   ): Promise<Colaborador> {
     if (USE_REMOTE_API) {
-      try {
-        const res = await fetch(`/api/colaboradores/${id}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(dto),
-        })
-        if (res.ok) {
-          return await res.json()
-        }
-      } catch {
-        // Fallback
-      }
+      return requisicao<Colaborador>(`/api/colaboradores/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dto),
+      })
     }
 
     const list = getStoredColaboradores()
@@ -342,6 +348,17 @@ export const ColaboradoresService = {
       throw new Error(
         'O motivo do afastamento/desligamento é obrigatório.',
       )
+    }
+
+    if (USE_REMOTE_API) {
+      return requisicao<Colaborador>(`/api/colaboradores/${id}/afastamento`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: novoStatus,
+          motivo: motivo.trim(),
+        }),
+      })
     }
 
     return this.updateColaborador(id, {
