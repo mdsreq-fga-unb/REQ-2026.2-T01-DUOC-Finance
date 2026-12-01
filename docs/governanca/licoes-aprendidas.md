@@ -41,15 +41,19 @@ Na Unidade 3 (Entrega 3 / PC3), a equipe consolidou a arquitetura de desenvolvim
 
 ---
 
+<a id="retrospectiva-unidade-4"></a>
+
 ## Marco Avaliativo 4: Unidade 4 (Construção Final, V&V, UAT e Transição / Cutover)
 
-*(Seção a ser consolidada ao término das entregas e da retrospectiva da Unidade 4).*
+Na Unidade 4, a equipe Cascata Ágil concentrou seus esforços na integração dos incrementos funcionais, na construção do núcleo financeiro e na revisão dos artefatos de Engenharia de Requisitos, a partir das correções solicitadas na Unidade 3. A [release de contenção (PR #232)](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232) consolidou o código dos Incrementos 1 a 3 e os resultados de 467 testes de backend e 82 de frontend, além das verificações de lint, build e documentação. As experiências do ciclo evidenciaram a importância de distinguir implementação, verificação dos critérios, aceitação pelo usuário e disponibilização operacional. A reunião final de homologação não pôde ser realizada até a consolidação do PC4 devido à indisponibilidade de agenda da cliente, permanecendo pendentes o UAT final e a formalização do aceite.
 
-| Dimensão de Avaliação | Diagnóstico Previsto | Ação de Melhoria Técnica |
+| Dimensão de Avaliação | Diagnóstico Realizado pela Equipe | Ação de Melhoria Técnica Proposta |
 | :--- | :--- | :--- |
-| **Pontos Fortes** | *A registrar ao final do ciclo da Unidade 4.* | *A definir.* |
-| **Pontos Fracos** | *A registrar ao final do ciclo da Unidade 4.* | *A definir.* |
-| **Lições Aprendidas** | *A registrar ao final do ciclo da Unidade 4.* | *A definir.* |
+| **Pontos Fortes (O que funcionou bem)** | A integração dos módulos de fechamento de diárias e comissões, adiantamentos, contratos, rateio e auditoria demonstrou a evolução da construção incremental. A revisão em PRs, o versionamento colaborativo e as suítes automatizadas permitiram registrar evidências da execução. A consolidação do DoR e do DoD por incremento tornou mais acessíveis os vínculos entre requisitos, entregas e evidências. | Preservar a integração contínua, os testes associados aos critérios de aceitação e o registro das evidências nos artefatos canônicos, vinculando-os à versão efetivamente avaliada. |
+| **Pontos Fracos (Gargalos e Dificuldades)** | A concentração da integração e das correções documentais no fim do semestre reduziu a margem para regressão e homologação. Os feedbacks docentes evidenciaram divergências entre identificadores históricos dos PRs e requisitos vigentes, assim como declarações de atendimento integral apoiadas em evidências parciais. As dependências entre cadastro, apontamentos e fechamento dificultaram a demonstração integrada. A indisponibilidade da cliente impediu a realização da homologação final dentro do prazo acadêmico. | Planejar janelas antecipadas de integração e validação, reservar capacidade para correções, revisar os vínculos de rastreabilidade a cada alteração e prever alternativas de validação assíncrona previamente acordadas com a cliente. Registrar explicitamente os critérios e dependências que permanecem pendentes. |
+| **Lições Aprendidas (Aprendizado Prático)** | A aprovação das suítes de testes não equivale à comprovação de todos os critérios de aceitação nem à validação do produto pela cliente. A existência de telas e protótipos não garante persistência integrada ou funcionamento ponta a ponta. A implementação antecipada de funcionalidades originalmente previstas para o pós-MVP não altera automaticamente o escopo acordado. A experiência do projeto demonstrou que o planejamento deve considerar dependências técnicas, disponibilidade dos stakeholders e condições do ambiente de execução, preservando a distinção entre resultado técnico, aceite e impacto sociotécnico. | Vincular cada critério à evidência pertinente, distinguir o escopo aprovado do escopo efetivamente construído e registrar separadamente as verificações técnicas, o UAT e a entrada em operação. Em projetos futuros, instituir marcos de validação incremental com contingência para indisponibilidade de agenda e critérios de transição verificáveis. |
+
+A síntese acima constitui uma retrospectiva documental do ciclo, baseada nos acontecimentos e evidências registrados no [DoR](../mvp/dor.md), no [DoD](../mvp/dod.md), na [rastreabilidade](../requisitos/rastreabilidade.md) e na [Entrega 4](../entregas/entrega-4.md). As ações de melhoria são propostas para a continuidade do produto ou para projetos futuros, e não atividades já executadas.
 
 ---
 
@@ -63,3 +67,4 @@ Na Unidade 3 (Entrega 3 / PC3), a equipe consolidou a arquitetura de desenvolvim
 | `1.3` | 12/10/2026 | Adição da versão preliminar do Marco Avaliativo 2 (Unidade 2) com estruturação de pontos fortes, fracos e lições aprendidas baseada nas experiências do ciclo. | Gustavo Bonifácio | Eric Araújo |
 | `1.4` | 12/10/2026 | Refatoração e aprimoramento do Marco Avaliativo 2: alinhamento com os requisitos da issue (elicitação, FURPS+, modelagem modular, backlog e rastreabilidade), substituição de MoSCoW por valor de negócio vs. esforço técnico, refinamento dos diagnósticos e preenchimento das colunas de responsável, prazo e critério de avaliação. | Gustavo Bonifácio | Eric Araújo |
 | `1.5` | 17/11/2026 | Consolidação do Marco Avaliativo 3 (Unidade 3 / PC3) com pontos fortes, gargalos de transição e lições aprendidas sobre evidências de DoR/DoD, Docker/Incremento 1 e sincronização do cronograma. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `1.6` | 30/11/2026 | Consolidação da retrospectiva da Unidade 4 com base nas evidências de integração, V&V e pendência de homologação. | Gustavo Bonifácio | — |
