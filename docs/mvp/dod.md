@@ -706,6 +706,16 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
 <a id="evidencias-automaticas-prs"></a>
 <!-- AUTO-EVIDENCIAS-PR:START -->
 
+<!-- PR-235:START -->
+??? info "PR #235 — Docs/entrega 4 (Gustavo2703 • 2026-12-01)"
+
+    - **Pull Request:** [#235](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/235) • **Issues:** #193 • **Requisitos:** `CAR-01`, `CAR-10`, `RF01`, `RF40`, `RNF01`, `RNF20`
+    - **CI / Verificações:** 2/3 check(s) aprovado(s) • **Critérios marcados:** 6 aceito(s), 2 pendente(s)
+
+    *Nenhuma imagem anexada na descrição ou comentários do autor deste PR.*
+
+<!-- PR-235:END -->
+
 <!-- PR-234:START -->
 ??? info "PR #234 — feat: integra banco de dados ao RVT e controle de colaboradores (EricAraujoBsB • 2026-12-01)"
 
