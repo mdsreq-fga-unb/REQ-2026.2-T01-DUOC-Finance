@@ -142,6 +142,19 @@ export const AuthApi = {
     geracao += 1
     limparSessao() // Backend revoga todas as sessões ao trocar a senha.
   },
+  async solicitarRecuperacao(identificador: string): Promise<{
+    mensagem: string
+    expiraEmMinutos: number
+    tokenDemonstracao?: string
+    linkDemonstracao?: string
+  }> {
+    return requisicao('recuperar-senha', { identificador })
+  },
+  async redefinirSenha(token: string, novaSenha: string): Promise<void> {
+    await requisicao<void>('redefinir-senha', { token, novaSenha })
+    geracao += 1
+    limparSessao()
+  },
   async logout(): Promise<void> {
     // Se houver rotação em andamento, aguarda para revogar o token mais novo.
     if (renovacaoPendente) await renovacaoPendente.catch(() => undefined)

@@ -37,6 +37,20 @@ Eric Araújo apresentou presencialmente à cliente Maria Beatryz o protótipo de
 
 Os requisitos citados estão especificados no [Capítulo 8 — Especificação de Requisitos](../../requisitos/index.md).
 
+A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no Figma. Ela não comprova a validação do frontend navegável, a execução de testes do software ou a homologação do incremento (UAT). A validação do frontend e a ciência formal da cliente sobre esta ata permanecem como ações pendentes; a UAT deve ser registrada separadamente.
+
+<a id="correspondencia-com-o-incremento-1-e-divergencias-prototipo-frontend"></a>
+### 3.1. Correspondência com os Incrementos e Divergências Protótipo × Frontend
+
+Para atender à rastreabilidade entre representação e código ([Issue #196](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/196)), a tabela abaixo distingue o que pertence ao **Incremento 1** do que foi implementado nos **Incrementos 2 e 3**, registrando as diferenças entre o Figma (02/10) e o frontend React:
+
+| Fluxo / Tela | Incremento no RAD | Diferenças entre Protótipo Figma e Frontend Implementado | Decisão Vigente e Encaminhamento |
+| :--- | :---: | :--- | :--- |
+| **Colaboradores** (`RF01`–`RF03`) | **Incr. 1** | Campos e validações mantidos; na entrega do Incr. 1/PC3 operava em `localStorage` (sem `/api/colaboradores` no PostgreSQL). | Decisão vigente: manter interface aprovada e concluir persistência remota no backlog técnico (`#208`). |
+| **Perfis e Permissões** (`RF14`) | **Incr. 1 / Incr. 2** | No frontend, os 4 papéis canônicos foram consolidados (`ADMIN_SISTEMA`, `ADMIN_FINANCEIRO`, `GESTOR_OBRAS`, `TECNICO_CAMPO`) e a tela de **Gestão de Acessos** foi integrada à central **Configurações e Perfil** (`/configuracoes`). | Aprovado na implementação RBAC (`PR #185`); validação de UX com a cliente na sessão UAT. |
+| **Visão Geral e Análise de Custos** (`RF10`, `RF11`) | **Incr. 3** | O dashboard inicial teve cartões estáticos no Incr. 1 e passou a consumir indicadores reais e rateio por contrato no Incr. 3 (`PR #220`). | Validado tecnicamente em `PR #220`; submeter visão consolidada à aprovação da cliente no UAT. |
+| **RVT, Reembolsos, Fechamento e Auditoria** | **Incr. 2 / Incr. 3** | Inclusão de criação via modal nas listagens (`Meus Apontamentos` e `Meus Reembolsos`), notificações financeiras (`PR #221`) e **Trilha de Auditoria (`CAR-08`)** (`PR #223`). | Fluxos incorporados sem alteração de regra de negócio; apresentar na homologação final (UAT). |
+
 ---
 
 ## 4. Decisões Tomadas
@@ -62,8 +76,7 @@ Os requisitos citados estão especificados no [Capítulo 8 — Especificação d
 
 | Ação Determinada | Responsável | Objetivo / Descrição | Prazo | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **Construir o frontend navegável** | Equipe Cascata Ágil | Transpor as telas aprovadas para o frontend com dados mockados, conforme a orientação da [Reunião 04](reuniao-04.md) de que a prototipação no RAD corresponde ao frontend funcional. | A definir | Pendente |
-| **Validar no frontend com a cliente** | Eric Araújo | Conduzir a sessão de validação no frontend navegável, condição do [DoR](../../mvp/dor-dod.md#definition-of-ready-dor) para iniciar a lógica e a persistência. | A definir | Pendente |
+| **Validar o frontend navegável com a cliente** | Eric Araújo | Apresentar as diferenças registradas nesta ata, documentar quais serão mantidas ou ajustadas e registrar o resultado da avaliação. | A definir | Pendente |
 | **Obter ciência da cliente sobre esta ata** | Eric Araújo | Enviar esta ata à cliente para confirmação por escrito, já que a sessão não foi gravada. | A definir | Pendente |
 
 ---
@@ -73,3 +86,4 @@ Os requisitos citados estão especificados no [Capítulo 8 — Especificação d
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `1.0` | 28/10/2026 | Registro da sessão presencial de 02/10/2026 de validação do protótipo de alta fidelidade no Figma, elaborado a partir do relato do condutor da sessão. | Paulo Nery | — |
+| `1.1` | 30/11/2026 | Registro da comparação posterior entre o protótipo no Figma e o frontend local; validação com a cliente permanece pendente. | Matheus Saraiva | Matheus Ribeiro |

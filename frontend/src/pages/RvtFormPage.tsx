@@ -67,7 +67,15 @@ interface FotoSelecionada {
   previewUrl?: string;
 }
 
-export default function RvtFormPage() {
+export default function RvtFormPage({
+  emModal = false,
+  onConcluir,
+  onCancelar,
+}: {
+  emModal?: boolean
+  onConcluir?: () => void
+  onCancelar?: () => void
+} = {}) {
   const navigate = useNavigate();
   const toast = useToast();
 
@@ -302,7 +310,7 @@ export default function RvtFormPage() {
     const novos: Record<string, string> = {};
 
     if (!contratoId) {
-      novos.contrato = "Selecione o contrato de obra ativo (RN04).";
+      novos.contrato = "Selecione o contrato de obra ativo.";
     }
 
     if (!dataJornada) {
@@ -318,12 +326,12 @@ export default function RvtFormPage() {
     } else if (horasNum > horasDisponiveis) {
       novos.horas =
         horasJaApontadas > 0
-          ? `Você já apontou ${formatarHoras(horasJaApontadas)} nesta data. Restam ${formatarHoras(horasDisponiveis)} (RN05).`
-          : `O limite é de ${LIMITE_HORAS_DIARIAS}h por dia (RN05).`;
+          ? `Você já apontou ${formatarHoras(horasJaApontadas)} nesta data. Restam ${formatarHoras(horasDisponiveis)}.`
+          : `O limite é de ${LIMITE_HORAS_DIARIAS}h por dia.`;
     }
 
     if (escopoLen < ESCOPO_MIN_CARACTERES) {
-      novos.escopo = `Descreva o serviço executado com pelo menos ${ESCOPO_MIN_CARACTERES} caracteres (RN06).`;
+      novos.escopo = `Descreva o serviço executado com pelo menos ${ESCOPO_MIN_CARACTERES} caracteres.`;
     } else if (escopoLen > ESCOPO_MAX_CARACTERES) {
       novos.escopo = `O escopo deve ter no máximo ${ESCOPO_MAX_CARACTERES} caracteres.`;
     }
@@ -367,7 +375,8 @@ export default function RvtFormPage() {
       } else {
         toast.success("Apontamento enviado para homologação da supervisão.");
       }
-      navigate("/rvt/historico");
+      if (onConcluir) onConcluir();
+      else navigate("/rvt/historico");
     } catch (err: unknown) {
       // O rascunho continua salvo: nada é perdido se o envio falhar
       toast.error(err instanceof Error ? err.message : "Erro ao enviar o apontamento.");
@@ -410,7 +419,8 @@ export default function RvtFormPage() {
             : "Retificação salva. O apontamento segue pendente de homologação."
         );
       }
-      navigate("/rvt/historico");
+      if (onConcluir) onConcluir();
+      else navigate("/rvt/historico");
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Erro ao salvar a retificação.");
     } finally {
@@ -427,8 +437,9 @@ export default function RvtFormPage() {
       : "Retificar Apontamento";
 
   return (
-    <div className="space-y-5 sm:space-y-6 pb-4 sm:pb-12 max-w-3xl mx-auto">
+    <div className={emModal ? "space-y-5" : "space-y-5 sm:space-y-6 pb-4 sm:pb-12 max-w-3xl mx-auto"}>
       {/* Cabeçalho */}
+      {!emModal && (
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
         <div className="flex items-center gap-3">
           <Link
@@ -442,7 +453,7 @@ export default function RvtFormPage() {
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl sm:text-2xl font-bold text-dark">{titulo}</h1>
               <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-                {modoRetificacao ? "RF35 · CAR-02" : "RF04 · CAR-02"}
+                {modoRetificacao ? "Retificação de RVT" : "Novo Apontamento"}
               </span>
             </div>
             <p className="text-xs text-muted mt-0.5">
@@ -460,6 +471,7 @@ export default function RvtFormPage() {
           </p>
         )}
       </div>
+      )}
 
       {/* RF35 / RN02 — trava, parecer da rejeição e prazo */}
       {original && motivoTrava && (
@@ -536,7 +548,7 @@ export default function RvtFormPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            {/* Contrato (RN04) */}
+            {/* Contrato */}
             <div className="space-y-1.5 sm:col-span-2">
               <label htmlFor="contrato" className="block text-xs font-semibold text-dark tracking-wide">
                 Contrato de Obra *
@@ -591,7 +603,7 @@ export default function RvtFormPage() {
               {errors.data && <p className="text-xs text-primary font-medium">{errors.data}</p>}
             </div>
 
-            {/* Horas trabalhadas (RN05) */}
+            {/* Horas trabalhadas */}
             <div className="space-y-1.5">
               <label htmlFor="horas" className="block text-xs font-semibold text-dark tracking-wide">
                 Horas Trabalhadas *
@@ -661,7 +673,7 @@ export default function RvtFormPage() {
                 <p id="horas-ajuda" className="text-xs text-muted">
                   {horasJaApontadas > 0
                     ? `Já apontado em ${formatarDataJornada(dataJornada)}: ${formatarHoras(horasJaApontadas)} · disponível: ${formatarHoras(horasDisponiveis)}`
-                    : `Limite de ${LIMITE_HORAS_DIARIAS}h por dia, somando todos os apontamentos (RN05)`}
+                    : `Limite de ${LIMITE_HORAS_DIARIAS}h por dia, somando todos os apontamentos`}
                 </p>
               )}
             </div>
@@ -701,7 +713,7 @@ export default function RvtFormPage() {
               {errors.escopo ? (
                 <p className="text-xs text-primary font-medium">{errors.escopo}</p>
               ) : (
-                <p className="text-xs text-muted">Mínimo de {ESCOPO_MIN_CARACTERES} caracteres (RN06)</p>
+                <p className="text-xs text-muted">Mínimo de {ESCOPO_MIN_CARACTERES} caracteres</p>
               )}
               <span
                 className={`text-xs font-medium shrink-0 ${
@@ -839,7 +851,7 @@ export default function RvtFormPage() {
           <Button
             type="button"
             variant="ghost"
-            onClick={() => navigate("/rvt/historico")}
+            onClick={() => (onCancelar ? onCancelar() : navigate("/rvt/historico"))}
             disabled={isSubmitting}
             className="hidden sm:inline-flex"
           >

@@ -4,16 +4,18 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
   PayloadTooLargeException,
   UnprocessableEntityException,
 } from '@nestjs/common';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import {
   Prisma,
   StatusContratoObra,
   StatusRvt,
   TipoEventoRvt,
 } from '../generated/prisma/client.js';
-import type { ReadStream } from 'node:fs';
+import { garantirPeriodoAberto } from '../fechamento/periodo-fechado.util.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CriarRvtDto } from './dto/criar-rvt.dto.js';
 import type { DeliberarRvtDto } from './dto/deliberar-rvt.dto.js';
@@ -105,7 +107,7 @@ export interface LeitorEvidencia {
 }
 
 export interface ArquivoEvidencia {
-  conteudo: ReadStream;
+  conteudo: Buffer;
   mimeType: string;
   nomeOriginal: string;
 }
@@ -208,14 +210,26 @@ export class RvtService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: EvidenciasStorageService,
+    @Optional() private readonly auditoria?: AuditoriaService,
   ) {}
 
-  listarContratosAtivos(): Promise<ContratoObraResumo[]> {
-    return this.prisma.contratoObra.findMany({
+  async listarContratosAtivos(): Promise<ContratoObraResumo[]> {
+    const obras = await this.prisma.contratoObra.findMany({
       where: { status: StatusContratoObra.ATIVO },
-      select: { id: true, codigo: true, nome: true, cliente: true },
+      select: {
+        id: true,
+        codigo: true,
+        nome: true,
+        cliente: true,
+        clienteCadastro: { select: { nome: true } },
+      },
       orderBy: { codigo: 'asc' },
     });
+    // Prefere o cadastro de clientes (DER); senão, o nome em texto livre (CAR-05)
+    return obras.map(({ cliente, clienteCadastro, ...obra }) => ({
+      ...obra,
+      cliente: clienteCadastro?.nome ?? cliente,
+    }));
   }
 
   /** Transação serializável: evita furar o teto diário e decisões cruzadas */
@@ -284,6 +298,8 @@ export class RvtService {
           'Selecione um contrato de obra ativo para registrar o apontamento (RN04).',
         );
       }
+      // RF06 — quinzena homologada não recebe novos apontamentos
+      await garantirPeriodoAberto(tx, dataJornada, 'O apontamento');
 
       await this.garantirSaldoDiario(
         tx,
@@ -336,6 +352,7 @@ export class RvtService {
         },
       });
       garantirAlteravelPeloAutor(atual, autor.colaboradorId, agora);
+      await garantirPeriodoAberto(tx, atual.dataJornada, 'O apontamento');
 
       const alteracoes: Record<string, { de: unknown; para: unknown }> = {};
       const horasAtuais = Number(atual.horasTrabalhadas);
@@ -414,10 +431,12 @@ export class RvtService {
             colaboradorId: true,
             status: true,
             janelaRetificacaoInicio: true,
+            dataJornada: true,
             evidencias: { where: { id: evidenciaId } },
           },
         });
         garantirAlteravelPeloAutor(atual, autor.colaboradorId, agora);
+        await garantirPeriodoAberto(tx, atual.dataJornada, 'O apontamento');
         if (atual.status !== StatusRvt.PENDENTE) {
           throw new UnprocessableEntityException(
             'Reenvie o apontamento rejeitado antes de alterar os anexos.',
@@ -491,6 +510,7 @@ export class RvtService {
         select: {
           colaboradorId: true,
           status: true,
+          dataJornada: true,
           contrato: { select: { gestorResponsavelId: true } },
         },
       });
@@ -509,12 +529,15 @@ export class RvtService {
           'Somente apontamentos pendentes de homologação podem ser deliberados.',
         );
       }
+      await garantirPeriodoAberto(tx, atual.dataJornada, 'O apontamento');
 
       const rejeitar = dto.decisao === 'REJEITAR';
       return tx.rvt.update({
         where: { id: rvtId },
         data: {
           status: rejeitar ? StatusRvt.REJEITADO : StatusRvt.HOMOLOGADO,
+          // DER: apontamentos.gestor — colaborador que avaliou
+          gestorId: gestor.colaboradorId ?? null,
           // A notificação da rejeição inicia o prazo de reenvio (RN02)
           ...(rejeitar ? { janelaRetificacaoInicio: agora } : {}),
           historico: {
@@ -529,6 +552,17 @@ export class RvtService {
         },
         include: INCLUDE_RVT,
       });
+    });
+    await this.auditoria?.registrar({
+      modulo: 'RVT',
+      acao: dto.decisao === 'REJEITAR' ? 'RVT_REJEITADO' : 'RVT_HOMOLOGADO',
+      entidade: 'Rvt',
+      entidadeId: rvtId,
+      registro: `RVT ${rvt.contrato.codigo} · ${rvt.dataJornada.toISOString().slice(0, 10)}`,
+      antes: 'PENDENTE',
+      depois: rvt.status,
+      motivo: dto.parecer ?? 'Conferência técnica de evidências',
+      autorId: gestor.usuarioId,
     });
     return mapearRvtGestor(rvt, agora);
   }
@@ -551,6 +585,7 @@ export class RvtService {
         colaboradorId: true,
         status: true,
         janelaRetificacaoInicio: true,
+        dataJornada: true,
         _count: { select: { evidencias: true } },
       },
     });
@@ -561,6 +596,7 @@ export class RvtService {
     }
     // Inclui a trava da janela de cinco dias úteis (RN02)
     garantirAlteravelPeloAutor(rvt, colaboradorId, agora);
+    await garantirPeriodoAberto(this.prisma, rvt.dataJornada, 'O apontamento');
     if (rvt._count.evidencias + arquivos.length > MAX_EVIDENCIAS_POR_RVT) {
       throw new UnprocessableEntityException(
         `Cada apontamento aceita no máximo ${MAX_EVIDENCIAS_POR_RVT} evidências.`,
@@ -718,21 +754,25 @@ export class RvtService {
       );
     }
 
-    const resultado = await this.prisma.rvt.updateMany({
-      where: { id: rvtId, status: StatusRvt.PENDENTE },
-      data: {
-        status: decisao,
-        justificativaRejeicao:
-          decisao === 'REJEITADO' ? motivo : null,
-      },
+    const resultado = await this.emTransacaoSerializavel(async (tx) => {
+      const existente = await tx.rvt.findUnique({
+        where: { id: rvtId },
+        select: { dataJornada: true },
+      });
+      if (!existente) throw new NotFoundException('Apontamento não encontrado.');
+      await garantirPeriodoAberto(tx, existente.dataJornada, 'O apontamento');
+
+      return tx.rvt.updateMany({
+        where: { id: rvtId, status: StatusRvt.PENDENTE },
+        data: {
+          status: decisao,
+          justificativaRejeicao:
+            decisao === 'REJEITADO' ? motivo : null,
+        },
+      });
     });
 
     if (resultado.count === 0) {
-      const existente = await this.prisma.rvt.findUnique({
-        where: { id: rvtId },
-        select: { id: true },
-      });
-      if (!existente) throw new NotFoundException('Apontamento não encontrado.');
       throw new ConflictException(
         'Somente apontamentos pendentes podem ser decididos.',
       );
@@ -741,6 +781,17 @@ export class RvtService {
     const atualizado = await this.prisma.rvt.findUniqueOrThrow({
       where: { id: rvtId },
       include: INCLUDE_RVT,
+    });
+
+    await this.auditoria?.registrar({
+      modulo: 'RVT',
+      acao: decisao === 'HOMOLOGADO' ? 'RVT_HOMOLOGADO_FINANCEIRO' : 'RVT_REJEITADO_FINANCEIRO',
+      entidade: 'Rvt',
+      entidadeId: rvtId,
+      registro: `RVT ${atualizado.contrato.codigo} · ${atualizado.dataJornada.toISOString().slice(0, 10)}`,
+      antes: 'PENDENTE',
+      depois: decisao,
+      motivo: decisao === 'REJEITADO' ? motivo : 'Homologação administrativa financeira',
     });
 
     return mapearRvt(atualizado);

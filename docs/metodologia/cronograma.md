@@ -1,6 +1,6 @@
 # Cronograma
 
-O planejamento metodológico, as folgas e o método de atualização de requisitos estão no capítulo [Planejamento](planejamento.md). Para a inspeção minuciosa das atividades e entregáveis de cada semana, consulte o [Detalhamento de Ciclos & Semanas](detalhamento-ciclos.md).
+O planejamento metodológico, as folgas e o método de atualização de requisitos estão no capítulo [Planejamento](planejamento.md). Abaixo estão o calendário mensal de eventos e o detalhamento operacional de cada ciclo e semana.
 
 ---
 
@@ -525,7 +525,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Reunião 01 (Cliente DUOC)</span>
                 <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Entrevista semiestruturada e elicitação inicial de requisitos.</span>
+                <span class="tooltip-chip-desc">Entrevista semiestruturada e elicitação inicial de requisitos. Evidência: Ata 01.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -752,7 +752,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Reunião 04 (Alinhamento)</span>
                 <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Validação das regras de apontamento de campo e despesas.</span>
+                <span class="tooltip-chip-desc">Validação das regras de apontamento de campo e despesas. Evidência: Ata 04.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -873,7 +873,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Reunião 05 com a cliente (Prioriz. 4x4)</span>
                 <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">A cliente validou a priorização apresentada e aprovou com ressalvas o MVP. A equipe incluiu RF11 (indicadores de custo), rebaixou RF21 (estorno financeiro), excluiu RF16 e postergou RNF01 (modo offline). [Ver Ata 05](../governanca/atas/reuniao-05.md).</span>
+                <span class="tooltip-chip-desc">A cliente validou a priorização apresentada e aprovou com ressalvas o MVP. A equipe incluiu RF11 (indicadores de custo), rebaixou RF21 (estorno financeiro), excluiu RF16 e postergou RNF01 (modo offline). [Ver Ata 05](../governanca/atas/reuniao-05.md). Evidência: Ata 05.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -1045,7 +1045,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Validação Figma (Ata 06)</span>
                 <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Aprovação presencial dos fluxos no Figma com Maria Beatryz.</span>
+                <span class="tooltip-chip-desc">Aprovação presencial dos fluxos no Figma com Maria Beatryz. Evidência: Ata 06 (avaliação sobre o protótipo no Figma); a validação do frontend navegável com a cliente ocorreu em 22/11 (Ata 08).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -1873,7 +1873,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Fecho Incr. 1 (DoD)</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Incremento 1 concluído com DoR e DoD 100% verificados.</span>
+                <span class="tooltip-chip-desc">Incremento 1 concluído com DoR e DoD 100% verificados. Homologado com a cliente em 22/11 (Ata 08).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -1885,7 +1885,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Gravação Vídeo Técnico PC3</span>
                 <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Gravação da demonstração do software em execução (16/11).</span>
+                <span class="tooltip-chip-desc">Gravação da demonstração do software em execução (16/11). Evidência: Ata 07.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -1908,18 +1908,6 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">17</span>
           </div>
           <div class="uui-events-stack">
-          <a href="../detalhamento-ciclos/#semana-10" class="uui-event-chip green" data-category="ritos">
-              <span class="uui-chip-content">
-                <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Sessão de Homologação Incr. 1</span>
-              </span>
-              <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Sessão de Homologação Incr. 1</span>
-                <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Validação e homologação sociotécnica do Incremento 1 com Maria Beatryz.</span>
-                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
-              </span>
-            </a>
           <!-- <a href="../detalhamento-ciclos/#semana-11" class="uui-event-chip purple" data-category="ritos">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
@@ -1971,7 +1959,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Motor Financeiro (CAR-03)</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Implementação dos algoritmos de apuração de diárias e comissões.</span>
+                <span class="tooltip-chip-desc">Implementação dos algoritmos de apuração de diárias e comissões. Previsto em 18/11 no Ciclo 2; a construção foi replanejada para o Incremento 3 (iniciada em 22/11).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -1983,7 +1971,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Prestação de Contas / Reembolsos (CAR-04)</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Implementação dos algoritmos de prestação de contas e reembolsos.</span>
+                <span class="tooltip-chip-desc">Implementação dos algoritmos de prestação de contas e reembolsos. Previsto em 18/11 no Ciclo 2; a construção foi replanejada para o Incremento 3 (iniciada em 22/11).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2037,18 +2025,6 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">20</span>
           </div>
           <div class="uui-events-stack">
-            <a href="../detalhamento-ciclos/#semana-11" class="uui-event-chip green" data-category="ritos">
-              <span class="uui-chip-content">
-                <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Sessão de Homologação Incr. 2</span>
-              </span>
-              <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Sessão de Homologação Incr. 2</span>
-                <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Validação e homologação sociotécnica do Incremento 2 (RVT, apontamento e diárias) com a cliente.</span>
-                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
-              </span>
-            </a>
           </div>
         </td>
         <td class="uui-cal-cell cycle-2">
@@ -2064,7 +2040,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Ajustes Pós-Homologação Incr. 2</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Correções finais e testes dos apontamentos da homologação do Incremento 2.</span>
+                <span class="tooltip-chip-desc">Correções finais e testes dos apontamentos da homologação do Incremento 2. Prevista em 21/11; a homologação ocorreu em 22/11 sem apontamentos da cliente registrados na Ata 08.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2075,6 +2051,18 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">22</span>
           </div>
           <div class="uui-events-stack">
+            <a href="../../governanca/atas/reuniao-08/" class="uui-event-chip green" data-category="ritos">
+              <span class="uui-chip-content">
+                <span class="uui-chip-dot"></span>
+                <span class="uui-chip-title">Homologação Incr. 1 e 2 (Ata 08)</span>
+              </span>
+              <span class="uui-chip-tooltip">
+                <span class="tooltip-chip-title">Homologação Incr. 1 e 2 (Ata 08)</span>
+                <span class="tooltip-chip-meta">Rito / Reunião</span>
+                <span class="tooltip-chip-desc">Sessão conjunta de homologação dos Incrementos 1 e 2 com Maria Beatryz, realizada em 22/11. Replanejada: homologação do Incr. 1 prevista em 17/11 e do Incr. 2 prevista em 20/11. Evidência: Ata 08.</span>
+                <span class="tooltip-chip-action">Clique para abrir a Ata 08 ↗</span>
+              </span>
+            </a>
             <a href="../detalhamento-ciclos/#semana-11" class="uui-event-chip green" data-cycle-boundary="true" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
@@ -2083,7 +2071,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Fecho Incr. 2 (DoD)</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Verificação final do DoD e encerramento do Incremento 2 (Ciclo 2).</span>
+                <span class="tooltip-chip-desc">Verificação final do DoD e encerramento do Incremento 2 (Ciclo 2). Concluído em 22/11 (Ata 08).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2095,7 +2083,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Início Incr. 3: Motor &amp; Reembolsos (CAR-03/04)</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Codificação do Motor Financeiro (CAR-03) e Reembolsos (CAR-04) no início do Incremento 3.</span>
+                <span class="tooltip-chip-desc">Codificação do Motor Financeiro (CAR-03) e Reembolsos (CAR-04) no início do Incremento 3. Iniciado em 22/11, conforme Ata 08.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2108,6 +2096,13 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">23</span>
           </div>
           <div class="uui-events-stack">
+          </div>
+        </td>
+        <td class="uui-cal-cell cycle-3">
+          <div class="uui-cell-top">
+            <span class="uui-cell-num">24</span>
+          </div>
+          <div class="uui-events-stack">
             <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip purple" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
@@ -2115,8 +2110,8 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               </span>
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Verif. Aritmética (CAR-03/04)</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Verificação aritmética de diárias, encargos e reembolsos frente às planilhas da DUOC.</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 24/11</span>
+                <span class="tooltip-chip-desc">Verificação aritmética de diárias, comissões e reembolsos frente às planilhas da DUOC (24/11).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2127,39 +2122,8 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               </span>
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Rateio por Contrato (CAR-05)</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Implementação do módulo de rateio por contrato, fechamento de folha e relatórios.</span>
-                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
-              </span>
-            </a>
-          </div>
-        </td>
-        <td class="uui-cal-cell cycle-3">
-          <div class="uui-cell-top">
-            <span class="uui-cell-num">24</span>
-          </div>
-          <div class="uui-events-stack">
-            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip blue" data-category="rad">
-              <span class="uui-chip-content">
-                <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Indicadores &amp; Staging (CAR-05)</span>
-              </span>
-              <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Indicadores &amp; Staging (CAR-05)</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Publicação do módulo de rateio por contrato e indicadores de custos do MVP em Staging.</span>
-                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
-              </span>
-            </a>
-            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip blue" data-category="rad">
-              <span class="uui-chip-content">
-                <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Trilha de Auditoria (CAR-08)</span>
-              </span>
-              <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Trilha de Auditoria (CAR-08)</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Implementação da trilha de auditoria imutável para lançamentos, aprovações e fechamentos.</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 24/11</span>
+                <span class="tooltip-chip-desc">Implementação do módulo de rateio por contrato, fechamento quinzenal de diárias técnicas e comissões contratuais (PRs #220, #227).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2170,27 +2134,27 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">25</span>
           </div>
           <div class="uui-events-stack">
-            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip green" data-category="rad">
+            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip blue" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">DoR Incr. 3 &amp; Critérios</span>
+                <span class="uui-chip-title">Indicadores &amp; Staging (CAR-05)</span>
               </span>
               <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">DoR Incr. 3 &amp; Critérios</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Verificação do DoR e prontidão dos requisitos do Incremento 3 antes da homologação.</span>
+                <span class="tooltip-chip-title">Indicadores &amp; Staging (CAR-05)</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 25/11</span>
+                <span class="tooltip-chip-desc">Publicação do módulo de rateio por contrato e indicadores de custos do MVP (RF10, RF11, PR #220).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
-            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip purple" data-category="rad">
+            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip blue" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Testes Unitários, Carga &amp; Regressão</span>
+                <span class="uui-chip-title">Trilha de Auditoria (CAR-08)</span>
               </span>
               <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Testes Unitários, Carga &amp; Regressão</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Aprovação da suíte de testes unitários e de regressão, além da aferição de RNF01 e RNF02.</span>
+                <span class="tooltip-chip-title">Trilha de Auditoria (CAR-08)</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 25/11</span>
+                <span class="tooltip-chip-desc">Log append-only, consulta /auditoria (RF15) e exportação CSV/JSON (RF16) antecipados para o MVP (PR #223).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2201,39 +2165,39 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">26</span>
           </div>
           <div class="uui-events-stack">
-            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip green" data-category="ritos">
+            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip green" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Sessão de Homologação Incr. 3 (UAT)</span>
+                <span class="uui-chip-title">DoR Incr. 3 &amp; Critérios</span>
               </span>
               <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Sessão de Homologação Incr. 3 (UAT)</span>
-                <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Validação e homologação sociotécnica do Incremento 3 com Maria Beatryz.</span>
+                <span class="tooltip-chip-title">DoR Incr. 3 &amp; Critérios</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 26/11</span>
+                <span class="tooltip-chip-desc">Reconciliação do DoR e prontidão dos requisitos do Incremento 3.</span>
+                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
+              </span>
+            </a>
+            <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip purple" data-category="rad">
+              <span class="uui-chip-content">
+                <span class="uui-chip-dot"></span>
+                <span class="uui-chip-title">Testes Unitários, Carga &amp; Regressão</span>
+              </span>
+              <span class="uui-chip-tooltip">
+                <span class="tooltip-chip-title">Testes Unitários, Carga &amp; Regressão</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 26/11</span>
+                <span class="tooltip-chip-desc">Aprovação das suítes Vitest de backend e frontend (PRs #220, #221, #223, #227, #229).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
             <a href="../detalhamento-ciclos/#semana-12" class="uui-event-chip green" data-cycle-boundary="true" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Fecho Incr. 3 (DoD)</span>
+                <span class="uui-chip-title">Fecho Técnico Incr. 3 &amp; Início Cutover</span>
               </span>
               <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Fecho Incr. 3 (DoD)</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Verificação do DoD e encerramento do Incremento 3 antes do cutover.</span>
-                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
-              </span>
-            </a>
-            <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip blue" data-cycle-boundary="true" data-category="rad">
-              <span class="uui-chip-content">
-                <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Início Cutover &amp; Saneamento</span>
-              </span>
-              <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Início Cutover &amp; Saneamento</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Início imediato do Cutover após o fechamento do Incremento 3.</span>
+                <span class="tooltip-chip-title">Fecho Técnico Incr. 3 &amp; Início Cutover</span>
+                <span class="tooltip-chip-meta">Ciclo RAD · 26/11</span>
+                <span class="tooltip-chip-desc">Encerramento técnico do Incremento 3 e passagem para a janela de Cutover (Ciclo 4).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2244,15 +2208,15 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <span class="uui-cell-num">27</span>
           </div>
           <div class="uui-events-stack">
-            <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip orange" data-category="rad">
+            <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip orange" data-cycle-boundary="true" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
                 <span class="uui-chip-title">Janela Correção Pós-UAT</span>
               </span>
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Janela Correção Pós-UAT</span>
-                <span class="tooltip-chip-meta">Marco Avaliativo</span>
-                <span class="tooltip-chip-desc">Abertura antecipada do buffer para correção de falhas apontadas no UAT.</span>
+                <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 27/11</span>
+                <span class="tooltip-chip-desc">Abertura da janela de correção de apontamentos e preparação do ambiente para cutover.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2263,8 +2227,8 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               </span>
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Estabilização &amp; Prep. Produção</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Ajustes pós-UAT e preparação do ambiente de produção para o cutover.</span>
+                <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 27/11</span>
+                <span class="tooltip-chip-desc">Integração contínua com Supabase/PostgreSQL e ajustes de estabilidade.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2282,8 +2246,20 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               </span>
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Saneamento &amp; Ajustes Finais</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Correção das falhas remanescentes e estabilização do ambiente de produção.</span>
+                <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 28/11</span>
+                <span class="tooltip-chip-desc">Correção de ajustes remanescentes, RBAC e preparação dos dados de homologação.</span>
+                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
+              </span>
+            </a>
+            <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip blue" data-category="rad">
+              <span class="uui-chip-content">
+                <span class="uui-chip-dot"></span>
+                <span class="uui-chip-title">Cutover &amp; Deploy Produção</span>
+              </span>
+              <span class="uui-chip-tooltip">
+                <span class="tooltip-chip-title">Cutover &amp; Deploy Produção</span>
+                <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 28/11</span>
+                <span class="tooltip-chip-desc">Deploy em ambiente de produção/Supabase, publicação do Manual Operacional e validação inicial.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2297,12 +2273,12 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip purple" data-category="rad">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Regressão &amp; Manual Operacional</span>
+                <span class="uui-chip-title">Regressão &amp; Consolidação PRs</span>
               </span>
               <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Regressão &amp; Manual Operacional</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Testes de regressão, revisão final de requisitos e consolidação do Manual do Usuário.</span>
+                <span class="tooltip-chip-title">Regressão &amp; Consolidação PRs</span>
+                <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 29/11</span>
+                <span class="tooltip-chip-desc">Consolidação dos PRs #220, #221, #223, #227 e #229, regressão e revisão de requisitos.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2318,24 +2294,12 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
             <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip green" data-category="ritos">
               <span class="uui-chip-content">
                 <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Sessão de Homologação Incr. 4 / Final &amp; Aceite</span>
+                <span class="uui-chip-title">Homologação UAT &amp; Revisão Final</span>
               </span>
               <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Sessão de Homologação Incr. 4 / Final &amp; Aceite</span>
-                <span class="tooltip-chip-meta">Rito / Reunião</span>
-                <span class="tooltip-chip-desc">Homologação conclusiva do Incremento 4 (Cutover) e assinatura do Termo de Aceite com a cliente.</span>
-                <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
-              </span>
-            </a>
-            <a href="../detalhamento-ciclos/#semana-13" class="uui-event-chip blue" data-category="rad">
-              <span class="uui-chip-content">
-                <span class="uui-chip-dot"></span>
-                <span class="uui-chip-title">Cutover &amp; Deploy Produção</span>
-              </span>
-              <span class="uui-chip-tooltip">
-                <span class="tooltip-chip-title">Cutover &amp; Deploy Produção</span>
-                <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Deploy final em produção, publicação do Manual Operacional e dry-run da entrega.</span>
+                <span class="tooltip-chip-title">Homologação UAT &amp; Revisão Final</span>
+                <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 30/11</span>
+                <span class="tooltip-chip-desc">Validação final das telas, recuperação de acesso (RF17), evidências de testes, DoR/DoD e UAT com a cliente.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2623,9 +2587,9 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
     <span class="uui-cycle-legend-title">Ciclos / Incrementos:</span>
     <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-0"></span>Ciclo 0 — Organização, Estrutura &amp; Prep. (03/11 – 09/11)</span>
     <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-1"></span>Ciclo 1 / Incr. 1 — Cadastro, Auth &amp; RBAC (10/11 – 16/11)</span>
-    <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-2"></span>Ciclo 2 / Incr. 2 — Lançamentos, RVT &amp; Diárias (17/11 – 21/11)</span>
-    <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-3"></span>Ciclo 3 / Incr. 3 — Fechamento, Folha &amp; UAT (22/11 – 26/11)</span>
-    <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-4"></span>Ciclo 4 / Cutover — Transição, Aceite &amp; Entrega Final (27/11 – 03/12)</span>
+    <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-2"></span>Ciclo 2 / Incr. 2 — Lançamentos, RVT &amp; Diárias (16/11 – 22/11)</span>
+    <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-3"></span>Ciclo 3 / Incr. 3 — Fechamento de Diárias e Comissões &amp; UAT (22/11 – 26/11)</span>
+    <span class="uui-cycle-legend-item"><span class="uui-cycle-swatch cycle-4"></span>Ciclo 4 / Cutover — Transição, Aceite &amp; Entrega Final (26/11 – 03/12)</span>
   </div>
   </div>
 
@@ -2639,3 +2603,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
 | `2.0` | 21/09/2026 | Reestruturação metodológica com desacoplamento dos marcos acadêmicos dos ciclos RAD e prototipagem UI-First. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `3.0` | 10/11/2026 | Replanejamento executado dos ciclos RAD, atualização para 40 RFs e método de controle no RAD. | Eric Araújo | Paulo Nery |
 | `3.3` | 16/11/2026 | Otimização da experiência: consolidação dos incrementos, calendário semestral interativo e links para detalhamento semanal. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `3.4` | 25/11/2026 | Ciclo 3 renomeado de "Fechamento, Folha & UAT" para "Fechamento de Diárias e Comissões & UAT", sem folha CLT no escopo (FB-19). | Paulo Nery | — |
+| `3.5` | 29/11/2026 | Correções do feedback docente da Unidade 3: quadro geral planejado × realizado reconciliado com o detalhamento; incrementos funcionais e dependências (RF04 → RF32 → RF05; RF33/RF34 → RF09); validações com a cliente × DoR (Figma × frontend navegável); capacidade e replanejamento do Ciclo 3 (até 30/11) e do Ciclo 4; escopo da trilha de auditoria (CAR-08) no MVP; marcador de hoje e evidências no calendário; homologação dos Incrementos 1 e 2 em 22/11/2026 (Ata 08). | Eric Araújo | — |
+| `3.6` | 29/11/2026 | Simplificação do capítulo: remoção do quadro geral planejado × realizado, da tabela de validações × DoR e da seção de capacidade da Semana 12; conversão dos Incrementos Funcionais e Dependências em cards interativos com foco no Incremento 3 atual e resumo da jornada crítica por incremento. | Eric Araújo | — |
+| `3.7` | 29/11/2026 | Descontinuação de `detalhamento-ciclos.md` com unificação do detalhamento semana a semana neste capítulo; incorporação dos quadros "O que se resume somente a este incremento" e "O que depende de incrementos futuros" nos cards dos Ciclos 1 a 4 e remoção da seção separada de Incrementos Funcionais do MVP e Dependências. | Eric Araújo | — |

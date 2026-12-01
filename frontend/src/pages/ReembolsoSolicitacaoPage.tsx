@@ -27,7 +27,13 @@ function emCentavos(valor: string): number | null {
 function dinheiro(c: number) { return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100) }
 
 /** RF07 — envio real autenticado por JWT, sem fallback para mocks. */
-export default function ReembolsoSolicitacaoPage() {
+export default function ReembolsoSolicitacaoPage({
+  emModal = false,
+  onConcluir,
+}: {
+  emModal?: boolean
+  onConcluir?: () => void
+} = {}) {
   const { usuario } = useAuth()
   const podeVincularRvt = possuiPapel(usuario?.papel, PERMISSOES.historicoRvt)
   const [contratos,setContratos] = useState<ContratoReembolso[]>([])
@@ -97,21 +103,24 @@ export default function ReembolsoSolicitacaoPage() {
     try {
       const novo = await ReembolsosApi.criar({categoria,valorCentavos:centavos,dataDespesa,contratoId,rvtId:rvtId||null,descricao:descricao.trim(),comprovante})
       setCodigoCriado(novo.codigo)
+      onConcluir?.()
     } catch(e) {
       setErroFormulario(e instanceof Error ? e.message : 'Falha ao enviar solicitação.')
     } finally { setEnviando(false) }
   }
 
-  return <div className="space-y-6 pb-12">
-    <header className="border-b border-border pb-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h1 className="text-xl sm:text-2xl font-bold text-dark">Solicitar reembolso</h1>
-        <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-          RF07 · CAR-04
-        </span>
-      </div>
-      <p className="mt-1 text-xs text-muted leading-relaxed">Registre sua despesa operacional vinculada a um contrato de obra.</p>
-    </header>
+  return <div className={emModal ? 'space-y-5' : 'space-y-6 pb-12'}>
+    {!emModal && (
+      <header className="border-b border-border pb-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold text-dark">Solicitar reembolso</h1>
+          <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
+            Reembolsos
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-muted leading-relaxed">Registre sua despesa operacional vinculada a um contrato de obra.</p>
+      </header>
+    )}
     {codigoCriado ? <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 shadow-xs space-y-3">
       <h2 className="font-semibold text-lg">Solicitação enviada com sucesso</h2>
       <p>Protocolo <strong>{codigoCriado}</strong> registrado com status Pendente.</p>

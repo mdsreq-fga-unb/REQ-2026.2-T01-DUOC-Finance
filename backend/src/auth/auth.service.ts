@@ -1,3 +1,4 @@
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import {
   BadRequestException,
   ForbiddenException,
@@ -34,6 +35,72 @@ export interface LoginResposta {
   expiresIn: number;
   refreshExpiresIn: number;
   usuario: UsuarioResposta;
+}
+
+export interface RecuperacaoResposta {
+  mensagem: string;
+  expiraEmMinutos: number;
+  tokenDemonstracao?: string;
+  linkDemonstracao?: string;
+}
+
+const RECUPERACAO_TTL_MINUTOS = 30;
+
+interface PayloadRecuperacao {
+  tipo: 'recuperacao';
+  sub: string;
+  jti: string;
+  exp: number;
+  pwdAt: number;
+}
+
+function extrairTokenRecuperacao(tokenOuLink: string): string {
+  const limpo = tokenOuLink.trim();
+  if (!limpo) return '';
+  if (limpo.includes('token=')) {
+    const match = limpo.match(/[?&]token=([^&\s]+)/);
+    if (match?.[1]) return decodeURIComponent(match[1]);
+  }
+  return limpo;
+}
+
+function assinarTokenRecuperacao(payload: PayloadRecuperacao, segredo: string): string {
+  const dados = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const assinatura = createHmac('sha256', segredo).update(`recuperacao.${dados}`).digest('base64url');
+  return `${dados}.${assinatura}`;
+}
+
+function verificarTokenRecuperacao(token: string, segredo: string): PayloadRecuperacao {
+  const partes = token.split('.');
+  if (partes.length !== 2 || !partes[0] || !partes[1]) {
+    throw new BadRequestException('Link ou código de recuperação inválido.');
+  }
+  const [dados, assinatura] = partes;
+  const esperada = createHmac('sha256', segredo).update(`recuperacao.${dados}`).digest('base64url');
+  const bufA = Buffer.from(assinatura, 'utf8');
+  const bufB = Buffer.from(esperada, 'utf8');
+  if (bufA.length !== bufB.length || !timingSafeEqual(bufA, bufB)) {
+    throw new BadRequestException('Link ou código de recuperação inválido.');
+  }
+  let payload: PayloadRecuperacao;
+  try {
+    payload = JSON.parse(Buffer.from(dados, 'base64url').toString('utf8')) as PayloadRecuperacao;
+  } catch {
+    throw new BadRequestException('Link ou código de recuperação inválido.');
+  }
+  if (
+    payload.tipo !== 'recuperacao' ||
+    typeof payload.sub !== 'string' ||
+    typeof payload.jti !== 'string' ||
+    typeof payload.exp !== 'number' ||
+    typeof payload.pwdAt !== 'number'
+  ) {
+    throw new BadRequestException('Link ou código de recuperação inválido.');
+  }
+  if (Date.now() > payload.exp) {
+    throw new BadRequestException('O link ou código de recuperação expirou (validade de 30 minutos).');
+  }
+  return payload;
 }
 
 function segredoJwt(): string {
@@ -93,20 +160,20 @@ export class AuthService {
       agora.getTime() + BLOQUEIO_LOGIN_MINUTOS * 60 * 1000,
     );
     await this.prisma.$executeRaw`
-      UPDATE "usuarios"
-      SET "tentativas_falhas" =
+      UPDATE "usuario"
+      SET "tentativa_login" =
         CASE
-          WHEN "bloqueado_ate" IS NOT NULL AND "bloqueado_ate" <= ${agora}::timestamp
+          WHEN "bloqueio" IS NOT NULL AND "bloqueio" <= ${agora}::timestamp
             THEN 1
-          ELSE "tentativas_falhas" + 1
+          ELSE "tentativa_login" + 1
         END,
-        "bloqueado_ate" =
+        "bloqueio" =
           CASE
             WHEN (
               CASE
-                WHEN "bloqueado_ate" IS NOT NULL AND "bloqueado_ate" <= ${agora}::timestamp
+                WHEN "bloqueio" IS NOT NULL AND "bloqueio" <= ${agora}::timestamp
                   THEN 1
-                ELSE "tentativas_falhas" + 1
+                ELSE "tentativa_login" + 1
               END
             ) >= ${MAX_TENTATIVAS_LOGIN}
               THEN ${bloqueadoAte}::timestamp
@@ -114,7 +181,7 @@ export class AuthService {
           END
       WHERE "id" = ${usuarioId}
         AND "ativo" = TRUE
-        AND ("bloqueado_ate" IS NULL OR "bloqueado_ate" <= ${agora}::timestamp)
+        AND ("bloqueio" IS NULL OR "bloqueio" <= ${agora}::timestamp)
     `;
   }
 
@@ -152,7 +219,7 @@ export class AuthService {
         ativo: true,
         OR: [{ bloqueadoAte: null }, { bloqueadoAte: { lte: agora } }],
       },
-      data: { tentativasFalhas: 0, bloqueadoAte: null },
+      data: { tentativasFalhas: 0, bloqueadoAte: null, ultimoAcessoEm: agora },
     });
     if (reset.count !== 1) {
       throw new UnauthorizedException('Credenciais inválidas.');
@@ -278,6 +345,119 @@ export class AuthService {
         data: { revogadaEm: agora, refreshTokenHash: null },
       });
     });
+  }
+
+  private readonly tokensRecuperacaoUsados = new Set<string>();
+
+  /**
+   * RF17 — Solicitação de primeiro acesso ou recuperação de senha.
+   * Nunca revela se o e-mail ou CPF existe na base (não enumeração).
+   * Token possui uso único e validade de 30 minutos.
+   */
+  async solicitarRecuperacao(identificadorInformado: string): Promise<RecuperacaoResposta> {
+    const segredo = segredoJwt();
+    const bruto = identificadorInformado.trim();
+    const apenasDigitos = bruto.replace(/\D/g, '');
+    const ehEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bruto);
+    const ehCpf = !ehEmail && apenasDigitos.length === 11;
+
+    if (!ehEmail && !ehCpf) {
+      throw new BadRequestException('Informe um e-mail corporativo ou CPF válido.');
+    }
+
+    const usuario = ehEmail
+      ? await this.prisma.usuario.findUnique({ where: { email: bruto.toLowerCase() } })
+      : await this.prisma.usuario.findFirst({
+          where: { colaborador: { cpf: apenasDigitos } },
+        });
+
+    const respostaBase: RecuperacaoResposta = {
+      mensagem:
+        'Se o e-mail ou CPF informado estiver cadastrado e ativo, enviamos um link de acesso válido por 30 minutos.',
+      expiraEmMinutos: RECUPERACAO_TTL_MINUTOS,
+    };
+
+    if (!usuario || !usuario.ativo) {
+      return respostaBase;
+    }
+
+    const token = assinarTokenRecuperacao(
+      {
+        tipo: 'recuperacao',
+        sub: usuario.id,
+        jti: randomUUID(),
+        exp: Date.now() + RECUPERACAO_TTL_MINUTOS * 60 * 1000,
+        pwdAt: usuario.senhaAtualizadaEm.getTime(),
+      },
+      segredo,
+    );
+    const linkDemonstracao = `/login?token=${encodeURIComponent(token)}`;
+
+    if (process.env.NODE_ENV !== 'production') {
+      respostaBase.tokenDemonstracao = token;
+      respostaBase.linkDemonstracao = linkDemonstracao;
+    }
+
+    return respostaBase;
+  }
+
+  /**
+   * RF17 — Redefine a senha usando token/link de uso único válido por 30 minutos.
+   * Revoga todas as sessões ativas na mesma transação.
+   */
+  async redefinirSenha(tokenOuLink: string, novaSenha: string): Promise<void> {
+    if (novaSenha.length < 12 || Buffer.byteLength(novaSenha, 'utf8') > 72) {
+      throw new BadRequestException('A nova senha deve ter ao menos 12 caracteres e até 72 bytes.');
+    }
+
+    const segredo = segredoJwt();
+    const token = extrairTokenRecuperacao(tokenOuLink);
+    const payload = verificarTokenRecuperacao(token, segredo);
+
+    if (this.tokensRecuperacaoUsados.has(payload.jti)) {
+      throw new BadRequestException('Este link ou código de recuperação já foi utilizado.');
+    }
+
+    const usuario = await this.prisma.usuario.findUnique({ where: { id: payload.sub } });
+    if (!usuario || !usuario.ativo) {
+      throw new BadRequestException('Link ou código de recuperação inválido.');
+    }
+
+    if (usuario.senhaAtualizadaEm.getTime() !== payload.pwdAt) {
+      throw new BadRequestException('Este link ou código de recuperação já foi utilizado.');
+    }
+
+    if (await conferirSenha(novaSenha, usuario.senhaHash)) {
+      throw new BadRequestException('A nova senha deve ser diferente da senha atual.');
+    }
+
+    const novoHash = await gerarHashSenha(novaSenha);
+    const agora = new Date();
+
+    await this.prisma.$transaction(async (tx) => {
+      const atualizacao = await tx.usuario.updateMany({
+        where: {
+          id: usuario.id,
+          ativo: true,
+          senhaAtualizadaEm: usuario.senhaAtualizadaEm,
+        },
+        data: {
+          senhaHash: novoHash,
+          senhaAtualizadaEm: agora,
+          tentativasFalhas: 0,
+          bloqueadoAte: null,
+        },
+      });
+      if (atualizacao.count !== 1) {
+        throw new BadRequestException('Este link ou código de recuperação já foi utilizado.');
+      }
+      await tx.sessao.updateMany({
+        where: { usuarioId: usuario.id, revogadaEm: null },
+        data: { revogadaEm: agora, refreshTokenHash: null },
+      });
+    });
+
+    this.tokensRecuperacaoUsados.add(payload.jti);
   }
 
   /** RF18 — permite logout mesmo quando o access token já expirou. */

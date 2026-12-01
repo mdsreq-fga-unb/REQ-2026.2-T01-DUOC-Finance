@@ -1,9 +1,11 @@
 import {
-  BadRequestException, ConflictException, Injectable, NotFoundException, UnprocessableEntityException,
+  BadRequestException, ConflictException, Injectable, NotFoundException, Optional, UnprocessableEntityException,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { AuditoriaService } from '../auditoria/auditoria.service.js';
 import { Prisma, StatusContratoObra, StatusReembolso } from '../generated/prisma/client.js';
 import type { UsuarioAutenticado } from '../auth/jwt-auth.guard.js';
+import { garantirPeriodoAberto } from '../fechamento/periodo-fechado.util.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
   detectarTipoEvidencia, sanitizarNomeOriginal,
@@ -53,6 +55,7 @@ export class ReembolsosService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: ComprovanteStorageService,
+    @Optional() private readonly auditoria?: AuditoriaService,
   ) {}
 
   /** RF07 — grava solicitação e comprovante; o solicitante vem exclusivamente da sessão JWT. */
@@ -75,6 +78,8 @@ export class ReembolsosService {
     if (!contrato || contrato.status !== StatusContratoObra.ATIVO) {
       throw new UnprocessableEntityException('Selecione um contrato de obra ativo.');
     }
+    // RF06 — despesa de quinzena homologada exige estorno do fechamento
+    await garantirPeriodoAberto(this.prisma, new Date(`${dto.dataDespesa}T00:00:00.000Z`), 'A despesa');
 
     if (dto.rvtId) {
       const rvt = await this.prisma.rvt.findUnique({
@@ -184,9 +189,10 @@ export class ReembolsosService {
     dto: DeliberarReembolsoDto,
   ) {
     const atual = await this.prisma.solicitacaoReembolso.findUnique({
-      where: { id }, select: { id: true, valorCentavos: true, status: true },
+      where: { id }, select: { id: true, valorCentavos: true, status: true, dataDespesa: true },
     });
     if (!atual) throw new NotFoundException('Solicitação não encontrada.');
+    await garantirPeriodoAberto(this.prisma, atual.dataDespesa, 'A despesa');
     if (atual.status !== StatusReembolso.PENDENTE) {
       throw new ConflictException('Solicitação já deliberada.');
     }
@@ -204,15 +210,34 @@ export class ReembolsosService {
     const atualizado = await this.prisma.solicitacaoReembolso.findUniqueOrThrow({
       where: { id }, include: INCLUDE_REEMBOLSO,
     });
+    await this.auditoria?.registrar({
+      modulo: 'REEMBOLSOS',
+      acao: dto.decisao === 'APROVAR' ? 'REEMBOLSO_APROVADO' : 'REEMBOLSO_REJEITADO',
+      entidade: 'SolicitacaoReembolso',
+      entidadeId: id,
+      registro: `Deliberação ${atualizado.codigo}`,
+      antes: 'PENDENTE',
+      depois: atualizado.status,
+      motivo: dto.parecer,
+      autorId: usuarioId,
+      metadados: { valorCentavos: atualizado.valorCentavos },
+    });
     return respostaReembolso(atualizado);
   }
 
   /** RF07 — contratos ativos para vínculo de despesas por qualquer perfil habilitado. */
-  listarContratosAtivos() {
-    return this.prisma.contratoObra.findMany({
+  async listarContratosAtivos() {
+    const obras = await this.prisma.contratoObra.findMany({
       where: { status: StatusContratoObra.ATIVO },
-      select: { id: true, codigo: true, nome: true, cliente: true },
+      select: {
+        id: true, codigo: true, nome: true, cliente: true,
+        clienteCadastro: { select: { nome: true } },
+      },
       orderBy: { nome: 'asc' },
     });
+    // Prefere o cadastro de clientes (DER); senão, o nome em texto livre (CAR-05)
+    return obras.map(({ cliente, clienteCadastro, ...obra }) => ({
+      ...obra, cliente: clienteCadastro?.nome ?? cliente,
+    }));
   }
 }

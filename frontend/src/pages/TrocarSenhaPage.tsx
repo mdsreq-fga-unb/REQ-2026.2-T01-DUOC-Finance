@@ -45,7 +45,7 @@ export default function TrocarSenhaPage() {
       <section className="w-full max-w-md rounded-xl border border-border bg-surface p-7 shadow-sm">
         <h1 className="text-2xl font-bold text-dark">Atualizar senha</h1>
         <p className="mt-2 mb-6 text-sm text-muted">
-          RF24: sua senha deve ser renovada periodicamente. A troca encerrará todas as sessões anteriores.
+          Sua senha deve ser renovada periodicamente. A troca encerrará todas as sessões anteriores.
         </p>
         <form onSubmit={enviar} className="space-y-4">
           <Input label="E-mail corporativo" type="email" autoComplete="username" required value={email}

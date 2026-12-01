@@ -1,17 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
-import { ErroAuth } from '../services/auth.service'
+import { AuthApi, ErroAuth } from '../services/auth.service'
 import {
   Mail,
   Lock,
   Eye,
   EyeOff,
   ArrowRight,
+  ArrowLeft,
   Loader2,
-  HelpCircle,
-  X,
+  KeyRound,
   CheckCircle2,
 } from 'lucide-react'
 import Button from '../components/ui/Button'
@@ -30,17 +30,44 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [showDevShortcuts, setShowDevShortcuts] = useState(false)
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+        e.preventDefault()
+        setShowDevShortcuts((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   // Erros de validação cliente (RNF03)
   const [emailError, setEmailError] = useState('')
   const [passwordError, setPasswordError] = useState('')
 
-  // Modal de Primeiro Acesso / Recuperação (RF17)
-  const [isRecoveryModalOpen, setIsRecoveryModalOpen] = useState(false)
+  // Fluxo de Primeiro Acesso / Recuperação de Credenciais
+  const [modoAuth, setModoAuth] = useState<'login' | 'solicitar' | 'redefinir'>(() => {
+    const params = new URLSearchParams(window.location.search)
+    return params.get('token') ? 'redefinir' : 'login'
+  })
   const [recoveryIdentifier, setRecoveryIdentifier] = useState('')
   const [recoveryError, setRecoveryError] = useState('')
   const [recoverySuccess, setRecoverySuccess] = useState(false)
-  const [isRecovering] = useState(false) // Recuperação RF17 ainda não integrada
+  const [recoveryMensagem, setRecoveryMensagem] = useState('')
+  const [linkDemonstracao, setLinkDemonstracao] = useState('')
+  const [isRecovering, setIsRecovering] = useState(false)
+
+  const [resetToken, setResetToken] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    return params.get('token') ?? ''
+  })
+  const [novaSenha, setNovaSenha] = useState('')
+  const [confirmarNovaSenha, setConfirmarNovaSenha] = useState('')
+  const [resetError, setResetError] = useState('')
+  const [isResetting, setIsResetting] = useState(false)
 
   const handleEmailChange = (val: string) => {
     setEmail(val)
@@ -96,7 +123,7 @@ export default function LoginPage() {
     }
   }
 
-  const handleRecoverySubmit = (e: FormEvent) => {
+  const handleRecoverySubmit = async (e: FormEvent) => {
     e.preventDefault()
     setRecoveryError('')
 
@@ -110,8 +137,54 @@ export default function LoginPage() {
       return
     }
 
-    // Ainda não existe backend de recuperação de credenciais (RF17).
-    setRecoveryError('Recuperação automática ainda indisponível. Contate o administrador da DUOC.')
+    setIsRecovering(true)
+    try {
+      const resp = await AuthApi.solicitarRecuperacao(recoveryIdentifier)
+      setRecoveryMensagem(resp.mensagem)
+      setLinkDemonstracao(resp.linkDemonstracao || resp.tokenDemonstracao || '')
+      setRecoverySuccess(true)
+    } catch (erro) {
+      setRecoveryError(
+        erro instanceof ErroAuth ? erro.message : 'Não foi possível enviar a solicitação.',
+      )
+    } finally {
+      setIsRecovering(false)
+    }
+  }
+
+  const handleResetSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    setResetError('')
+
+    if (!resetToken.trim()) {
+      setResetError('Cole o link ou código de recuperação recebido.')
+      return
+    }
+    if (novaSenha.length < 12) {
+      setResetError('A nova senha deve ter no mínimo 12 caracteres.')
+      return
+    }
+    if (novaSenha !== confirmarNovaSenha) {
+      setResetError('A confirmação não confere com a nova senha.')
+      return
+    }
+
+    setIsResetting(true)
+    try {
+      await AuthApi.redefinirSenha(resetToken, novaSenha)
+      toast.success('Senha redefinida com sucesso! Entre com sua nova senha.')
+      setResetToken('')
+      setNovaSenha('')
+      setConfirmarNovaSenha('')
+      setPassword('')
+      setModoAuth('login')
+    } catch (erro) {
+      setResetError(
+        erro instanceof ErroAuth ? erro.message : 'Não foi possível redefinir a senha.',
+      )
+    } finally {
+      setIsResetting(false)
+    }
   }
 
   return (
@@ -119,10 +192,11 @@ export default function LoginPage() {
       {/* 1. Coluna Esquerda: Hero Banner Institucional (apenas em telas grandes) */}
       <div className="hidden lg:flex relative flex-col justify-between p-12 overflow-hidden bg-dark">
         <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 scale-105"
+          className="absolute inset-0 bg-cover transition-transform duration-700"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1686150360446-ee7eae8026cf?auto=format&fit=crop&w=1600&q=80')",
+            backgroundPosition: 'center 85%',
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/40 to-transparent" />
@@ -164,213 +238,379 @@ export default function LoginPage() {
 
             <div className="pt-2">
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Bem-vindo à DUOC Finance
+                {modoAuth === 'login'
+                  ? 'Bem-vindo à DUOC Finance'
+                  : modoAuth === 'solicitar'
+                    ? 'Recuperação & Primeiro Acesso'
+                    : 'Definir Nova Senha'}
               </span>
               <h1 className="text-2xl font-bold text-dark mt-1">
-                Uma gestão que conecta.
+                {modoAuth === 'login'
+                  ? 'Uma gestão que conecta.'
+                  : modoAuth === 'solicitar'
+                    ? 'Receber link de acesso'
+                    : 'Cadastre sua nova senha'}
               </h1>
               <p className="text-sm text-muted mt-1 leading-relaxed">
-                Acesse seu espaço de trabalho e acompanhe o que faz nossos
-                projetos acontecerem.
+                {modoAuth === 'login'
+                  ? 'Acesse seu espaço de trabalho e acompanhe o que faz nossos projetos acontecerem.'
+                  : modoAuth === 'solicitar'
+                    ? 'Informe seu e-mail corporativo ou CPF para receber um link de uso único válido por 30 minutos.'
+                    : 'Cole o link ou código recebido e defina uma nova senha de acesso (mínimo 12 caracteres).'}
               </p>
             </div>
           </div>
 
-          {/* Formulário */}
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <Input
-              label="E-mail"
-              type="email"
-              placeholder="seu.nome@duoc.com.br"
-              leftIcon={Mail}
-              value={email}
-              error={emailError}
-              onChange={(e) => handleEmailChange(e.target.value)}
-              disabled={isLoading}
-              required
-            />
+          {modoAuth === 'login' && (
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <Input
+                label="E-mail"
+                type="email"
+                placeholder="seu.nome@duoc.com.br"
+                leftIcon={Mail}
+                value={email}
+                error={emailError}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                disabled={isLoading}
+                required
+              />
 
-            <Input
-              label="Senha"
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Digite sua senha"
-              leftIcon={Lock}
-              value={password}
-              error={passwordError}
-              onChange={(e) => handlePasswordChange(e.target.value)}
-              disabled={isLoading}
-              required
-              rightElement={
+              <Input
+                label="Senha"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Digite sua senha"
+                leftIcon={Lock}
+                value={password}
+                error={passwordError}
+                onChange={(e) => handlePasswordChange(e.target.value)}
+                disabled={isLoading}
+                required
+                rightElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-muted hover:text-dark transition-colors cursor-pointer p-1"
+                    aria-label={showPassword ? 'Ocultar senha' : 'Ver senha'}
+                    tabIndex={-1}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                }
+              />
+
+              <div className="flex items-center justify-between text-xs pt-1">
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="text-muted hover:text-dark transition-colors cursor-pointer p-1"
-                  aria-label={showPassword ? 'Ocultar senha' : 'Ver senha'}
-                  tabIndex={-1}
-                >
-                  {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
-                  ) : (
-                    <Eye className="w-4 h-4" />
-                  )}
-                </button>
-              }
-            />
-
-            {/* RF17: recuperação ainda não integrada ao backend. */}
-            <div className="flex items-center justify-end text-xs pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsRecoveryModalOpen(true)
-                  setRecoverySuccess(false)
-                  setRecoveryIdentifier('')
-                  setRecoveryError('')
-                }}
-                className="text-primary hover:text-primary-dark font-medium transition-colors cursor-pointer"
-              >
-                Esqueci minha senha
-              </button>
-            </div>
-
-            {/* Botão de Submissão com Estado de Carregamento */}
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={isLoading}
-              className="w-full h-11 text-sm font-semibold flex items-center justify-center gap-2 mt-2"
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Validando credenciais...</span>
-                </>
-              ) : (
-                <>
-                  <span>Entrar</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </Button>
-          </form>
-
-          {/* Acesso requer credenciais reais; não oferecer contas demonstrativas. */}
-          <p className="text-center text-xs text-muted pt-2">
-            Entre com suas credenciais corporativas autorizadas.
-          </p>
-        </div>
-      </div>
-
-      {/* 3. Modal de Primeiro Acesso ou Recuperação de Credenciais (RF17) */}
-      {isRecoveryModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-surface w-full max-w-md rounded-2xl border border-border shadow-2xl p-6 space-y-5">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-primary-light flex items-center justify-center text-primary">
-                  <HelpCircle className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-dark">
-                    Recuperação & Primeiro Acesso
-                  </h3>
-                  <p className="text-xs text-muted">
-                    RF17 · Ativação de credenciais
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsRecoveryModalOpen(false)}
-                className="text-muted hover:text-dark p-1 rounded-md"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {recoverySuccess ? (
-              <div className="space-y-4 text-center py-4">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-dark">
-                    Instruções enviadas!
-                  </h4>
-                  <p className="text-xs text-muted leading-relaxed">
-                    Se o dado informado constar na base da DUOC Finance, um link
-                    seguro com token temporário foi emitido para o seu e-mail
-                    cadastrado.
-                  </p>
-                </div>
-                <Button
-                  variant="primary"
-                  className="w-full mt-4"
-                  onClick={() => setIsRecoveryModalOpen(false)}
-                >
-                  Concluir
-                </Button>
-              </div>
-            ) : (
-              <form onSubmit={handleRecoverySubmit} className="space-y-4">
-                <p className="text-xs text-muted leading-relaxed">
-                  Informe o seu **CPF** ou **e-mail corporativo**. Verificaremos
-                  a base unificada cadastral para liberar sua senha de acesso ou
-                  redefinição.
-                </p>
-
-                <Input
-                  label="CPF ou E-mail Cadastrado"
-                  placeholder="000.000.000-00 ou nome@duoc.com.br"
-                  value={recoveryIdentifier}
-                  error={recoveryError}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    // Se estiver digitando números, aplica máscara de CPF
-                    if (
-                      /^\d+$/.test(val.replace(/\D/g, '')) &&
-                      !val.includes('@')
-                    ) {
-                      setRecoveryIdentifier(maskCPF(val))
-                    } else {
-                      setRecoveryIdentifier(val)
-                    }
+                  onClick={() => {
+                    setModoAuth('redefinir')
+                    setResetError('')
                   }}
-                  disabled={isRecovering}
-                  required
-                />
+                  className="text-muted hover:text-dark font-medium transition-colors cursor-pointer"
+                >
+                  Já tenho um código/link
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModoAuth('solicitar')
+                    setRecoverySuccess(false)
+                    setRecoveryIdentifier('')
+                    setRecoveryError('')
+                    setLinkDemonstracao('')
+                  }}
+                  className="text-primary hover:text-primary-dark font-medium transition-colors cursor-pointer"
+                >
+                  Primeiro acesso / Esqueci minha senha
+                </button>
+              </div>
 
-                <div className="flex gap-2.5 pt-2">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    className="flex-1"
-                    onClick={() => setIsRecoveryModalOpen(false)}
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={isLoading}
+                className="w-full h-11 text-sm font-semibold flex items-center justify-center gap-2 mt-2"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Validando credenciais...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Entrar</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+            </form>
+          )}
+
+          {modoAuth === 'solicitar' && (
+            <div className="space-y-4">
+              {recoverySuccess ? (
+                <div className="space-y-4 rounded-xl border border-border bg-surface-subtle/50 p-5">
+                  <div className="flex items-center gap-2.5 text-emerald-700">
+                    <CheckCircle2 className="w-5 h-5 shrink-0" />
+                    <h2 className="text-sm font-bold">Solicitação registrada</h2>
+                  </div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    {recoveryMensagem ||
+                      'Se o dado informado constar na base da DUOC Finance, um link seguro válido por 30 minutos foi emitido.'}
+                  </p>
+                  {linkDemonstracao && (
+                    <div className="rounded-lg border border-primary/20 bg-primary-light/60 p-3 space-y-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        Link gerado para ambiente de demonstração
+                      </p>
+                      <p className="text-[11px] font-mono break-all text-dark select-all">
+                        {linkDemonstracao}
+                      </p>
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="sm"
+                        className="w-full"
+                        onClick={() => {
+                          setResetToken(linkDemonstracao)
+                          setResetError('')
+                          setModoAuth('redefinir')
+                        }}
+                      >
+                        Usar este link e definir nova senha
+                      </Button>
+                    </div>
+                  )}
+                  <div className="flex gap-2 pt-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => setModoAuth('login')}
+                    >
+                      Voltar ao login
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="primary"
+                      className="flex-1"
+                      onClick={() => {
+                        setResetError('')
+                        setModoAuth('redefinir')
+                      }}
+                    >
+                      Digitar código/link
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleRecoverySubmit} className="space-y-4" noValidate>
+                  <Input
+                    label="CPF ou E-mail Corporativo"
+                    placeholder="000.000.000-00 ou nome@duoc.com.br"
+                    leftIcon={Mail}
+                    value={recoveryIdentifier}
+                    error={recoveryError}
+                    onChange={(e) => {
+                      const val = e.target.value
+                      if (/^\d+$/.test(val.replace(/\D/g, '')) && !val.includes('@')) {
+                        setRecoveryIdentifier(maskCPF(val))
+                      } else {
+                        setRecoveryIdentifier(val)
+                      }
+                    }}
                     disabled={isRecovering}
-                  >
-                    Cancelar
-                  </Button>
+                    required
+                  />
+
                   <Button
                     type="submit"
                     variant="primary"
-                    className="flex-1 flex items-center justify-center gap-1.5"
                     disabled={isRecovering}
+                    className="w-full h-11 text-sm font-semibold flex items-center justify-center gap-2"
                   >
                     {isRecovering ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Verificando...</span>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Gerando link...</span>
                       </>
                     ) : (
-                      <span>Enviar Instruções</span>
+                      <>
+                        <span>Enviar link de acesso</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
                     )}
                   </Button>
-                </div>
-              </form>
-            )}
-          </div>
+
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setModoAuth('login')}
+                      className="inline-flex items-center gap-1 text-muted hover:text-dark font-medium cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      Voltar ao login
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResetError('')
+                        setModoAuth('redefinir')
+                      }}
+                      className="text-primary hover:text-primary-dark font-medium cursor-pointer"
+                    >
+                      Já tenho o link/código
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          )}
+
+          {modoAuth === 'redefinir' && (
+            <form onSubmit={handleResetSubmit} className="space-y-4" noValidate>
+              <Input
+                label="Link ou código de recuperação"
+                placeholder="Cole o link (/login?token=...) ou o código"
+                leftIcon={KeyRound}
+                value={resetToken}
+                onChange={(e) => {
+                  setResetToken(e.target.value)
+                  if (resetError) setResetError('')
+                }}
+                disabled={isResetting}
+                required
+              />
+
+              <Input
+                label="Nova senha (mín. 12 caracteres)"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Digite a nova senha"
+                leftIcon={Lock}
+                value={novaSenha}
+                onChange={(e) => {
+                  setNovaSenha(e.target.value)
+                  if (resetError) setResetError('')
+                }}
+                disabled={isResetting}
+                required
+                rightElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-muted hover:text-dark transition-colors cursor-pointer p-1"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                }
+              />
+
+              <Input
+                label="Confirmar nova senha"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Repita a nova senha"
+                leftIcon={Lock}
+                value={confirmarNovaSenha}
+                error={resetError}
+                onChange={(e) => {
+                  setConfirmarNovaSenha(e.target.value)
+                  if (resetError) setResetError('')
+                }}
+                disabled={isResetting}
+                required
+              />
+
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={isResetting}
+                className="w-full h-11 text-sm font-semibold flex items-center justify-center gap-2"
+              >
+                {isResetting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Redefinindo senha...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Salvar nova senha</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+
+              <div className="flex items-center justify-between text-xs pt-1">
+                <button
+                  type="button"
+                  onClick={() => setModoAuth('login')}
+                  className="inline-flex items-center gap-1 text-muted hover:text-dark font-medium cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Voltar ao login
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRecoverySuccess(false)
+                    setRecoveryError('')
+                    setModoAuth('solicitar')
+                  }}
+                  className="text-primary hover:text-primary-dark font-medium cursor-pointer"
+                >
+                  Solicitar novo link
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* Acesso requer credenciais reais; atalhos apenas em DEV. */}
+          <p className="text-center text-xs text-muted pt-2">
+            Entre com suas credenciais corporativas autorizadas.
+          </p>
+
+          {import.meta.env.DEV && showDevShortcuts && (
+            <div className="rounded-xl border border-border bg-surface-subtle/60 p-3.5 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <span>Atalhos DEV</span>
+                <span>Ctrl+Shift+L ou Alt+Shift+1..4 / 0</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { rotulo: '1 · Admin Sistema', email: 'contateste01@duoc.com.br', senha: 'contateste27' },
+                  { rotulo: '2 · Financeiro', email: 'financeiro.teste@duoc.com.br', senha: 'financeiro2027' },
+                  { rotulo: '3 · Gestor Obras', email: 'gestor.teste@duoc.com.br', senha: 'gestorobras27' },
+                  { rotulo: '4 · Técnico Campo', email: 'tecnico.rbac.teste@duoc.com.br', senha: 'testetecnico27' },
+                ].map((perfil) => (
+                  <button
+                    key={perfil.email}
+                    type="button"
+                    disabled={isLoading}
+                    onClick={async () => {
+                      setIsLoading(true)
+                      try {
+                        await login(perfil.email, perfil.senha)
+                        toast.success(`Entrou como ${perfil.rotulo}`)
+                        navigate('/', { replace: true })
+                      } catch (err) {
+                        setPasswordError(err instanceof ErroAuth ? err.message : 'Falha no login DEV.')
+                      } finally {
+                        setIsLoading(false)
+                      }
+                    }}
+                    className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-left text-xs font-medium text-dark hover:border-primary hover:text-primary transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {perfil.rotulo}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   )
 }

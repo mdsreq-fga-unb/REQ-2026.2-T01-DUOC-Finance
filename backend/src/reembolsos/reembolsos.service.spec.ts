@@ -14,7 +14,9 @@ const findRvt = vi.fn();
 const createReembolso = vi.fn();
 const salvar = vi.fn();
 const remover = vi.fn();
+const findFechamento = vi.fn();
 const prisma = {
+  fechamentoFinanceiro: { findFirst: findFechamento },
   contratoObra: { findUnique: findContrato },
   rvt: { findUnique: findRvt },
   solicitacaoReembolso: { create: createReembolso },
@@ -27,12 +29,20 @@ beforeEach(() => {
   findContrato.mockResolvedValue({ id: contratoId, codigo: 'CT-123', nome: 'Obra', status: StatusContratoObra.ATIVO });
   salvar.mockResolvedValue({ chave: 'reembolsos/id/arquivo.pdf', hashSha256: 'abc' });
   remover.mockResolvedValue(undefined);
+  findFechamento.mockResolvedValue(null);
   createReembolso.mockImplementation(async ({ data }) => ({
     ...data, status: StatusReembolso.PENDENTE, createdAt: new Date('2026-11-21T12:00:00Z'),
   }));
 });
 
 describe('RF07 — criação autenticada', () => {
+  it('recusa despesa de quinzena com fechamento homologado (RF06)', async () => {
+    findFechamento.mockResolvedValue({ codigo: 'FEC-2026-11-Q2-V1' });
+    await expect(service.criar(usuario, dto, comprovante)).rejects.toBeInstanceOf(UnprocessableEntityException);
+    expect(salvar).not.toHaveBeenCalled();
+    expect(createReembolso).not.toHaveBeenCalled();
+  });
+
   it('grava com solicitante do JWT e sem expor chave de armazenamento', async () => {
     const resposta = await service.criar(usuario, dto, comprovante);
     expect(createReembolso).toHaveBeenCalledWith({data: expect.objectContaining({

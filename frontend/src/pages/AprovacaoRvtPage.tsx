@@ -121,7 +121,7 @@ export default function AprovacaoRvtPage() {
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-bold text-dark">Aprovação e homologação</h1>
           <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-            CAR-03 · RVT
+            Aprovação de Campo
           </span>
         </div>
         <p className="mt-1 text-xs text-muted leading-relaxed">

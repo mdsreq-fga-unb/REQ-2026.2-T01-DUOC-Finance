@@ -123,7 +123,7 @@ export default function ColaboradoresPage() {
               Gestão de Colaboradores
             </h1>
             <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-light text-primary border border-primary/20">
-              RF01 · CAR-01
+              Pessoas & Cadastros
             </span>
           </div>
           <p className="text-xs text-muted mt-1 leading-relaxed">
@@ -422,7 +422,7 @@ export default function ColaboradoresPage() {
                             }
                             className="p-1.5 rounded-lg border border-border bg-surface hover:bg-surface-subtle text-dark transition-colors cursor-pointer"
                             aria-label={`Editar ${colab.nome}`}
-                            title="Editar colaborador (RF02)"
+                            title="Editar colaborador"
                           >
                             <Edit2 className="w-3.5 h-3.5 text-muted hover:text-dark" />
                           </button>
@@ -432,7 +432,7 @@ export default function ColaboradoresPage() {
                             onClick={() => setSelectedColabAfastamento(colab)}
                             className="p-1.5 rounded-lg border border-border bg-surface hover:bg-amber-50 hover:border-amber-200 text-amber-700 transition-colors cursor-pointer"
                             aria-label={`Afastar ou desligar ${colab.nome}`}
-                            title="Afastar ou desligar (RF03 / RN23)"
+                            title="Afastar ou desligar"
                           >
                             <UserX className="w-3.5 h-3.5" />
                           </button>

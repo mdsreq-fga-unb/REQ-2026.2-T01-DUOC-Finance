@@ -34,7 +34,7 @@ export default function ModalAfastamento({
     e.preventDefault()
 
     if (!motivo.trim()) {
-      setError('O motivo ou justificativa é obrigatório conforme a regra RN23.')
+      setError('O motivo ou justificativa é obrigatório.')
       return
     }
 
@@ -49,7 +49,7 @@ export default function ModalAfastamento({
       )
 
       toast.success(
-        `Colaborador marcado como "${novoStatus}". Credenciais suspensas com sucesso (RN23).`,
+        `Colaborador marcado como "${novoStatus}". Credenciais suspensas com sucesso.`,
         'Operação Concluída',
       )
 
@@ -79,7 +79,7 @@ export default function ModalAfastamento({
                 Afastar ou Desligar Colaborador
               </h3>
               <p className="text-xs text-muted">
-                RF03 / RN23 · Revogação imediata de credenciais
+                Revogação imediata de credenciais
               </p>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function ModalAfastamento({
           <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
             <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              <strong>Regra de Negócio RN23:</strong> Ao confirmar o afastamento
+              <strong>Regra de Negócio:</strong> Ao confirmar o afastamento
               ou desligamento, todas as credenciais de acesso corporativo serão
               suspensas de forma imediata no sistema.
             </p>

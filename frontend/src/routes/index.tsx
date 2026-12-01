@@ -15,6 +15,11 @@ import ReembolsoHistoricoPage from '../pages/ReembolsoHistoricoPage'
 import ReembolsosAdminPage from '../pages/ReembolsosAdminPage'
 import ReembolsoDeliberacaoPage from '../pages/ReembolsoDeliberacaoPage'
 import TrocarSenhaPage from '../pages/TrocarSenhaPage'
+import ContratosPage from '../pages/ContratosPage'
+import AuditoriaPage from '../pages/AuditoriaPage'
+import ConfiguracoesPage from '../pages/ConfiguracoesPage'
+import DiariasAprovacaoPage from '../pages/DiariasAprovacaoPage'
+import FechamentoPage from '../pages/FechamentoPage'
 import PrivateRoute from '../components/auth/PrivateRoute'
 import RoleRoute from '../components/auth/RoleRoute'
 import { useAuth } from '../auth/AuthContext'
@@ -32,15 +37,6 @@ function RedirecionamentoRvt() {
     return <Navigate to="/rvt/aprovacao" replace />
   }
   return <Navigate to="/acesso-negado" replace />
-}
-
-function TelaEmDesenvolvimento({ titulo }: { titulo: string }) {
-  return (
-    <section className="rounded-xl border border-border bg-surface p-6">
-      <h1 className="text-xl font-bold text-dark">{titulo}</h1>
-      <p className="mt-2 text-sm text-muted">Tela em desenvolvimento.</p>
-    </section>
-  )
 }
 
 export default function AppRoutes() {
@@ -81,8 +77,9 @@ export default function AppRoutes() {
             <Route path="rvt/homologacao" element={<RvtHomologacaoPage />} />
           </Route>
 
+          {/* CAR-03 / RF27 — tabela de diárias, comissões e aprovação */}
           <Route element={<RoleRoute permitidos={PERMISSOES.aprovacaoDiarias} />}>
-            <Route path="diarias/aprovacao" element={<TelaEmDesenvolvimento titulo="Aprovação de Diárias" />} />
+            <Route path="diarias/aprovacao" element={<DiariasAprovacaoPage />} />
           </Route>
 
           {/* Mantém a rota de entrada definida na develop. */}
@@ -106,20 +103,22 @@ export default function AppRoutes() {
             <Route path="acessos" element={<GestaoAcessosPage />} />
           </Route>
 
+          <Route element={<RoleRoute permitidos={PERMISSOES.auditoria} />}>
+            <Route path="auditoria" element={<AuditoriaPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permitidos={PERMISSOES.configuracoes} />}>
+            <Route path="configuracoes" element={<ConfiguracoesPage />} />
+            <Route path="perfil" element={<ConfiguracoesPage abaInicial="perfil" />} />
+          </Route>
+
+          <Route element={<RoleRoute permitidos={PERMISSOES.contratos} />}>
+            <Route path="contratos" element={<ContratosPage />} />
+          </Route>
+
+          {/* CAR-03 / RF05 · RF06 · RF21 — prévia, homologação e estorno */}
           <Route element={<RoleRoute permitidos={PERMISSOES.fechamento} />}>
-            <Route
-              path="fechamento"
-              element={
-                <section className="rounded-xl border border-border bg-surface p-6 shadow-xs">
-                  <h2 className="text-xl font-bold text-dark">
-                    Fechamento Financeiro
-                  </h2>
-                  <p className="mt-1 text-muted">
-                    Tela em desenvolvimento (RF05)...
-                  </p>
-                </section>
-              }
-            />
+            <Route path="fechamento" element={<FechamentoPage />} />
           </Route>
 
           <Route

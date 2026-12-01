@@ -55,6 +55,7 @@ function criarMocks() {
       delete: vi.fn(),
       findFirst: vi.fn(),
     },
+    fechamentoFinanceiro: { findFirst: vi.fn().mockResolvedValue(null) },
     $transaction: vi.fn(),
   };
   // Transação interativa executa o callback com o próprio mock;
@@ -84,6 +85,17 @@ const DTO = {
 };
 
 describe('RvtService.criar', () => {
+  it('recusa apontamento em quinzena com fechamento homologado (RF06)', async () => {
+    const { prisma, service } = criarMocks();
+    prisma.contratoObra.findUnique.mockResolvedValue({ status: 'ATIVO' });
+    prisma.fechamentoFinanceiro.findFirst.mockResolvedValue({ codigo: 'FEC-2026-11-Q2-V1' });
+
+    await expect(service.criar('colab-1', DTO)).rejects.toBeInstanceOf(
+      UnprocessableEntityException,
+    );
+    expect(prisma.rvt.create).not.toHaveBeenCalled();
+  });
+
   it('cria o apontamento vinculado ao colaborador do token com status PENDENTE', async () => {
     const { prisma, service } = criarMocks();
     prisma.contratoObra.findUnique.mockResolvedValue({ status: 'ATIVO' });
@@ -547,10 +559,22 @@ describe('RvtService.deliberar (RF32)', () => {
     return {
       colaboradorId: 'colab-1',
       status: 'PENDENTE',
+      dataJornada: new Date('2026-11-16T00:00:00.000Z'),
       contrato: { gestorResponsavelId: 'gestor-1' },
       ...sobrescritas,
     };
   }
+
+  it('não delibera apontamento de quinzena com fechamento homologado (RF06)', async () => {
+    const { prisma, service } = criarMocks();
+    prisma.rvt.findUnique.mockResolvedValue(atual());
+    prisma.fechamentoFinanceiro.findFirst.mockResolvedValue({ codigo: 'FEC-2026-11-Q2-V1' });
+
+    await expect(
+      service.deliberar(GESTOR, 'rvt-1', { decisao: 'HOMOLOGAR' }, DENTRO_DO_PRAZO),
+    ).rejects.toThrow(/FEC-2026-11-Q2-V1/);
+    expect(prisma.rvt.update).not.toHaveBeenCalled();
+  });
 
   it('homologa: trava a edição e registra o gestor no histórico', async () => {
     const { prisma, service } = criarMocks();
@@ -567,6 +591,7 @@ describe('RvtService.deliberar (RF32)', () => {
     const { data } = prisma.rvt.update.mock.calls[0][0];
     expect(data).toEqual({
       status: 'HOMOLOGADO',
+      gestorId: null,
       historico: {
         create: { tipo: 'HOMOLOGACAO', autorUsuarioId: 'gestor-1', parecer: null },
       },

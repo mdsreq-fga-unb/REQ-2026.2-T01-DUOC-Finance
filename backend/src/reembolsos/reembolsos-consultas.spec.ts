@@ -18,13 +18,14 @@ const registro = {
   createdAt: new Date('2026-11-21T10:00:00Z'), updatedAt: new Date('2026-11-21T10:00:00Z'),
 };
 const findMany = vi.fn(), findFirst = vi.fn(), findUnique = vi.fn(), updateMany = vi.fn(), findUniqueOrThrow = vi.fn(), abrir = vi.fn();
-const db = { solicitacaoReembolso: { findMany, findFirst, findUnique, updateMany, findUniqueOrThrow } } as unknown as PrismaService;
+const findFechamento = vi.fn();
+const db = { solicitacaoReembolso: { findMany, findFirst, findUnique, updateMany, findUniqueOrThrow }, fechamentoFinanceiro: { findFirst: findFechamento } } as unknown as PrismaService;
 const storage = { abrir } as unknown as ComprovanteStorageService;
 const service = new ReembolsosService(db, storage);
 const autor = { usuarioId: 'autor', colaboradorId: '', papel: 'TECNICO_CAMPO' };
 const admin = { usuarioId: 'admin', colaboradorId: '', papel: 'ADMIN_FINANCEIRO' };
 
-beforeEach(() => { vi.resetAllMocks(); findMany.mockResolvedValue([registro]); findFirst.mockResolvedValue(registro); findUnique.mockResolvedValue(registro); updateMany.mockResolvedValue({count:1}); findUniqueOrThrow.mockResolvedValue(registro); abrir.mockResolvedValue(Buffer.from('%PDF-1.4')); });
+beforeEach(() => { vi.resetAllMocks(); findMany.mockResolvedValue([registro]); findFirst.mockResolvedValue(registro); findUnique.mockResolvedValue(registro); updateMany.mockResolvedValue({count:1}); findUniqueOrThrow.mockResolvedValue(registro); abrir.mockResolvedValue(Buffer.from('%PDF-1.4')); findFechamento.mockResolvedValue(null); });
 
 describe('RF07 e RF08 — consultas protegidas', () => {
   it('filtra minhas solicitações no SQL pelo usuário autenticado', async () => {

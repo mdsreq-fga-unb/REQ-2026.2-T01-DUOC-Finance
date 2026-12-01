@@ -115,7 +115,7 @@ const SEED_COLABORADORES: Colaborador[] = [
       chavePix: '74185296311',
     },
     observacoes:
-      'Credenciais de acesso revogadas temporariamente conforme RN23.',
+      'Credenciais de acesso revogadas temporariamente.',
     createdAt: '2021-08-15T08:00:00.000Z',
     updatedAt: '2026-10-15T10:00:00.000Z',
   },
@@ -237,7 +237,7 @@ export const ColaboradoresService = {
   },
 
   /**
-   * Cria um novo colaborador com validação de unicidade de CPF (RN22)
+   * Cria um novo colaborador com validação de unicidade de CPF
    */
   async createColaborador(dto: CreateColaboradorDTO): Promise<Colaborador> {
     if (USE_REMOTE_API) {
@@ -258,11 +258,11 @@ export const ColaboradoresService = {
     const list = getStoredColaboradores()
     const cleanCPF = unmaskCPF(dto.cpf)
 
-    // Validação de Duplicidade (RN22)
+    // Validação de Duplicidade
     const exists = list.some((c) => unmaskCPF(c.cpf) === cleanCPF)
     if (exists) {
       throw new Error(
-        'Já existe um colaborador cadastrado com este CPF (RN22).',
+        'Já existe um colaborador cadastrado com este CPF.',
       )
     }
 
@@ -280,7 +280,7 @@ export const ColaboradoresService = {
   },
 
   /**
-   * Atualiza os dados de um colaborador existente (RF02)
+   * Atualiza os dados de um colaborador existente
    */
   async updateColaborador(
     id: string,
@@ -307,7 +307,7 @@ export const ColaboradoresService = {
       throw new Error('Colaborador não encontrado para edição.')
     }
 
-    // Se estiver alterando CPF, verificar se não colide com outro colaborador (RN22)
+    // Se estiver alterando CPF, verificar se não colide com outro colaborador
     if (dto.cpf) {
       const cleanCPF = unmaskCPF(dto.cpf)
       const duplicate = list.some(
@@ -331,7 +331,7 @@ export const ColaboradoresService = {
   },
 
   /**
-   * Registra afastamento ou desligamento com justificativa obrigatória (RF03 / RN23)
+   * Registra afastamento ou desligamento com justificativa obrigatória
    */
   async afastarColaborador(
     id: string,
@@ -340,7 +340,7 @@ export const ColaboradoresService = {
   ): Promise<Colaborador> {
     if (!motivo.trim()) {
       throw new Error(
-        'O motivo do afastamento/desligamento é obrigatório (RN23).',
+        'O motivo do afastamento/desligamento é obrigatório.',
       )
     }
 
