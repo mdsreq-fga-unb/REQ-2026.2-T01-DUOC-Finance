@@ -12,10 +12,9 @@ import { AuthApi, ErroAuth } from './auth.service'
 
 const STORAGE_KEY = 'duoc_finance_colaboradores_v1'
 
-// Em staging/produção ou com VITE_USE_REMOTE_API=true, opera 100% via API NestJS (/api/colaboradores)
-// sem fallback silencioso para mocks locais.
-const USE_REMOTE_API =
-  import.meta.env.VITE_USE_REMOTE_API === 'true' || import.meta.env.PROD
+// Opera 100% via API NestJS (/api/colaboradores -> Supabase) por padrão,
+// podendo ser desativado apenas com VITE_USE_REMOTE_API=false.
+const USE_REMOTE_API = import.meta.env.VITE_USE_REMOTE_API !== 'false'
 
 async function requisicao<T>(url: string, init: RequestInit = {}): Promise<T> {
   let res: Response
