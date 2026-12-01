@@ -5,6 +5,9 @@ Este capítulo sintetiza como as atividades de **Engenharia de Requisitos (ER)**
 <a id="52-mapeamento-de-engenharia-de-requisitos-ao-processo"></a>
 *(Nota: Os critérios de aceitação adotam listas estruturadas de regras de negócio verificáveis, e o mapeamento completo das fases do ciclo RAD está consolidado em [Estratégias de Engenharia](estrategias-esw.md) e [Organização & Atualização do Backlog](planejamento.md#organizacao-e-atualizacao-dos-requisitos)).*
 
+!!! info "Situação Atual no Ciclo RAD (30/11/2026)"
+    Os **Ciclos 0, 1, 2 e 3** (Construção dos Incrementos 1, 2 e 3) estão **concluídos tecnicamente**. O projeto encontra-se na **reta final da Fase 4 (Cutover & Homologação)**, com regressão automatizada (`467` testes backend + `82` testes frontend) e benchmark de latência executados, restando o aceite formal final na UAT com a cliente e o fechamento da Entrega 4 (PC4).
+
 ---
 
 <a id="51-elementos-de-engenharia-de-requisitos"></a>
@@ -97,3 +100,4 @@ Este capítulo sintetiza como as atividades de **Engenharia de Requisitos (ER)**
 | `1.0` | 05/09/2026 | Estruturação inicial das atividades de Engenharia de Requisitos. | Carlos Gabriel | Matheus Ribeiro |
 | `2.0` | 15/09/2026 | Unificação dos artefatos e alinhamento à stack NestJS/Supabase. | Equipe Cascata Ágil | Matheus Ribeiro Szervinsk |
 | `2.8` | 17/11/2026 | Conversão das etapas para grade 3×2 em cards e remoção do mapeamento redundante com as fases do RAD. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `2.9` | 30/11/2026 | Inclusão da situação atual do processo de ER ao término do Ciclo 3 e reta final da Fase 4 (Cutover), refletindo testes de regressão, benchmark e preparação da UAT final. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |

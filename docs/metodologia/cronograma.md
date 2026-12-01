@@ -2259,7 +2259,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Cutover &amp; Deploy Produção</span>
                 <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 28/11</span>
-                <span class="tooltip-chip-desc">Deploy em ambiente de produção/Supabase, publicação do Manual Operacional e validação inicial.</span>
+                <span class="tooltip-chip-desc">Atividade planejada para 28/11. PR #224 integrado em 29/11: adaptação à Vercel/Supabase com evidências de healthcheck e login publicado. Upload e validação integral de produção não comprovados.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2299,7 +2299,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Homologação UAT &amp; Revisão Final</span>
                 <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 30/11</span>
-                <span class="tooltip-chip-desc">Validação final das telas, recuperação de acesso (RF17), evidências de testes, DoR/DoD e UAT com a cliente.</span>
+                <span class="tooltip-chip-desc">Consolidação da release #232, regressão automatizada (467 testes backend + 82 frontend), benchmark de latência (PR #233), atualização das evidências de DoR/DoD e roteiro preparatório de UAT (Reunião 09). Recuperação de acesso parcialmente implementada. Homologação final pendente por indisponibilidade de agenda da cliente, sem nova data confirmada.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2352,7 +2352,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Fecho Cutover &amp; DoD Final</span>
                 <span class="tooltip-chip-meta">Ciclo RAD</span>
-                <span class="tooltip-chip-desc">Encerramento do cutover, verificação final do DoD e finalização geral do projeto.</span>
+                <span class="tooltip-chip-desc">Marco planejado de fechamento acadêmico; UAT final, Termo de Aceite e pendências técnicas permanecem registrados no DoD.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2364,7 +2364,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Ponto de Controle 4 (PC4)</span>
                 <span class="tooltip-chip-meta">Marco Avaliativo</span>
-                <span class="tooltip-chip-desc">Marco avaliativo final: Entrega do MVP completo e Visão consolidada.</span>
+                <span class="tooltip-chip-desc">Marco avaliativo final previsto: entrega acadêmica e visão consolidada, com ressalvas de verificação e homologação pendente.</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2595,6 +2595,12 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
 
 ---
 
+## Situação de fechamento do PC4
+
+O calendário preserva as datas planejadas dos ciclos. A verificação técnica do Incremento 3 estendeu-se até 30/11/2026, e a release de contenção #232 foi integrada à `main` nessa data. O PC4 permanece previsto para 01/12 e o encerramento da disciplina para 03/12. O UAT final não pôde ocorrer até a consolidação desta documentação por indisponibilidade de agenda da cliente; o aceite formal permanece pendente, sem nova data confirmada. Consultar o [Ciclo 4](detalhamento-ciclos.md#ciclo-4) e o [DoD](../mvp/dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) para distinguir atividades realizadas, planejadas e pendentes.
+
+---
+
 ## Histórico de Versão
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
@@ -2607,3 +2613,4 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
 | `3.5` | 29/11/2026 | Correções do feedback docente da Unidade 3: quadro geral planejado × realizado reconciliado com o detalhamento; incrementos funcionais e dependências (RF04 → RF32 → RF05; RF33/RF34 → RF09); validações com a cliente × DoR (Figma × frontend navegável); capacidade e replanejamento do Ciclo 3 (até 30/11) e do Ciclo 4; escopo da trilha de auditoria (CAR-08) no MVP; marcador de hoje e evidências no calendário; homologação dos Incrementos 1 e 2 em 22/11/2026 (Ata 08). | Eric Araújo | — |
 | `3.6` | 29/11/2026 | Simplificação do capítulo: remoção do quadro geral planejado × realizado, da tabela de validações × DoR e da seção de capacidade da Semana 12; conversão dos Incrementos Funcionais e Dependências em cards interativos com foco no Incremento 3 atual e resumo da jornada crítica por incremento. | Eric Araújo | — |
 | `3.7` | 29/11/2026 | Descontinuação de `detalhamento-ciclos.md` com unificação do detalhamento semana a semana neste capítulo; incorporação dos quadros "O que se resume somente a este incremento" e "O que depende de incrementos futuros" nos cards dos Ciclos 1 a 4 e remoção da seção separada de Incrementos Funcionais do MVP e Dependências. | Eric Araújo | — |
+| `3.8` | 30/11/2026 | Conciliação das datas planejadas com a release de contenção e a pendência de homologação do PC4. | Gustavo Bonifácio | — |

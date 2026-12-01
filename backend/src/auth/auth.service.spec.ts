@@ -114,6 +114,7 @@ describe('AuthService.login | RF13 / RNF01 / RNF13', () => {
       id: USUARIO_ID,
       email: 'admin@duoc.com.br',
       papel: 'ADMIN_FINANCEIRO',
+      colaboradorId: null,
     });
     expect(JSON.stringify(resposta)).not.toContain(senhaHash);
     expect(JSON.stringify(resposta)).not.toContain(SENHA);
@@ -125,6 +126,23 @@ describe('AuthService.login | RF13 / RNF01 / RNF13', () => {
     });
     expect(claims.colaboradorId).toBeUndefined();
     expect(claims.exp - (claims.iat ?? 0)).toBe(15 * 60);
+  });
+
+  it('emite colaboradorId no JWT e na resposta quando a conta possui vínculo', async () => {
+    usuarioFindUnique.mockResolvedValue({
+      ...usuarioBase(),
+      papel: 'TECNICO_CAMPO',
+      colaboradorId: 'colab-123',
+    });
+    const resposta = await service.login('tecnico@duoc.com.br', SENHA);
+    expect(resposta.usuario.colaboradorId).toBe('colab-123');
+    const claims = verificarJwtHs256(resposta.accessToken, SEGREDO);
+    expect(claims).toMatchObject({
+      sub: USUARIO_ID,
+      sid: SESSAO_ID,
+      papel: 'TECNICO_CAMPO',
+      colaboradorId: 'colab-123',
+    });
   });
 
   it('recusa senha incorreta sem criar sessão', async () => {
@@ -290,6 +308,7 @@ describe('AuthService.renovar / logout | RF18 / RN16', () => {
       id: USUARIO_ID,
       email: 'admin@duoc.com.br',
       papel: 'ADMIN_FINANCEIRO',
+      colaboradorId: null,
     });
     expect(JSON.stringify(resposta)).not.toContain(senhaHash);
     expect(resposta.refreshToken).not.toBe(original);

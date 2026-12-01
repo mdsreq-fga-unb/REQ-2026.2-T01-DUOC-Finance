@@ -171,7 +171,7 @@ Legenda: azul, atualização no início do incremento (*Plan*); laranja, revisã
 | :--- | :--- | :--- | :--- |
 | Atualização inicial | *Plan* | Início de cada incremento (Incr. 1: 20/10; Incr. 2: 12/11) | Baseline de requisitos do incremento; backlog no GitHub Projects |
 | Revisão e validação | *User Design* | Após cada ciclo de validação com a cliente (Incr. 1: 02/10 e Semana 10; Incr. 2: 16/11, remarcada de 13/11) | Ata da sessão; catálogo atualizado |
-| Revisão final | *Construction* / *Cutover* | Após o UAT e o aceite (28 a 30/11) | Catálogo reconciliado; matriz de rastreabilidade completa |
+| Revisão final | *Construction* / *Cutover* | Após o UAT e o aceite (28/11 a 03/12 — em execução no Cutover) | Catálogo reconciliado; matriz de rastreabilidade completa |
 
 #### 4.3 Governança e Atualização do Cronograma
 
@@ -199,7 +199,7 @@ A tabela unifica os gatilhos de atualização de requisitos e de cronograma, com
 - **Calendário acadêmico:** Plano de Ensino assinado de Requisitos de Software (REQ), turma 01, semestre 2026.2, versão de 10/08/2026, especialmente seções 3, 9.1 e 11. Eventuais atualizações posteriores publicadas pelo professor prevalecem sobre o calendário aqui reproduzido.
 - **Registro de acontecimentos efetivos:** [Atas de Reunião](../governanca/atas/index.md). Reuniões internas não são descritas como validações com a cliente. Compromissos previstos sem ata/evidência permanecem classificados como planejados ou pendentes de confirmação.
 - **Escopo atual de requisitos:** [Capítulo 8 — Especificação](../requisitos/index.md) (**40 RFs e 20 RNFs**) e [Capítulo 8 — Priorização e MVP](../requisitos/priorizacao.md#linha-de-corte-do-mvp), que mantém a correspondência atual entre RFs e histórias de usuário. Quantitativos históricos de atas não são reescritos retroativamente.
-- **Marco de referência desta revisão:** 09/11/2026; marcos fixados antes dessa data foram marcados como concluídos. Status futuros e entregas efetivamente concluídas devem ser conferidos no [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/119/) antes da publicação.
+- **Marco de referência desta revisão:** 30/11/2026 (Ciclo 3 / Incremento 3 concluído tecnicamente; projeto na reta final do Ciclo 4 / Cutover). Status e entregas concluídas são conferidos no [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/119/) antes da publicação.
 
 ##### Checklists de Atualização
 
@@ -307,7 +307,7 @@ Para mitigar incertezas inerentes à engenharia de software e garantir estabilid
 1. **Folga para Mudanças de Requisitos e Regras Financeiras Complexas:** A apuração de diárias de campo, adiantamentos e fechamento de obras envolve regras matemáticas sensíveis. A construção do motor financeiro (CAR-03) ocupa a Semana 12 (20 a 24/11) e conta com uma folga técnica de **1 dia útil (24/11)** para validação de discrepâncias aritméticas em relação às planilhas originais da DUOC. A folga original de 3 dias úteis foi absorvida pelo atraso do Incremento 1 e este é o principal risco do cronograma vigente.
 2. **Folga para Indisponibilidade da Cliente:** A rotina de gestão de obras da cliente parceira pode impor imprevistos de agenda. A equipe instituiu um protocolo de contingência: caso uma sessão síncrona não possa ocorrer na data prevista, disponibiliza-se um vídeo navegável explicativo (Loom) e o link da aplicação web em ambiente de preview/staging (com telas e mocks) para validação assíncrona em até 48 horas, além de janela alternativa de reagendamento síncrono, sempre que a data do marco permitir.
 3. **Janela Dedicada de Correção de Defeitos pós-UAT (Buffer de 3 Dias):** A sessão formal de Testes de Aceitação de Usuário (UAT) com Maria Beatryz está prevista para **27/11/2026** (a confirmar). Entre o UAT e o Termo de Aceite Formal (30/11), mantém-se uma janela de **três dias corridos (28, 29 e 30/11)** para saneamento de divergências, correção de bugs de interface ou ajustes de fórmulas, garantindo que o aceite formal não seja assinado sobre software com defeitos pendentes.
-4. **Margem de Contingência Pré-Banca Final:** O ensaio da apresentação (*dry-run*), a consolidação final dos artefatos no MkDocs e a gravação do vídeo institucional concentram-se em **30/11**, véspera do Ponto de Controle 4 (publicação até 01/12/2026, às 08h). A margem original de dois dias foi reduzida; qualquer atraso no aceite impacta diretamente esta janela.
+4. **Margem de Contingência Pré-Banca Final:** O ensaio da apresentação (*dry-run*) e a consolidação final dos artefatos no MkDocs concentram-se em **30/11**, véspera do Ponto de Controle 4 (publicação até 01/12/2026, às 08h). A margem original de dois dias foi reduzida; qualquer atraso no aceite impacta diretamente esta janela.
 
 ---
 
@@ -319,3 +319,4 @@ Para mitigar incertezas inerentes à engenharia de software e garantir estabilid
 | `1.1` | 11/11/2026 | Revisão da referência à linha de corte canônica e eliminação da repetição de quantitativos na seção metodológica, preservando a natureza histórica dos marcos. | Gustavo Bonifácio | — |
 | `1.2` | 16/11/2026 | Criação do documento detalhando a organização por Fonte Única Canônica, anatomia dos cards, refinamento progressivo (DEEP/Iceberg), propagação de mudanças e checklist de conformidade. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `2.0` | 17/11/2026 | Integração do documento *Organização e Atualização dos Requisitos* ao Planejamento: seções 1 a 6 reorganizadas; unificação de governança do cronograma, fontes e critérios, método RAD e verificação na seção 4; estratégia consolidada de atualização de requisitos e cronograma com base no livro-texto (cap. 12 e seção 11.5); inclusão de checklists e walkthroughs. | Eric Araújo | — |
+| `2.1` | 30/11/2026 | Adequação das atividades finais de preparação do PC4. | Gustavo Bonifácio | — |

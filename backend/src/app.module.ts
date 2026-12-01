@@ -9,12 +9,14 @@ import { ReembolsosModule } from './reembolsos/reembolsos.module.js';
 import { ContratosModule } from './contratos/contratos.module.js';
 import { AuditoriaModule } from './auditoria/auditoria.module.js';
 import { FechamentoModule } from './fechamento/fechamento.module.js';
+import { ColaboradoresModule } from './colaboradores/colaboradores.module.js';
 
 @Module({
   imports: [
     PrismaModule,
     AuditoriaModule,
     AuthModule,
+    ColaboradoresModule,
     RvtModule,
     ReembolsosModule,
     ContratosModule,
