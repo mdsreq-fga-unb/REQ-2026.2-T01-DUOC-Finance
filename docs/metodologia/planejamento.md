@@ -171,7 +171,7 @@ Legenda: azul, atualização no início do incremento (*Plan*); laranja, revisã
 | :--- | :--- | :--- | :--- |
 | Atualização inicial | *Plan* | Início de cada incremento (Incr. 1: 20/10; Incr. 2: 12/11) | Baseline de requisitos do incremento; backlog no GitHub Projects |
 | Revisão e validação | *User Design* | Após cada ciclo de validação com a cliente (Incr. 1: 02/10 e Semana 10; Incr. 2: 16/11, remarcada de 13/11) | Ata da sessão; catálogo atualizado |
-| Revisão final | *Construction* / *Cutover* | Após o UAT e o aceite (28 a 30/11) | Catálogo reconciliado; matriz de rastreabilidade completa |
+| Revisão final | *Construction* / *Cutover* | Após o UAT e o aceite (28/11 a 03/12 — em execução no Cutover) | Catálogo reconciliado; matriz de rastreabilidade completa |
 
 #### 4.3 Governança e Atualização do Cronograma
 
@@ -199,7 +199,7 @@ A tabela unifica os gatilhos de atualização de requisitos e de cronograma, com
 - **Calendário acadêmico:** Plano de Ensino assinado de Requisitos de Software (REQ), turma 01, semestre 2026.2, versão de 10/08/2026, especialmente seções 3, 9.1 e 11. Eventuais atualizações posteriores publicadas pelo professor prevalecem sobre o calendário aqui reproduzido.
 - **Registro de acontecimentos efetivos:** [Atas de Reunião](../governanca/atas/index.md). Reuniões internas não são descritas como validações com a cliente. Compromissos previstos sem ata/evidência permanecem classificados como planejados ou pendentes de confirmação.
 - **Escopo atual de requisitos:** [Capítulo 8 — Especificação](../requisitos/index.md) (**40 RFs e 20 RNFs**) e [Capítulo 8 — Priorização e MVP](../requisitos/priorizacao.md#linha-de-corte-do-mvp), que mantém a correspondência atual entre RFs e histórias de usuário. Quantitativos históricos de atas não são reescritos retroativamente.
-- **Marco de referência desta revisão:** 09/11/2026; marcos fixados antes dessa data foram marcados como concluídos. Status futuros e entregas efetivamente concluídas devem ser conferidos no [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/119/) antes da publicação.
+- **Marco de referência desta revisão:** 30/11/2026 (Ciclo 3 / Incremento 3 concluído tecnicamente; projeto na reta final do Ciclo 4 / Cutover). Status e entregas concluídas são conferidos no [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/119/) antes da publicação.
 
 ##### Checklists de Atualização
 
