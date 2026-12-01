@@ -2299,7 +2299,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Homologação UAT &amp; Revisão Final</span>
                 <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 30/11</span>
-                <span class="tooltip-chip-desc">Validação final das telas, recuperação de acesso (RF17), evidências de testes, DoR/DoD e UAT com a cliente.</span>
+                <span class="tooltip-chip-desc">Regressão completa (467 backend + 82 frontend), benchmark de latência (RNF01/RNF05), evidências finais no DoR/DoD e roteiro UAT (Reunião 09).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
