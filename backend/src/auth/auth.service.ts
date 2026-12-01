@@ -26,7 +26,12 @@ export const BLOQUEIO_LOGIN_MINUTOS = 15;
 const HASH_FICTICIO =
   '$2b$12$wSUMZyXG/nzwHmecUi5PZeO7U2ty0pd2zkJPWiFVNtDFXQGE9v2mO';
 
-type UsuarioResposta = { id: string; email: string; papel: string };
+type UsuarioResposta = {
+  id: string;
+  email: string;
+  papel: string;
+  colaboradorId?: string | null;
+};
 
 export interface LoginResposta {
   accessToken: string;
@@ -125,6 +130,7 @@ function emitirResposta(
       sub: usuario.id, // ID de usuário, não ID de colaborador (CAR-07/RN15).
       sid: sessaoId,
       papel: usuario.papel,
+      ...(usuario.colaboradorId ? { colaboradorId: usuario.colaboradorId } : {}),
       iat,
       exp: iat + ACCESS_TOKEN_TTL_SECONDS,
     },
@@ -141,6 +147,7 @@ function emitirResposta(
       id: usuario.id,
       email: usuario.email,
       papel: usuario.papel,
+      colaboradorId: usuario.colaboradorId ?? null,
     },
   };
 }
@@ -211,6 +218,20 @@ export class AuthService {
       throw new ForbiddenException('Senha expirada. Atualize sua senha.');
     }
 
+    let colaboradorId = usuario.colaboradorId ?? null;
+    if (!colaboradorId && this.prisma.colaborador?.findFirst) {
+      const colaborador = await this.prisma.colaborador.findFirst({
+        where: {
+          OR: [{ emailCorp: email }, { email }],
+          usuario: { is: null },
+        },
+        select: { id: true },
+      });
+      if (colaborador) {
+        colaboradorId = colaborador.id;
+      }
+    }
+
     // O reset usa condição no banco para que um login correto concorrente não
     // consiga abrir uma sessão após a quinta falha registrar o bloqueio.
     const reset = await this.prisma.usuario.updateMany({
@@ -219,7 +240,12 @@ export class AuthService {
         ativo: true,
         OR: [{ bloqueadoAte: null }, { bloqueadoAte: { lte: agora } }],
       },
-      data: { tentativasFalhas: 0, bloqueadoAte: null, ultimoAcessoEm: agora },
+      data: {
+        tentativasFalhas: 0,
+        bloqueadoAte: null,
+        ultimoAcessoEm: agora,
+        ...(colaboradorId && !usuario.colaboradorId ? { colaboradorId } : {}),
+      },
     });
     if (reset.count !== 1) {
       throw new UnauthorizedException('Credenciais inválidas.');
@@ -235,7 +261,14 @@ export class AuthService {
       },
     });
 
-    return emitirResposta(usuario, sessao.id, refreshToken, segredo, agora, expiraEm);
+    return emitirResposta(
+      { ...usuario, colaboradorId },
+      sessao.id,
+      refreshToken,
+      segredo,
+      agora,
+      expiraEm,
+    );
   }
 
   /** RN16 — troca o refresh token de forma atômica; o anterior deixa de funcionar. */

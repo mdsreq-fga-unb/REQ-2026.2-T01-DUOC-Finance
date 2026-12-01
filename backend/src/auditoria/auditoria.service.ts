@@ -5,6 +5,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 
 export const MODULOS_AUDITORIA = [
   'ACESSOS',
+  'COLABORADORES',
   'RVT',
   'REEMBOLSOS',
   'ADIANTAMENTOS',
