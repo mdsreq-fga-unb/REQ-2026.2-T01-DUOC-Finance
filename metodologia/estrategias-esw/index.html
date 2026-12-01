@@ -1887,6 +1887,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governanca/atas/reuniao-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 08 (22/11) — Homologação dos Incrementos 1 e 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2136,7 +2164,7 @@
   <div class="card">
     <span class="dot">1</span>
     <h3>Estabilidade e Flexibilidade (Abordagem Híbrida)</h3>
-    <p>O domínio financeiro exige previsibilidade e estabilidade contábil nos cálculos de folha, alíquotas e apuração de diárias (dirigido por plano). Em contrapartida, as interfaces de lançamento de horas de campo (RVT) e relatórios operacionais demandam validação ágil e experimentação visual contínua.</p>
+    <p>O fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas exige regras estáveis e homologadas com a cliente antes da codificação (dirigido por plano). A folha CLT e os encargos (INSS, FGTS, IRRF, 13º e férias) não são calculados pelo DUOC Finance: permanecem no escritório contábil externo (<a href="../../requisitos/feedback/#qualidade-dos-requisitos-papeis-e-conformidade-legal-ciclo-2-de-refinamento">FB-19</a>). Em contrapartida, as interfaces de lançamento de horas de campo (RVT) e relatórios operacionais demandam validação ágil e experimentação visual contínua.</p>
   </div>
   <div class="card">
     <span class="dot">2</span>
@@ -2150,6 +2178,11 @@
   </div>
 </div>
 
+<div class="admonition note">
+<p class="admonition-title">Fronteira dos cálculos do DUOC Finance</p>
+<p><strong>O DUOC Finance calcula:</strong> o fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas, a partir de apontamentos de campo (RVT) homologados, e a apropriação desses valores e dos reembolsos aos contratos de obra (<a href="../../requisitos/#rf05">RF05</a>, <a href="../../requisitos/#rf06">RF06</a> e <a href="../../requisitos/#rf09">RF09</a>).</p>
+<p><strong>O DUOC Finance não calcula:</strong> folha de pagamento CLT, encargos (INSS, FGTS, IRRF), 13º salário, férias e holerites. Essas rotinas permanecem no escritório contábil externo contratado pela DUOC, conforme a deliberação <a href="../../requisitos/feedback/#qualidade-dos-requisitos-papeis-e-conformidade-legal-ciclo-2-de-refinamento">FB-19</a>.</p>
+</div>
 <h4 id="adaptacao-do-processo-rad-ao-contexto-da-duoc">Adaptação do Processo RAD ao Contexto da DUOC<a class="headerlink" href="#adaptacao-do-processo-rad-ao-contexto-da-duoc" title="Permanent link">¶</a></h4>
 <p>Para atender à necessidade de integração sistêmica e consistência técnica, o processo RAD foi customizado nas quatro fases a seguir, integrando a arquitetura da equipe (React SPA/Vite no frontend, NestJS no backend e PostgreSQL gerenciado via Supabase):</p>
 <div class="rad-flow">
@@ -2168,7 +2201,7 @@
       <span class="rad-arrow">→</span>
     </div>
     <h4>Design do Usuário</h4>
-    <p>Sessões conjuntas no Figma e validação de algoritmos de cálculo de diárias e folha.</p>
+    <p>Sessões conjuntas no Figma e validação das regras de fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas.</p>
     <span class="rad-tag">Figma + Regras</span>
   </div>
   <div class="rad-step">
@@ -2202,6 +2235,11 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;"><strong>Critérios de entrada (DoR) e escopo</strong></td>
+<td style="text-align: left;">Validação dos requisitos, regras de negócio e critérios do DoR do Incremento 1 junto à cliente, com aprovação do escopo do MVP com ressalvas e encaminhamento da prototipação no Figma.</td>
+<td style="text-align: left;"><a href="../../governanca/atas/reuniao-05/">Ata 05</a> e <a href="../../mvp/dor/#incremento-1">DoR — Incremento 1</a></td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Fluxos prototipados</strong></td>
 <td style="text-align: left;">Telas de Colaboradores, Visão Geral, Análise de Custos e Perfis e Permissões, entre outras, em protótipo de alta fidelidade.</td>
 <td style="text-align: left;"><a href="https://www.figma.com/design/jJ5lOX1FJ52vpFGk8cimoM/DUOC-FINANCE?node-id=1-3&amp;t=CHCrS3jVWsoutYCM-1">Protótipo no Figma</a></td>
@@ -2218,17 +2256,69 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Mudanças resultantes</strong></td>
-<td style="text-align: left;">Nenhuma: a cliente aprovou as telas, os campos e os fluxos sem solicitar ajustes.</td>
+<td style="text-align: left;">Na sessão do Incremento 1 (02/10/2026), a cliente não pediu alterações no protótipo Figma. Isso não confirma que o frontend posterior reproduziu todos os fluxos sem mudanças: a inspeção local posterior identificou diferenças registradas na <a href="../../governanca/atas/reuniao-06/#3-telas-avaliadas-e-rastreabilidade">Ata 06</a>, sem registro que explique sua origem ou comprove nova avaliação pela cliente.</td>
 <td style="text-align: left;"><a href="../../governanca/atas/reuniao-06/#4-decisoes-tomadas">Ata 06, decisão D1</a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Próximo passo</strong></td>
-<td style="text-align: left;">Transpor as telas aprovadas para o frontend navegável com dados mockados e repetir a validação com a cliente no frontend, condição do DoR para iniciar a lógica e a persistência.</td>
-<td style="text-align: left;"><a href="../../governanca/atas/reuniao-06/#6-acoes-futuras-action-items">Ata 06, ações futuras</a> e <a href="../../mvp/dor-dod/#definition-of-ready-dor">DoR</a></td>
+<td style="text-align: left;"><strong>Encaminhamento e próximo passo</strong></td>
+<td style="text-align: left;">As telas aprovadas foram transpostas para o frontend navegável (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167">PR #167</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170">PR #170</a>) e demonstradas em execução à cliente na sessão de <strong>22/11/2026</strong> (com ressalvas de alcance e aceite formal no DoR e no DoD). A equipe ainda precisa apresentar à cliente as diferenças do frontend que possam afetar o entendimento dos dados, custos ou permissões e registrar a decisão; a validação integral do frontend permanece pendente.</td>
+<td style="text-align: left;"><a href="../../governanca/atas/reuniao-06/#6-acoes-futuras-action-items">Ata 06</a>, <a href="../../governanca/atas/reuniao-08/">Ata 08</a>, <a href="../../mvp/dor/#incremento-1">DoR — Incremento 1</a> e <a href="../../mvp/dod/#homologacao-incrementos-1-e-2">DoD — Registro posterior</a></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Desvio em relação ao processo planejado:</strong> o <a href="../interacao-cliente/#73-processo-de-validacao-sociotecnica-e-homologacao-com-a-cliente">Processo de Validação Sociotécnica</a> prevê sessões por Google Meet em que a cliente navega no frontend. Como o frontend navegável ainda não estava pronto, o primeiro ciclo foi feito presencialmente sobre o protótipo no Figma e não foi gravado. Por isso, as telas aprovadas ainda não cumprem o DoR: falta a validação no frontend, que é o próximo passo do ciclo.</p>
+<p><strong>Desvio em relação ao processo planejado e encaminhamento:</strong> o <a href="../interacao-cliente/#73-processo-de-validacao-sociotecnica-e-homologacao-com-a-cliente">Processo de Validação Sociotécnica</a> prevê sessões por Google Meet em que a cliente navega no frontend antes da codificação de persistência. Na sessão presencial de 02/10/2026 (não gravada), o frontend navegável ainda não estava pronto; por isso, a cliente avaliou somente o protótipo no Figma (<a href="../../governanca/atas/reuniao-06/">Ata 06</a>), após a validação dos critérios e do escopo do Incremento 1 na <a href="../../governanca/atas/reuniao-05/">Ata 05</a>. Em inspeção local posterior, foram observadas diferenças entre o protótipo e o frontend, registradas na <a href="../../governanca/atas/reuniao-06/#3-telas-avaliadas-e-rastreabilidade">Ata 06</a>, o que não configura validação com a cliente. Esse desvio é preservado como <strong>exceção temporal ao DoR</strong> (<a href="../../mvp/dor/#incremento-1">DoR — Incremento 1</a>): a sessão conjunta de demonstração em <strong>22/11/2026</strong> (<a href="../../governanca/atas/reuniao-08/">Ata 08</a> / <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/182">Issue #182</a>) apresentou os fluxos <code>RF01</code>–<code>RF04</code>, <code>RF13</code>, <code>RF19</code>, <code>RF07</code>, <code>RF08</code> e <code>RF32</code> sem novos pedidos de alteração, mas <strong>não constitui aprovação retroativa do DoR</strong> nem comprova aceite formal e integral de todos os critérios (<a href="../../mvp/dod/#homologacao-incrementos-1-e-2">DoD</a>), permanecendo pendente apresentar à cliente as diferenças do frontend que possam afetar dados, custos ou permissões e registrar a decisão.</p>
+<h4 id="conciliacao-das-praticas-de-esw-com-as-evidencias-por-incremento">Conciliação das Práticas de ESW com as Evidências por Incremento<a class="headerlink" href="#conciliacao-das-praticas-de-esw-com-as-evidencias-por-incremento" title="Permanent link">¶</a></h4>
+<p>Para garantir rastreabilidade entre o processo RAD UI-First declarado e o que foi efetivamente executado em cada ciclo, a tabela abaixo concilia as práticas de Engenharia de Software com as evidências registradas no <a href="../detalhamento-ciclos/#visao-consolidada-dos-ciclos-rad">Detalhamento de Ciclos &amp; Semanas</a>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ciclo / Incremento</th>
+<th style="text-align: left;">Práticas de ESW Executadas</th>
+<th style="text-align: left;">Evidências Registradas no Cronograma</th>
+<th style="text-align: left;">Situação de Conformidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="../detalhamento-ciclos/#ciclo-0">Ciclo 0 — Organização &amp; Estrutura</a></strong> <em>(03/11 – 09/11)</em></td>
+<td style="text-align: left;">Modelagem de dados (Fase 1 RAD), padronização Docker e base navegável do frontend.</td>
+<td style="text-align: left;"><a href="../../mvp/modelagem_bd/">Modelagem BD / DER</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/160">PR #160</a> (Docker), <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/154">PR #154</a> e <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/166">PR #166</a> (base frontend).</td>
+<td style="text-align: left;"><strong>Concluído</strong> (preparação para Incr. 1).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../detalhamento-ciclos/#semana-10">Ciclo 1 / Incremento 1</a></strong> <em>(10/11 – 16/11)</em></td>
+<td style="text-align: left;">Fatia vertical ponta a ponta (Cadastro, Auth JWT, RBAC e Postgres), testes unitários (107 backend / 18 frontend) e CI.</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167">PR #167</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168">PR #168</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172">PR #172</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185">PR #185</a>, <a href="../../governanca/atas/reuniao-05/">Ata 05</a> (escopo/priorização), <a href="../../governanca/atas/reuniao-06/">Ata 06</a> (Figma), <a href="../../governanca/atas/reuniao-07/">Ata 07</a> (PC3) e <a href="../../governanca/atas/reuniao-08/">Ata 08</a> (demonstração em 22/11).</td>
+<td style="text-align: left;"><strong>Concluído tecnicamente no PC3 com desvios assumidos</strong> (exceção temporal ao DoR, merge do PR #172 sem review formal registrada e pendências de RNFs/aceite no <a href="../../mvp/dod/#incremento-1">DoD</a>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../detalhamento-ciclos/#semana-11">Ciclo 2 / Incremento 2</a></strong> <em>(16/11 – 22/11)</em></td>
+<td style="text-align: left;">Fatia vertical de RVT/apontamento, deliberação, reembolsos e adiantamentos; testes unitários e demonstração conjunta à cliente.</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170">PR #170</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/189">PR #189</a>, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/221">PR #221</a>, <a href="../../entregas/entrega-3/">Entrega 3 (PC3)</a> e <a href="../../governanca/atas/reuniao-08/">Ata 08</a> (demonstração em 22/11).</td>
+<td style="text-align: left;"><strong>Em consolidação / DoD pendente</strong> (demonstração registrada na Ata 08, porém o <a href="../../mvp/dod/#incremento-2-e-3">DoD</a> mantém o Incremento 2 como não concluído até o fechamento das pendências técnicas e de aceite formal; verificação aritmética do motor transferida ao Ciclo 3).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../detalhamento-ciclos/#semana-12">Ciclo 3 / Incremento 3</a></strong> <em>(22/11 – 30/11; orig. 26/11)</em></td>
+<td style="text-align: left;">Motor financeiro de diárias e comissões (CAR-03), reembolsos (CAR-04), rateio por contrato (CAR-05), auditoria <em>append-only</em> (CAR-08), testes de carga/regressão e UAT.</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/220">PR #220</a> (rateio/contratos), <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223">PR #223</a> (trilha de auditoria), <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227">PR #227</a> (fechamento quinzenal), <a href="../../mvp/dor/#incremento-2">DoR</a> e <a href="../../mvp/dod/#incremento-2-e-3">DoD</a>.</td>
+<td style="text-align: left;"><strong>Em andamento</strong> (janela replanejada para 30/11, sem corte de escopo; DoD não concluído).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="../detalhamento-ciclos/#semana-13">Ciclo 4 / Cutover</a></strong> <em>(30/11 – 03/12; orig. 26/11)</em></td>
+<td style="text-align: left;">Correções pós-UAT, regressão final, Manual Operacional, Termo de Aceite, deploy final em produção e PC4.</td>
+<td style="text-align: left;"><a href="../../entregas/entrega-4/">Entrega 4 (PC4)</a> e <a href="../../requisitos/rastreabilidade/">Rastreabilidade</a>.</td>
+<td style="text-align: left;"><strong>A fazer</strong> (início após DoD do Incr. 3).</td>
+</tr>
+</tbody>
+</table>
+<div class="ciclo-debt-note" style="margin: 1rem 0;">
+  <strong>Débito Técnico / Desvio de Processo — Revisão por Pares e Pendências do PR #172:</strong> o <a href="../../mvp/dod/#procedimento-de-inspecao-por-pares-pull-request">DoD</a> exige aprovação formal por revisor distinto do autor antes do <em>merge</em>. No <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172">PR #172 (<code>Feat/155 rbac seguranca sessao</code>)</a>, houve solicitação de revisão, mas o <em>merge</em> foi realizado sem aprovação formal ou comentários de revisão registrados no GitHub (e não há evidência de revisão posterior formalizada no PR), caracterizando <strong>desvio assumido em relação ao portão pré-merge</strong>. Para evitar que a incorporação do PR seja interpretada automaticamente como cumprimento integral do processo, reconciliam-se abaixo as pendências listadas no próprio PR #172:
+  <ul style="margin: 6px 0 0; padding-left: 18px;">
+    <li><strong>Resolvido posteriormente:</strong> (i) <em>validação de rotas, menus e papéis canônicos (4 perfis):</em> consolidada no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185">PR #185 (<code>Feat/181 rbac perfis protecao rotas</code>)</a> (backend <code>role.enum.ts</code>, Prisma e frontend <code>permissoes.ts</code>), com reconciliação de identificadores históricos em <a href="../../requisitos/rastreabilidade/#reconciliacao-entre-catalogo-e-evidencias-de-implementacao">Rastreabilidade</a> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/216">PR #216</a>); (ii) <em>vínculo usuário autenticado ↔ colaborador no RVT (backend/schema):</em> modelado em <code>Usuario.colaboradorId</code> (<code>id_colab</code>) com chave estrangeira para <code>Colaborador</code> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/225">PR #225</a>) e aplicado no controlador de RVT (<code>rvt.controller.spec.ts</code> recusa acesso sem vínculo e ignora <code>colaboradorId</code> enviado no corpo); (iii) <em>demonstração à cliente:</em> login, quatro perfis e fluxo de RVT demonstrados em <strong>22/11/2026</strong> (<a href="../../governanca/atas/reuniao-08/">Ata 08</a>), sujeitos às ressalvas de aceite integral registradas no <a href="../../mvp/dod/#homologacao-incrementos-1-e-2">DoD</a>.</li>
+    <li><strong>Permanece em aberto:</strong> (i) <em>aprovação formal por pares do PR #172:</em> permanece sem review registrada no GitHub (desvio de processo assumido); (ii) <em>vínculo ponta a ponta pela interface de Colaboradores:</em> ainda não existe módulo <code>/api/colaboradores</code> em <code>backend/src/app.module.ts</code>, mantendo o cadastro de colaboradores no frontend em <code>localStorage</code> sem criação automática do vínculo <code>usuarios.id_colab</code>; (iii) <em>verificações específicas de RNFs e critérios residuais:</em> medição dedicada de latência da consulta cadastral (<code>RNF02</code>), comprovação de criptografia em repouso/TLS além do hash <code>bcrypt</code> (<code>RNF03</code>), teste de usabilidade em primeiro uso (<code>RNF04</code>), completude de <code>RF14</code>/<code>RF24</code> e aceite formal integral dos critérios no UAT (<a href="../../mvp/dod/#incremento-1">DoD do Incremento 1</a>).</li>
+  </ul>
+</div>
+
 <hr>
 <p><a id="42-quadro-comparativo-de-processos"></a></p>
 <h2 id="quadro-comparativo-de-processos">Quadro Comparativo de Processos<a class="headerlink" href="#quadro-comparativo-de-processos" title="Permanent link">¶</a></h2>
@@ -2274,7 +2364,7 @@
 <h2 id="justificativa-metodologica">Justificativa Metodológica<a class="headerlink" href="#justificativa-metodologica" title="Permanent link">¶</a></h2>
 <p>Com base nas características intrínsecas do produto DUOC Finance, na decomposição do escopo e no perfil dos usuários, o <strong>RAD (Rapid Application Development)</strong> foi selecionado como o processo de desenvolvimento ideal pelas seguintes razões:</p>
 <ol>
-<li><strong>Natureza Decomponível do Produto:</strong> O DUOC Finance não é uma plataforma experimental de algoritmo obscuro, mas um sistema de gestão financeira e de departamento pessoal com um fluxo linear e claro (Lançamento de Ponto/RVT -&gt; Apuração de Regras -&gt; Fechamento de Folha/Comissões -&gt; Relatórios). O RAD se adequa em projetos dessa natureza, pois permite particionar esses módulos verticais claramente. A equipe pode, por exemplo, prototipar e validar exaustivamente a interface de lançamento de RVT para os operários da obra, enquanto consolida, em paralelo, a modelagem de dados do motor de cálculos.</li>
+<li><strong>Natureza Decomponível do Produto:</strong> O DUOC Finance não é uma plataforma experimental de algoritmo obscuro, mas um sistema de gestão operacional e financeira de obras com um fluxo linear e claro (Apontamento de campo/RVT -&gt; Homologação pela gestão -&gt; Fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas -&gt; Apropriação de custos por contrato e relatórios). Esse fluxo não inclui o processamento da folha CLT nem o cálculo de encargos (INSS, FGTS, IRRF, 13º e férias), que permanecem no escritório contábil externo da DUOC, e não substitui o registro oficial de frequência, que segue no <em>FLIT</em> (FB-19). O RAD se adequa em projetos dessa natureza, pois permite particionar esses módulos verticais claramente. A equipe pode, por exemplo, prototipar e validar exaustivamente a interface de lançamento de RVT para os operários da obra, enquanto consolida, em paralelo, a modelagem de dados do motor de cálculos.</li>
 <li><strong>Alta Disponibilidade e Perfil dos Usuários:</strong> O RAD exige e pressupõe um envolvimento intenso e direto do usuário final. A realidade do projeto da DUOC atende plenamente a este requisito, contando com a alta disponibilidade da representante da empresa (Maria Beatryz) para sessões frequentes de validação e refinamento de design. A interação constante elimina a necessidade de documentos prescritivos longos, reduzindo ambiguidades antes da construção das APIs no NestJS ou telas no React SPA.</li>
 <li><strong>Prototipagem em Duas Vias (Usabilidade e Regras de Negócio):</strong> O gargalo administrativo da DUOC envolve não apenas a experiência do usuário de campo ao lançar horas no sistema, mas, crucialmente, a validade dos cálculos por trás da interface. No RAD, a "prototipagem" será aplicada de forma abrangente: a equipe validará a usabilidade fluida no cliente web (React SPA) para garantir adesão, e criará testes práticos no motor de cálculo (NestJS backend) para homologar a aderência matemática da apropriação de custos da obra e das regras de diárias e comissões com a cliente.</li>
 <li><strong>Evolução sobre Arquitetura Consistente:</strong> Embora a solução exija evolução contínua, uma ferramenta financeira exige forte integridade relacional. Diferente do XP, que encoraja uma arquitetura estritamente emergente e evolutiva de baixo para cima, o RAD permite à equipe estabelecer antecipadamente a espinha dorsal dos dados (utilizando banco relacional PostgreSQL no Supabase) para suportar a LGPD e regras financeiras com firmeza, enquanto utiliza ciclos rápidos para adaptar interfaces e fluxos de trabalho gerenciais.</li>
@@ -2312,6 +2402,34 @@
 <td style="text-align: left;">Registro da execução do Design do Usuário (Ata 06) e modernização com cards inteligentes das fases RAD.</td>
 <td style="text-align: left;">Matheus Ribeiro Szervinsk</td>
 <td style="text-align: left;">Equipe Cascata Ágil</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2.4</code></td>
+<td style="text-align: center;">25/11/2026</td>
+<td style="text-align: left;">Substituição de "cálculos de folha" e "fechamento de folha/comissões" por "fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas"; inclusão da fronteira dos cálculos, explicitando que folha CLT e encargos (INSS, FGTS, IRRF, 13º e férias) permanecem no escritório contábil externo (FB-19).</td>
+<td style="text-align: left;">Paulo Nery</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2.5</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Distinção entre a avaliação do protótipo no Figma e a inspeção posterior do frontend, com registro das diferenças e da validação pendente com a cliente.</td>
+<td style="text-align: left;">Matheus Saraiva</td>
+<td style="text-align: left;">Matheus Ribeiro</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2.6</code></td>
+<td style="text-align: center;">29/11/2026</td>
+<td style="text-align: left;">Conciliação das práticas de ESW com as evidências por incremento do Cronograma; vinculação dos critérios do DoR (Ata 05), Figma (Ata 06) e demonstração (Ata 08); inclusão do card de alerta de débito técnico sobre o PR #172.</td>
+<td style="text-align: left;">Eric Araújo</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2.7</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Ajustes da revisão do PR #228 e resolução de conflito com a <code>develop</code>: assunção explícita do desvio de revisão sem aprovação formal no PR #172, reconciliação integral das pendências do PR #172 (PR #185 e vínculo usuário↔colaborador no RVT), alinhamento do Ciclo 2 com o DoD não concluído, preservação das diferenças Figma × frontend (Ata 06) e links diretos para <code>reuniao-08.md</code>.</td>
+<td style="text-align: left;">Eric Araújo</td>
+<td style="text-align: left;">—</td>
 </tr>
 </tbody>
 </table>
@@ -2378,6 +2496,8 @@
         <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
       
         <script src="../../assets/javascripts/mermaid-init.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid-zoom.js"></script>
       
         <script src="../../assets/javascripts/requisitos-filter.js"></script>
       

@@ -708,6 +708,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#relacao-entre-os-fluxos-observados-e-os-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relação entre os fluxos observados e os requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2115,6 +2126,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governanca/atas/reuniao-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 08 (22/11) — Homologação dos Incrementos 1 e 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2362,6 +2401,17 @@
     <span class="md-ellipsis">
       
         Estrutura Detalhada das Transações
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relacao-entre-os-fluxos-observados-e-os-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relação entre os fluxos observados e os requisitos
       
     </span>
   </a>
@@ -2732,6 +2782,39 @@
 </tr>
 </tbody>
 </table>
+<h3 id="relacao-entre-os-fluxos-observados-e-os-requisitos">Relação entre os fluxos observados e os requisitos<a class="headerlink" href="#relacao-entre-os-fluxos-observados-e-os-requisitos" title="Permanent link">¶</a></h3>
+<p>A tabela relaciona os fluxos descritos neste diagnóstico aos requisitos que tratam deles no catálogo. Os vínculos indicam impacto no escopo; não afirmam que todos os requisitos já foram implementados ou validados.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fluxo observado</th>
+<th style="text-align: left;">Necessidade ou problema identificado</th>
+<th style="text-align: left;">Requisitos relacionados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TR-01 — Envio do RVT</strong></td>
+<td style="text-align: left;">Registrar horas e escopo de campo em um formato padronizado, sem depender de papel ou planilha isolada.</td>
+<td style="text-align: left;">RF04 e RN02</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TR-02 — Comprovantes de despesa</strong></td>
+<td style="text-align: left;">Enviar comprovantes digitais de despesas para reduzir extravios e retrabalho na conferência.</td>
+<td style="text-align: left;">RF07 e RN06</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TR-03 — Consolidação de diárias, reembolsos e comissões</strong></td>
+<td style="text-align: left;">Conferir os lançamentos antes do fechamento e registrar as decisões sobre reembolsos.</td>
+<td style="text-align: left;">RF05, RF06, RF08 e RF32; RN05, RN07, RN08, RN17, RN25, RN27 e RN31</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TR-04 — Apropriação de custo por contrato</strong></td>
+<td style="text-align: left;">Identificar os custos de cada contrato e acompanhar sua origem e seus indicadores.</td>
+<td style="text-align: left;">RF09, RF10 e RF11; RN09, RN10, RN11, RN12 e RN14; RNF10</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Observação metodológica:</strong> este Rich Picture segue a lógica da Soft Systems Methodology (SSM), evidenciando não apenas o fluxo formal de processos, mas também as relações informais e os pontos de conflito do sistema atual. A fronteira entre "situação atual" e "solução proposta" é demarcada por duas zonas com bordas visualmente distintas (sólida azul à esquerda, tracejada verde à direita) e uma legenda explícita — recurso necessário para justificar, na redação técnica, por que o novo sistema DP + Financeiro é necessário e onde exatamente ele intervém no fluxo existente, sem sobrepor diagnóstico e proposta no mesmo elemento visual.</p>
 <hr>
 <p><a id="14-diagnostico-do-problema-e-diagrama-de-ishikawa"></a></p>
@@ -2800,7 +2883,7 @@
 <p>A adoção exige que o registro do RVT seja simples, acessível e compatível com a rotina de campo. Engenheiros e arquitetos podem lidar com formulários e ferramentas digitais com maior autonomia, enquanto operários e outros profissionais do canteiro podem ter menor familiaridade com sistemas corporativos. Por isso, o MVP deve priorizar fluxos curtos, linguagem objetiva, poucos campos obrigatórios e possibilidade de uso em dispositivos móveis.</p>
 <p>A mudança também pode ser percebida como fiscalização, principalmente quando o registro de horas estiver associado ao pagamento. A implantação deve comunicar que o RVT é um instrumento de transparência, conferência e garantia dos direitos remuneratórios. O processo precisa prever validação pelos responsáveis, correção de registros e orientação inicial para reduzir erros e resistência.</p>
 <h3 id="contencao-de-escopo-do-mvp">Contenção de Escopo do MVP<a class="headerlink" href="#contencao-de-escopo-do-mvp" title="Permanent link">¶</a></h3>
-<p>O escopo deve permanecer restrito ao Departamento Pessoal e ao Financeiro durante o semestre letivo. O produto mínimo viável deve concentrar-se no cadastro de usuários e papéis, registro e aprovação do RVT, consolidação das horas e apoio ao fechamento de diárias técnicas, comissões de obra e relatórios financeiros essenciais.</p>
+<p>O escopo deve permanecer restrito ao fluxo operacional e financeiro de campo durante o semestre letivo. O produto mínimo viável deve concentrar-se no cadastro de usuários e papéis, registro e aprovação do RVT, consolidação das horas, fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas e relatórios financeiros essenciais. A folha CLT e os encargos (INSS, FGTS, IRRF, 13º e férias) permanecem no escritório contábil externo (FB-19).</p>
 <p>Ficam fora desta entrega os módulos de gestão de engenharia e de obras, como cronogramas de Gantt, orçamentos SINAPI, controle de materiais, acompanhamento técnico detalhado e funcionalidades de um ERP de construção. Essa restrição protege o prazo, reduz a complexidade de implantação e permite validar o fluxo financeiro central antes de considerar futuras expansões.</p>
 <hr>
 <p><a id="16-mapa-de-stakeholders"></a></p>
@@ -2989,6 +3072,13 @@
 <td style="text-align: left;">Gustavo Bonifácio</td>
 <td style="text-align: left;">Matheus Ribeiro Szervinsk</td>
 </tr>
+<tr>
+<td style="text-align: center;"><code>2.6</code></td>
+<td style="text-align: center;">25/11/2026</td>
+<td style="text-align: left;">Delimitação do escopo reescrita sem "Departamento Pessoal": fluxo operacional e financeiro de campo, fechamento quinzenal de diárias técnicas e comissões contratuais simplificadas, folha CLT e encargos no escritório contábil externo (FB-19).</td>
+<td style="text-align: left;">Paulo Nery</td>
+<td style="text-align: left;">—</td>
+</tr>
 </tbody>
 </table>
 
@@ -3054,6 +3144,8 @@
         <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
       
         <script src="../../assets/javascripts/mermaid-init.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid-zoom.js"></script>
       
         <script src="../../assets/javascripts/requisitos-filter.js"></script>
       

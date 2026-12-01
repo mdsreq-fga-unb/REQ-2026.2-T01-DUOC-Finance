@@ -1462,10 +1462,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#checklist-de-validacao-e-homologacao-interna" class="md-nav__link">
+  <a href="#checklist-de-verificacao-documental-interna" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Checklist de Validação e Homologação Interna
+        Checklist de Verificação Documental Interna
       
     </span>
   </a>
@@ -2020,6 +2020,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governanca/atas/reuniao-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 08 (22/11) — Homologação dos Incrementos 1 e 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2323,10 +2351,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#checklist-de-validacao-e-homologacao-interna" class="md-nav__link">
+  <a href="#checklist-de-verificacao-documental-interna" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Checklist de Validação e Homologação Interna
+        Checklist de Verificação Documental Interna
       
     </span>
   </a>
@@ -2464,6 +2492,7 @@
 <p><em>Percentuais arredondados à primeira casa decimal.</em></p>
 <hr>
 <h2 id="matriz-de-registro-e-decisoes-de-feedbacks">Matriz de Registro e Decisões de Feedbacks<a class="headerlink" href="#matriz-de-registro-e-decisoes-de-feedbacks" title="Permanent link">¶</a></h2>
+<p>A matriz registra a verificação dos requisitos por avaliação em pares, estabelecendo a rastreabilidade entre achado, deliberação e requisito ou artefato alterado. Os casos de teste referenciados não comprovam, isoladamente, sua execução ou aprovação. As evidências de implementação e verificação são registradas no <a href="../../mvp/dod/#incremento-1">DoD</a>.</p>
 <h3 id="apontamentos-gerais-e-metodologicos">Apontamentos Gerais e Metodológicos<a class="headerlink" href="#apontamentos-gerais-e-metodologicos" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -2507,7 +2536,7 @@
 <td style="text-align: left;">Características sem RF/RNF associado e ausentes da matriz de rastreabilidade.</td>
 <td style="text-align: center;">Parcialmente Aceito</td>
 <td style="text-align: left;">CAR-11 e CAR-12 possuem notas de escopo adiando o desenho de integração para a Fase 2 (Evolutivo). CAR-10 recebe o RF36 (exportação de planilhas). Para a CAR-09, identificou-se a necessidade do requisito de importação de presenças do <em>Shifton</em>.</td>
-<td style="text-align: left;">Criado <strong>RF20 — Importar presenças homologadas</strong> (OE1 / CAR-09, consumo de presenças homologadas via <em>Shifton</em> com CT-M1-10) e associado o <strong>RF36 — Exportar dados consolidados em planilha</strong> à CAR-10. Adicionadas notas de escopo em CAR-10, CAR-11 e CAR-12 no Capítulo 2.</td>
+<td style="text-align: left;">Criado <strong><a href="../#rf20">RF20 — Importar presenças homologadas</a></strong> (OE1 / CAR-09, consumo de presenças homologadas via <em>Shifton</em> com CT-M1-10) e associado o <strong><a href="../#rf36">RF36 — Exportar dados consolidados em planilha</a></strong> à CAR-10. Adicionadas notas de escopo em CAR-10, CAR-11 e CAR-12 no Capítulo 2.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-03</strong></td>
@@ -2515,7 +2544,7 @@
 <td style="text-align: left;">CAR-02 possui apenas um RF associado; nomes e funções de RF04 e CAR-02 são semelhantes, sugerindo confusão de nível de abstração entre eles.</td>
 <td style="text-align: center;">Parcialmente Aceito</td>
 <td style="text-align: left;">A crítica de nível de abstração não procede: RF04 já é mais concreto que a CAR-02 (define campos, fluxo e status), não é uma repetição da CAR em outra camada. Porém o ponto prático é válido — CAR-02 promete "erradicar a perda de anotações" e centralizar o registro de campo, mas só existia RF para submissão (RF04); não havia RF para o colaborador consultar ou acompanhar o status de um apontamento já enviado.</td>
-<td style="text-align: left;">Criado <strong>RF19 — Consultar apontamentos registrados</strong> (OE1 / CAR-02): permite ao colaborador visualizar status (pendente, homologado, rejeitado) e histórico dos próprios apontamentos de campo, sob a regra RN16. Caso de teste CT-M1-09.</td>
+<td style="text-align: left;">Criado <strong><a href="../#rf19">RF19 — Consultar apontamentos registrados</a></strong> (OE1 / CAR-02): permite ao colaborador visualizar status (pendente, homologado, rejeitado) e histórico dos próprios apontamentos de campo, sob a regra RN16. Caso de teste CT-M1-09.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-04</strong></td>
@@ -2523,7 +2552,7 @@
 <td style="text-align: left;">Não há requisito funcional que permita ao usuário recuperar suas credenciais em caso de esquecimento de senha.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Gap real: RF13 cobre apenas o login com credencial já conhecida; o cenário de esquecimento de senha é inevitável numa base de usuários de campo e não tinha nenhum requisito associado, gerando atrito e chamados manuais de TI.</td>
-<td style="text-align: left;">Criado <strong>RF17 — Recuperar credenciais de acesso</strong> (OE4 / CAR-07) com envio de link temporário de uso único com validade de 30 min (RN17). Caso de teste CT-M4-09.</td>
+<td style="text-align: left;">Criado <strong><a href="../#rf17">RF17 — Recuperar credenciais de acesso</a></strong> (OE4 / CAR-07) com envio de link temporário de uso único com validade de 30 min (RN17). Caso de teste CT-M4-09.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-05</strong></td>
@@ -2531,7 +2560,7 @@
 <td style="text-align: left;">Não há requisito funcional que garanta o logout manual do usuário; existe apenas o encerramento automático por expiração do token.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Gap real: RF13 cobre login, mas nenhum requisito cobria o encerramento voluntário da sessão — falha grave em dispositivos móveis compartilhados no canteiro de obras.</td>
-<td style="text-align: left;">Criado <strong>RF18 — Encerrar sessão manualmente</strong> (OE4 / CAR-07) com invalidação atômica de tokens de autenticação. Caso de teste CT-M4-10.</td>
+<td style="text-align: left;">Criado <strong><a href="../#rf18">RF18 — Encerrar sessão manualmente</a></strong> (OE4 / CAR-07) com invalidação atômica de tokens de autenticação. Caso de teste CT-M4-10.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-11</strong></td>
@@ -2539,7 +2568,7 @@
 <td style="text-align: left;">RF04 é excessivamente amplo, reunindo várias funcionalidades no mesmo critério de aceitação ("preencher o formulário informando horas trabalhadas, escopo executado, anexar comprovantes/fotos e submeter"); sugerido quebrar em fluxos.</td>
 <td style="text-align: center;">Parcialmente Aceito</td>
 <td style="text-align: left;">Procede quanto à necessidade de critérios mais rigorosos. A anexação de evidências fotográficas e captura de coordenadas em campo foi decomposta e isolada como requisito específico (<strong>RF22</strong> na CAR-02), preservando o RF04 como transação de submissão do apontamento com status "Pendente de Homologação".</td>
-<td style="text-align: left;">Critério do RF04 refatorado com status "Pendente de Homologação" e caso de teste CT-M1-04 atualizado. Criado <strong>RF22 — Anexar evidências e geolocalização ao apontamento</strong> na CAR-02 (CT-M1-11).</td>
+<td style="text-align: left;">Critério do <a href="../#rf04">RF04</a> refatorado com status "Pendente de Homologação" e caso de teste CT-M1-04 atualizado. Criado <strong><a href="../#rf22">RF22 — Anexar evidências e geolocalização ao apontamento</a></strong> na CAR-02 (CT-M1-11).</td>
 </tr>
 </tbody>
 </table>
@@ -2563,7 +2592,7 @@
 <td style="text-align: left;">Condicionar a métrica de usabilidade a "usuários com treinamento de 15 minutos" dificulta o processo de teste no contexto da disciplina; sugerido medir por taxa de conclusão em primeiro uso ou número de telas/cliques.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Procede. Testar a métrica original exigiria treinar cada participante por 15 minutos antes de cada rodada de teste de usabilidade, o que é inviável no tempo da disciplina e introduz variabilidade entre avaliadores. Medir em primeiro uso, sem treinamento, é mais rigoroso e auditável.</td>
-<td style="text-align: left;">Critério do RNF04 reescrito: métrica de treinamento prévio substituída por taxa de conclusão em primeiro uso (≥ 90%) e número máximo de 5 passos/telas. Caso de teste CT-M1-08 atualizado.</td>
+<td style="text-align: left;">Critério do <a href="../#rnf04">RNF04</a> reescrito: métrica de treinamento prévio substituída por taxa de conclusão em primeiro uso (≥ 90%) e número máximo de 5 passos/telas. Caso de teste CT-M1-08 atualizado.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-07</strong></td>
@@ -2571,7 +2600,7 @@
 <td style="text-align: left;">O limite de 100 apontamentos/fotos no armazenamento local pode ser insuficiente para canteiros sem conectividade; sugerido averiguar a expansão da capacidade e implementar alerta visual quando o armazenamento estiver perto do limite.</td>
 <td style="text-align: center;">Parcialmente Aceito</td>
 <td style="text-align: left;">Procede em parte. O alerta visual é indispensável para evitar que o encarregado perca registros sem perceber. A expansão indiscriminada da capacidade local, contudo, é desnecessária e arriscada: 100 apontamentos cobrem mais de três meses de trabalho contínuo sem rede para uma equipe de campo, acima de qualquer cenário do DF.</td>
-<td style="text-align: left;">Critério do RNF01 reescrito: 100 registros passa a ser o mínimo garantido sem perda de dados (e não um teto rígido), com alerta visual aos 80% da capacidade e sincronização automática em até 30s após reconexão. Caso de teste CT-M1-05 atualizado.</td>
+<td style="text-align: left;">Critério do <a href="../#rnf01">RNF01</a> reescrito: 100 registros passa a ser o mínimo garantido sem perda de dados (e não um teto rígido), com alerta visual aos 80% da capacidade e sincronização automática em até 30s após reconexão. Caso de teste CT-M1-05 atualizado.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-08</strong></td>
@@ -2579,7 +2608,7 @@
 <td style="text-align: left;">Não há requisito não funcional sobre a realização de backups para garantir tolerância a falhas e capacidade de recuperação do sistema; sugerido criar RNF para backups periódicos.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Gap crítico. Os RNFs de confiabilidade anteriores (RNF15, atomicidade dos logs; RNF16, retenção contra expurgo) resguardavam a consistência interna, mas não mitigavam a perda de dados por falha física de infraestrutura ou desastres operacionais. O termo vago "periódicos" foi substituído por parâmetros objetivos e mensuráveis (backup diário às 02h00 UTC, teste de restauração em até 4h, RPO de 24h e retenção de 30 dias).</td>
-<td style="text-align: left;">Criado <strong>RNF17 — Realizar backup automático diário com restauração verificada</strong> (OE4 / CAR-08). Caso de teste CT-M4-11.</td>
+<td style="text-align: left;">Criado <strong><a href="../#rnf17">RNF17 — Realizar backup automático diário com restauração verificada</a></strong> (OE4 / CAR-08). Caso de teste CT-M4-11.</td>
 </tr>
 </tbody>
 </table>
@@ -2603,7 +2632,7 @@
 <td style="text-align: left;">O RNF08 exige justificativa e auditoria em estornos de fechamento homologado, mas o RF06 trata apenas da homologação e não descreve explicitamente a operação de estorno; sugerido relacionar o RNF08 à CAR-03 e criar/especificar o RF correspondente.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Procede. A RN08 já definia o estorno como o caminho para retificar lotes homologados, mas faltava o requisito funcional formalizando a ação do gestor. Sem ele, a RN08 e o RNF08 careciam de uma operação observável associada.</td>
-<td style="text-align: left;">Criado <strong>RF21 — Estornar fechamento financeiro</strong> (OE2 / CAR-03), amarrado à regra RN08 e ao RNF08. Caso de teste CT-M2-09. Adicionada menção ao estorno na descrição da CAR-03 (Capítulo 2).</td>
+<td style="text-align: left;">Criado <strong><a href="../#rf21">RF21 — Estornar fechamento financeiro</a></strong> (OE2 / CAR-03), amarrado à regra RN08 e ao RNF08. Caso de teste CT-M2-09. Adicionada menção ao estorno na descrição da CAR-03 (Capítulo 2).</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-10</strong></td>
@@ -2643,7 +2672,7 @@
 <td style="text-align: left;">O RF06 mistura ajuste e homologação no mesmo requisito funcional, violando a atomicidade funcional.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Ajustes prévios ao fechamento e a homologação formal são fases distintas do ciclo financeiro. O RF06 foi refatorado para tratar estritamente do ato de homologação e trancamento irrevogável dos lotes conferidos, delegando ajustes ao fluxo de conciliação da prévia e do estorno (RF21).</td>
-<td style="text-align: left;">RF06 purificado no Capítulo 8, cards executivos e catálogo geral; critérios restritos ao trancamento e bloqueio contra edição.</td>
+<td style="text-align: left;"><a href="../#rf06">RF06</a> purificado no Capítulo 8, cards executivos e catálogo geral; critérios restritos ao trancamento e bloqueio contra edição.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-14</strong></td>
@@ -2659,7 +2688,7 @@
 <td style="text-align: left;">RNF07 (validação de comprovantes) e RNF08 (estorno auditado) foram classificados como RNFs, mas suas redações originais expressavam validações funcionais ou regras de negócio, e não atributos de qualidade de software.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">Validação de presença de anexo e obrigatoriedade de justificativa são regras de negócio (RN06 e RN08). RNF07 e RNF08 foram refatorados como legítimos atributos de qualidade: RNF07 passou a focar na Robustez e Segurança no processamento de anexos (sanitização, verificação de magic numbers MIME, isolamento em bucket de armazenamento); RNF08 passou a focar no Não-Repúdio e Auditabilidade das reversões financeiras (garantia criptográfica/transacional de imutabilidade e rastreamento de autoria).</td>
-<td style="text-align: left;">RNF07 e RNF08 reescritos no Módulo 2, Seção 8.4, 8.5 e Priorização, com ganhos diretos de qualidade e segurança.</td>
+<td style="text-align: left;"><a href="../#rnf07">RNF07</a> e <a href="../#rnf08">RNF08</a> reescritos no Módulo 2, Seção 8.4, 8.5 e Priorização, com ganhos diretos de qualidade e segurança.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-16</strong></td>
@@ -2675,7 +2704,7 @@
 <td style="text-align: left;">Classificar a retenção de logs por 5 anos (RNF16) como "Supportability" no modelo URPS+ está incorreto, pois não se trata de manutenibilidade ou suporte técnico da aplicação.</td>
 <td style="text-align: center;">Aceito</td>
 <td style="text-align: left;">A retenção probatória de integridade de logs com imutabilidade física e lógica é um atributo de Confiabilidade e Governança Legal. No URPS+, foi reclassificado para <code>Reliability / Legal (+)</code> (o "+" abrange conformidade legal/regulamentar). Em Sommerville, ratificado como <code>Requisito Externo — Requisito Legal / Regulatório</code>.</td>
-<td style="text-align: left;">Classificação atualizada nas tabelas do Módulo 4, Seção 8.4, Seção 8.5 e Priorização.</td>
+<td style="text-align: left;">Classificação do <a href="../#rnf16">RNF16</a> atualizada nas tabelas do Módulo 4, Seção 8.4, Seção 8.5 e Priorização.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-18</strong></td>
@@ -2835,10 +2864,10 @@
 <tr>
 <td style="text-align: center;"><strong>FB-16</strong></td>
 <td style="text-align: center;"><strong>RN vs. RNF (RN17/19/16 vs RNF15/16/10/14)</strong></td>
+<td style="text-align: left;">Sobreposição conceitual entre RN17 e RNF15, RN19 e RNF16, e entre RN16, RNF10 e RNF14.</td>
 <td style="text-align: left;">Desambiguação formal: RNs expressam políticas de domínio e fluxos de negócio; RNFs especificam propriedades técnicas. RN17 e RN19 tratam de direitos e fluxos do domínio, enquanto RNF15 e RNF16 definem atomicidade transacional e imutabilidade do armazenamento. RN16 define a política de privacidade por usuário; RNF10 protege consultas analíticas contra exposição de salários individuais e dados bancários; RNF14 especifica a verificação técnica de permissões RBAC em rotas protegidas, conforme seu critério de medição vigente.</td>
-<td style="text-align: left;"><code>CT-M4-07</code><br><code>CT-M4-08</code><br><code>CT-M3-05</code></td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;"></td>
+<td style="text-align: left;">Separa políticas de domínio de propriedades técnicas mensuráveis, permitindo critérios de verificação distintos.</td>
+<td style="text-align: center;"><code>CT-M4-07</code><br><code>CT-M4-08</code><br><code>CT-M3-05</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>FB-17</strong></td>
@@ -3582,9 +3611,10 @@
 </tbody>
 </table>
 <hr>
-<h2 id="checklist-de-validacao-e-homologacao-interna">Checklist de Validação e Homologação Interna<a class="headerlink" href="#checklist-de-validacao-e-homologacao-interna" title="Permanent link">¶</a></h2>
+<p><a id="checklist-de-validacao-e-homologacao-interna"></a></p>
+<h2 id="checklist-de-verificacao-documental-interna">Checklist de Verificação Documental Interna<a class="headerlink" href="#checklist-de-verificacao-documental-interna" title="Permanent link">¶</a></h2>
 <ul>
-<li>[x] Todos os 18 apontamentos enviados pela equipe avaliadora (Ciclos 1 e 2) foram catalogados com ID único e rastreável.</li>
+<li>[x] Todos os 19 feedbacks registrados (FB-01 a FB-19) foram catalogados com ID único e rastreável.</li>
 <li>[x] 100% dos feedbacks receberam uma das quatro deliberações formais com justificativa técnica explícita.</li>
 <li>[x] Inclusão de comparativo rastreável completo <strong>"Antes vs. Depois"</strong> demonstrando textualmente as alterações aplicadas nos dois ciclos.</li>
 <li>[x] 100% dos Requisitos Funcionais (RFs) novos e refinados seguem a sintaxe canônica <code>[Verbo no Infinitivo] + [Objeto]</code> e possuem critério de aceitação verificável em texto corrido.</li>
@@ -3672,6 +3702,20 @@
 <td style="text-align: left;">Matheus Saraiva Camargo</td>
 <td style="text-align: left;">Equipe Cascata Ágil</td>
 </tr>
+<tr>
+<td style="text-align: center;"><code>2.7</code></td>
+<td style="text-align: center;">27/11/2026</td>
+<td style="text-align: left;">Atendimento à Issue #197: aprimoramento da rastreabilidade dos feedbacks e distinção entre verificação documental e execução de testes.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2.8</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Complemento à Issue #197: correção da estrutura da linha FB-16 no quadro Antes vs. Depois, preservando a deliberação e os casos de teste associados.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
+</tr>
 </tbody>
 </table>
 
@@ -3737,6 +3781,8 @@
         <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
       
         <script src="../../assets/javascripts/mermaid-init.js"></script>
+      
+        <script src="../../assets/javascripts/mermaid-zoom.js"></script>
       
         <script src="../../assets/javascripts/requisitos-filter.js"></script>
       

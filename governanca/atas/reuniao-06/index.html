@@ -1791,6 +1791,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Telas Avaliadas e Rastreabilidade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-correspondencia-com-os-incrementos-e-divergencias-prototipo-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Correspondência com os Incrementos e Divergências Protótipo × Frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1861,6 +1878,34 @@
     
   
     Reunião 07 (16/11) — Gravação da Entrega 3 (PC3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reuniao-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 08 (22/11) — Homologação dos Incrementos 1 e 2
   
 
     
@@ -2001,6 +2046,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. Telas Avaliadas e Rastreabilidade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-correspondencia-com-os-incrementos-e-divergencias-prototipo-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Correspondência com os Incrementos e Divergências Protótipo × Frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2185,6 +2247,46 @@
 </tbody>
 </table>
 <p>Os requisitos citados estão especificados no <a href="../../../requisitos/">Capítulo 8 — Especificação de Requisitos</a>.</p>
+<p>A aprovação registrada nesta ata se refere ao protótipo de alta fidelidade no Figma. Ela não comprova a validação do frontend navegável, a execução de testes do software ou a homologação do incremento (UAT). A validação do frontend e a ciência formal da cliente sobre esta ata permanecem como ações pendentes; a UAT deve ser registrada separadamente.</p>
+<p><a id="correspondencia-com-o-incremento-1-e-divergencias-prototipo-frontend"></a></p>
+<h3 id="31-correspondencia-com-os-incrementos-e-divergencias-prototipo-frontend">3.1. Correspondência com os Incrementos e Divergências Protótipo × Frontend<a class="headerlink" href="#31-correspondencia-com-os-incrementos-e-divergencias-prototipo-frontend" title="Permanent link">¶</a></h3>
+<p>Para atender à rastreabilidade entre representação e código (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/196">Issue #196</a>), a tabela abaixo distingue o que pertence ao <strong>Incremento 1</strong> do que foi implementado nos <strong>Incrementos 2 e 3</strong>, registrando as diferenças entre o Figma (02/10) e o frontend React:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fluxo / Tela</th>
+<th style="text-align: center;">Incremento no RAD</th>
+<th style="text-align: left;">Diferenças entre Protótipo Figma e Frontend Implementado</th>
+<th style="text-align: left;">Decisão Vigente e Encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Colaboradores</strong> (<code>RF01</code>–<code>RF03</code>)</td>
+<td style="text-align: center;"><strong>Incr. 1</strong></td>
+<td style="text-align: left;">Campos e validações mantidos; na entrega do Incr. 1/PC3 operava em <code>localStorage</code> (sem <code>/api/colaboradores</code> no PostgreSQL).</td>
+<td style="text-align: left;">Decisão vigente: manter interface aprovada e concluir persistência remota no backlog técnico (<code>#208</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Perfis e Permissões</strong> (<code>RF14</code>)</td>
+<td style="text-align: center;"><strong>Incr. 1 / Incr. 2</strong></td>
+<td style="text-align: left;">No frontend, os 4 papéis canônicos foram consolidados (<code>ADMIN_SISTEMA</code>, <code>ADMIN_FINANCEIRO</code>, <code>GESTOR_OBRAS</code>, <code>TECNICO_CAMPO</code>) e a tela de <strong>Gestão de Acessos</strong> foi integrada à central <strong>Configurações e Perfil</strong> (<code>/configuracoes</code>).</td>
+<td style="text-align: left;">Aprovado na implementação RBAC (<code>PR #185</code>); validação de UX com a cliente na sessão UAT.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Visão Geral e Análise de Custos</strong> (<code>RF10</code>, <code>RF11</code>)</td>
+<td style="text-align: center;"><strong>Incr. 3</strong></td>
+<td style="text-align: left;">O dashboard inicial teve cartões estáticos no Incr. 1 e passou a consumir indicadores reais e rateio por contrato no Incr. 3 (<code>PR #220</code>).</td>
+<td style="text-align: left;">Validado tecnicamente em <code>PR #220</code>; submeter visão consolidada à aprovação da cliente no UAT.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RVT, Reembolsos, Fechamento e Auditoria</strong></td>
+<td style="text-align: center;"><strong>Incr. 2 / Incr. 3</strong></td>
+<td style="text-align: left;">Inclusão de criação via modal nas listagens (<code>Meus Apontamentos</code> e <code>Meus Reembolsos</code>), notificações financeiras (<code>PR #221</code>) e <strong>Trilha de Auditoria (<code>CAR-08</code>)</strong> (<code>PR #223</code>).</td>
+<td style="text-align: left;">Fluxos incorporados sem alteração de regra de negócio; apresentar na homologação final (UAT).</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="4-decisoes-tomadas">4. Decisões Tomadas<a class="headerlink" href="#4-decisoes-tomadas" title="Permanent link">¶</a></h2>
 <table>
@@ -2229,16 +2331,9 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Construir o frontend navegável</strong></td>
-<td style="text-align: left;">Equipe Cascata Ágil</td>
-<td style="text-align: left;">Transpor as telas aprovadas para o frontend com dados mockados, conforme a orientação da <a href="../reuniao-04/">Reunião 04</a> de que a prototipação no RAD corresponde ao frontend funcional.</td>
-<td style="text-align: center;">A definir</td>
-<td style="text-align: center;">Pendente</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Validar no frontend com a cliente</strong></td>
+<td style="text-align: left;"><strong>Validar o frontend navegável com a cliente</strong></td>
 <td style="text-align: left;">Eric Araújo</td>
-<td style="text-align: left;">Conduzir a sessão de validação no frontend navegável, condição do <a href="../../../mvp/dor-dod/#definition-of-ready-dor">DoR</a> para iniciar a lógica e a persistência.</td>
+<td style="text-align: left;">Apresentar as diferenças registradas nesta ata, documentar quais serão mantidas ou ajustadas e registrar o resultado da avaliação.</td>
 <td style="text-align: center;">A definir</td>
 <td style="text-align: center;">Pendente</td>
 </tr>
@@ -2270,6 +2365,13 @@
 <td style="text-align: left;">Registro da sessão presencial de 02/10/2026 de validação do protótipo de alta fidelidade no Figma, elaborado a partir do relato do condutor da sessão.</td>
 <td style="text-align: left;">Paulo Nery</td>
 <td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1.1</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Registro da comparação posterior entre o protótipo no Figma e o frontend local; validação com a cliente permanece pendente.</td>
+<td style="text-align: left;">Matheus Saraiva</td>
+<td style="text-align: left;">Matheus Ribeiro</td>
 </tr>
 </tbody>
 </table>
@@ -2336,6 +2438,8 @@
         <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
       
         <script src="../../../assets/javascripts/mermaid-init.js"></script>
+      
+        <script src="../../../assets/javascripts/mermaid-zoom.js"></script>
       
         <script src="../../../assets/javascripts/requisitos-filter.js"></script>
       
