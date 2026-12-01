@@ -93,6 +93,22 @@ Os papéis `GESTOR_OPERACIONAL` e `AUDITOR_EXTERNO` mencionados no PR #172 são 
 
 ---
 
+## Reconciliação do escopo e da execução no PC4
+
+A [linha de corte consolidada](priorizacao.md#linha-de-corte-do-mvp) preserva **31 RFs no MVP e 9 no pós-MVP**, com correspondência 1:1 entre os 40 requisitos funcionais e as histórias de usuário. A release [#232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232) consolidou os incrementos que incluem os itens abaixo, originalmente previstos no pós-MVP. A execução antecipada não constitui alteração formal do escopo acordado nem comprova o aceite da versão final.
+
+| RF / característica | Evidência de implementação | Limites e situação |
+| :--- | :--- | :--- |
+| [RF15](index.md#rf15) / CAR-08 | [PR #223](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223): trilha de auditoria e consulta por filtros. | Pós-MVP antecipado; a faixa de valor financeiro não está comprovada no serviço consultado. |
+| [RF16](index.md#rf16) / CAR-08 | [PR #223](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223): exportação CSV/JSON. | Pós-MVP antecipado; a especificação prevê PDF/CSV, não havendo exportação PDF no serviço consultado. |
+| [RF21](index.md#rf21) / CAR-03 | [PR #227](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227) e integração [#229](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/229): estorno auditável e preservação do histórico. | Pós-MVP antecipado; não substitui a decisão registrada na [Ata 05](../governanca/atas/reuniao-05.md#decisao-d2-rf21). Fluxo com abatimentos e validação com a cliente ainda pendentes. |
+
+Os identificadores utilizados na [Issue #213](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/213) também exigem leitura conforme o catálogo vigente: RNF01 refere-se à operação offline e RNF02 ao tempo de resposta da consulta cadastral; os rótulos históricos de carga/regressão da issue não alteram essas definições. A evidência de desempenho ou responsividade deve ser vinculada ao critério específico efetivamente medido.
+
+O [Catálogo](index.md) distingue escopo de execução; o [DoD](../mvp/dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) concentra as evidências e limites técnicos. Não houve UAT final nem formalização do Termo de Aceite no fechamento acadêmico.
+
+---
+
 ## Histórico de Versão
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
@@ -101,3 +117,4 @@ Os papéis `GESTOR_OPERACIONAL` e `AUDITOR_EXTERNO` mencionados no PR #172 são 
 | `4.2` | 02/11/2026 | Implementação da Pirâmide de Abstração Interativa nativa (com busca em tempo real, pintura de conexões RF → CAR → OE → OG, zoom automático e paleta de cores dos cards do catálogo), remoção do embed externo do Miro e organização da Matriz-Síntese em abas por Módulo/OE. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `4.3` | 10/11/2026 | Recálculo da coluna de Requisitos Não Funcionais da Matriz-Síntese (visão geral e módulos) a partir dos vínculos reconciliados dos cards de RF, incluindo os RNFs dos requisitos de integração e exportação (CAR-09 e CAR-10) e padronizando um rótulo por RNF (RNF20 passa a "Validação de payload"); vínculos de RNs e RNFs da Pirâmide Interativa sincronizados com o catálogo. | Paulo Nery | — |
 | `4.4` | 27/11/2026 | Atendimento à Issue #193: reconciliação dos identificadores históricos dos PRs #172 e #185 e da Issue #181 com o catálogo vigente, registro da consolidação dos papéis canônicos e esclarecimento dos limites das evidências de verificação. | Gustavo Bonifácio | — |
+| `4.5` | 30/11/2026 | Reconciliação do escopo de 31 RFs com as funcionalidades pós-MVP antecipadas e os limites das evidências do PC4. | Gustavo Bonifácio | — |
