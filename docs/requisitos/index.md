@@ -169,7 +169,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
           <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
-        <p><strong>Ressalva PC4:</strong> Telas e validações locais não comprovam cadastro persistido no PostgreSQL. O módulo CRUD de colaboradores não está registrado no AppModule consultado. Integração pendente na Issue #208. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
+        <p><strong>Ressalva PC4:</strong> O PR #234 implementou o CRUD de colaboradores com persistência PostgreSQL e validações cadastrais. A verificação integral dos critérios de aceitação e o UAT final permanecem pendentes. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -377,7 +377,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
           <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
-        <p><strong>Ressalva PC4:</strong> Edição demonstrada, porém persistência integrada, histórico imutável e propagação para os módulos financeiros não estão integralmente comprovados. Issue #208. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
+        <p><strong>Ressalva PC4:</strong> O PR #234 implementou atualização cadastral integrada e versionamento de dados bancários. A cobertura integral do histórico cadastral e da propagação para os módulos financeiros ainda requer comprovação específica. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -581,7 +581,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
           <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
-        <p><strong>Ressalva PC4:</strong> Movimentação funcional e bloqueio de acesso têm evidências parciais. A integração da alteração cadastral com o backend e a revogação decorrente permanecem sem comprovação ponta a ponta. Issue #208. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
+        <p><strong>Ressalva PC4:</strong> O PR #234 implementou a movimentação funcional integrada e a revogação de contas e sessões em afastamentos ou desligamentos. A validação ponta a ponta em Staging e o aceite final permanecem pendentes. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -785,7 +785,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
           <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
-        <p><strong>Ressalva PC4:</strong> API RVT e telas possuem evidências técnicas; o serviço frontend ainda admite modo local e a Issue #208 mantém a integração ponta a ponta pendente. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
+        <p><strong>Ressalva PC4:</strong> O PR #234 integrou o RVT à API remota, corrigiu o vínculo do colaborador no JWT e eliminou o fallback silencioso no ambiente remoto. Permanecem as ressalvas relativas à verificação ponta a ponta e ao UAT final. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -6192,7 +6192,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
           <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
-        <p><strong>Ressalva PC4:</strong> Deliberação demonstrada em 22/11; a integração ponta a ponta com apontamentos e colaboradores segue pendente na Issue #208. Não se declara aceite integral. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
+        <p><strong>Ressalva PC4:</strong> Deliberação demonstrada em 22/11. O PR #234 consolidou a integração de colaboradores e apontamentos com o backend. A validação ponta a ponta em Staging e o aceite integral permanecem pendentes. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -6799,7 +6799,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
           <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
-        <p><strong>Ressalva PC4:</strong> Retificação possui evidências de implementação e testes; a integração do fluxo ponta a ponta segue pendente na Issue #208. A demonstração anterior não equivale ao aceite integral. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
+        <p><strong>Ressalva PC4:</strong> Retificação possui evidências de implementação e testes, com integração complementada pelo PR #234. A demonstração anterior não equivale ao aceite integral da versão consolidada. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -11124,6 +11124,7 @@ Os **20 Requisitos Não Funcionais (RNF01 a RNF20)** especificam os atributos de
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `4.10` | 30/11/2026 | Reconciliação do corte do MVP, dos status de execução e das evidências parciais identificadas no fechamento do PC4. | Gustavo Bonifácio | — |
+| `4.11` | 30/11/2026 | Atualização das evidências de RF01, RF02, RF03, RF04, RF32 e RF35 após o PR #234. | Gustavo Bonifácio | — |
 | `4.9` | 30/11/2026 | Complemento à Issue #197: alinhamento dos estados de verificação de RNF07, RNF13, RNF14 e RNF20 e das evidências técnicas e de homologação de RF03 e RF04 ao DoD e à Ata 08. | Gustavo Bonifácio | — |
 | `4.8` | 29/11/2026 | Esclarecimento da implementação parcial e das pendências de RF14 e RF24, com links para as evidências disponíveis. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |
 | `4.7` | 24/11/2026 | Revisão das evidências dos RNF02 e RNF03, do status do RNF04 e da aplicação do Pacote Transversal por incremento e operação. | Matheus Saraiva Camargo | Matheus Ribeiro Szervinsk |

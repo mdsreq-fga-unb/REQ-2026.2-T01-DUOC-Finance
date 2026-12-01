@@ -73,14 +73,14 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
     <div class="incr-req-block is-partial">
       <div class="incr-req-head">
         <span class="incr-req-title"><a href="../../requisitos/#rf01">RF01</a>, <a href="../../requisitos/#rf02">RF02</a>, <a href="../../requisitos/#rf03">RF03</a> — Cadastro, Edição e Desativação de Colaboradores (CAR-01)</span>
-        <span class="gate-badge is-partial">Parcial · Integração pendente</span>
+        <span class="gate-badge is-partial">Parcial · Integração implementada</span>
       </div>
       <div class="incr-req-meta">
         <span><strong>Quando foi:</strong> 16/11/2026 (UAT 22/11)</span>
         <span><strong>PRs:</strong> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167">#167</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168">#168</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172">#172</a></span>
       </div>
       <div class="incr-req-desc">
-        <strong>O que foi feito:</strong> Ambiente Docker e telas de cadastro, edição e movimentação de colaboradores, validação de CPF/e-mail e testes de bloqueio de acesso. Demonstração em 22/11/2026 sem pedidos de alteração. O CRUD de colaboradores permanece com persistência local no frontend na versão consultada; a integração com PostgreSQL depende da <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/208">Issue #208</a>.
+        <strong>O que foi feito:</strong> Ambiente Docker e telas de cadastro, edição e movimentação de colaboradores, validação de CPF/e-mail e testes de bloqueio de acesso. Demonstração em 22/11/2026 sem pedidos de alteração. Na demonstração inicial, o CRUD operava com persistência local. Posteriormente, o <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> integrou o módulo ao PostgreSQL, incluindo validações cadastrais, versionamento bancário e revogação de acesso. A verificação integral em Staging e o aceite final permanecem pendentes.
       </div>
       <div class="req-evidence-media-grid">
         <div class="req-evidence-media-card">
@@ -113,7 +113,7 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
     <div class="incr-req-block is-partial">
       <div class="incr-req-head">
         <span class="incr-req-title"><a href="../../requisitos/#rf04">RF04</a>, <a href="../../requisitos/#rf19">RF19</a>, <a href="../../requisitos/#rf22">RF22</a> — Apontamento de Campo RVT, Anexos e Consulta (CAR-02)</span>
-        <span class="gate-badge is-partial">Parcial · Integração pendente</span>
+        <span class="gate-badge is-partial">Parcial · Integração implementada</span>
       </div>
       <div class="incr-req-meta">
         <span><strong>Quando foi:</strong> 16/11/2026 (UAT 22/11)</span>
@@ -352,7 +352,7 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
     <div class="incr-req-block is-partial">
       <div class="incr-req-head">
         <span class="incr-req-title"><a href="../../requisitos/#rf32">RF32</a> — Deliberação de Apontamentos RVT (CAR-02)</span>
-        <span class="gate-badge is-partial">Parcial · Integração pendente</span>
+        <span class="gate-badge is-partial">Parcial · Integração implementada</span>
       </div>
       <div class="incr-req-meta">
         <span><strong>Quando foi:</strong> 20/11/2026 (<code>fe20ddb</code>) · 22/11/2026 (UAT Ata 08)</span>
@@ -601,7 +601,7 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
           <li><code>GET /api/reembolsos</code>: <code>min = 182,3 ms</code> · <code>p50 = 187,7 ms</code> · <code>p95 = 197,4 ms</code> · <code>max = 197,5 ms</code> (<code>HTTP 200</code>)</li>
           <li><code>GET /api/diarias/cargos</code>: <code>min = 133,6 ms</code> · <code>p50 = 139,2 ms</code> · <code>p95 = 143,0 ms</code> · <code>max = 145,2 ms</code> (<code>HTTP 200</code>)</li>
           <li><code>GET /api/auditoria</code>: <code>min = 136,3 ms</code> · <code>p50 = 142,4 ms</code> · <code>p95 = 150,0 ms</code> · <code>max = 151,6 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/fechamentos/quinzena?ano=2026&amp;mes=11&amp;quinzena=2</code>: <code>min = 284,3 ms</code> · <code>p50 = 293,4 ms</code> · <code>p95 = 430,6 ms</code> · <code>max = 468,0 ms</code> (<code>HTTP 200</code>, abaixo do teto de <code>5,0 s</code> do <code>RNF05</code>)</li>
+          <li><code>GET /api/fechamentos/quinzena?ano=2026&amp;mes=11&amp;quinzena=2</code>: <code>min = 284,3 ms</code> · <code>p50 = 293,4 ms</code> · <code>p95 = 430,6 ms</code> · <code>max = 468,0 ms</code> (<code>HTTP 200</code>, abaixo de <code>5,0 s</code> na rota medida, sem comprovação integral do <code>RNF05</code>)</li>
         </ul>
       </div>
             <div class="req-evidence-media-grid">
@@ -638,12 +638,12 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
           <span class="req-evidence-media-caption">Lint e Build finais aprovados (Backend + Frontend)</span>
         </div>
         <div class="req-evidence-media-card">
-          <img src="../../assets/images/benchmark-script.png" alt="Script de benchmark de latência (RNF01/RNF05)" loading="lazy">
+          <img src="../../assets/images/benchmark-script.png" alt="Script de benchmark de latência das rotas HTTP" loading="lazy">
           <span class="req-evidence-media-caption">Script de benchmark de latência (<code>scripts/benchmark_rotas.py</code>)</span>
         </div>
         <div class="req-evidence-media-card">
           <img src="../../assets/images/terminal-teste-benchmark.png" alt="Resultado do benchmark de latência das rotas críticas" loading="lazy">
-          <span class="req-evidence-media-caption">Benchmark de latência em execução (<code>HTTP 200</code> · <code>RNF01</code>/<code>RNF05</code>)</span>
+          <span class="req-evidence-media-caption">Benchmark de latência em execução (<code>HTTP 200</code> · evidência complementar de desempenho)</span>
         </div>
       </div>
     </div>
@@ -726,13 +726,13 @@ A [release de contenção #232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01
 
 | Eixo | Resultado e alcance da evidência | Pendência / referência |
 | :--- | :--- | :--- |
-| Colaboradores e RVT | Telas, testes locais e APIs de RVT documentados; a presença de entidades Prisma não comprova o CRUD integrado de colaboradores. | [#208](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/208): integração ponta a ponta, vínculo no JWT e eliminação do fallback local em produção/staging. |
+| Colaboradores e RVT | [PR #234](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234): CRUD integrado ao PostgreSQL, vínculo no JWT e remoção do fallback silencioso no ambiente remoto. 476 testes backend e 85 frontend aprovados conforme o PR. | Validação ponta a ponta em Staging, critérios específicos ainda sem comprovação integral e aceite final pendentes. |
 | RF17 | Fluxos de geração e validação do token de recuperação e redefinição de senha incorporados na release #232. | O [serviço consultado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/develop/backend/src/auth/auth.service.ts) disponibiliza token/link de demonstração fora de produção, mas não contém disparo efetivo de e-mail corporativo. Comprovar entrega do e-mail e fluxo completo em ambiente publicado. |
 | Fechamento e adiantamentos | Prévia, cálculos, liberação, vínculos e abatimentos demonstrados com dados sintéticos no [PR #229](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/229). | Homologação e estorno com abatimentos ponta a ponta, comprovante fiscal real, Storage no ambiente de teste e ratificação da regra de abatimento ainda não comprovados pelo PR. |
 | Auditoria | Consulta e exportação CSV/JSON no [PR #223](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223). | RF15: comprovação do filtro por faixa de valor; RF16: PDF não implementado no [serviço consultado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/blob/develop/backend/src/auditoria/auditoria.service.ts). Retenção e backup dependem de evidência específica. |
-| Escopo planejado e execução | RF15, RF16 e RF21 tiveram implementação antecipada em relação ao corte de 31 RFs. | O desenvolvimento antecipado não altera automaticamente a linha de corte nem implica aprovação da cliente. RF25, RF26, RF34, RF39 e RF40 continuam sem comprovação de conclusão. |
+| Escopo planejado e execução | RF15, RF16 e RF21 tiveram implementação antecipada em relação ao corte de 31 RFs. | O desenvolvimento antecipado não altera automaticamente a linha de corte nem implica aprovação da cliente. RF25 e RF26 receberam evidências relacionadas ao cadastro e versionamento bancário no PR #234, sem comprovação integral de seus critérios. RF34, RF39 e RF40 permanecem sem comprovação de conclusão. |
 | Infraestrutura | [PR #224](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224): adaptação à Vercel, Supabase Storage e evidências de healthcheck/login publicado. | Validar upload e fluxos integrados em Staging, além dos RNFs operacionais aplicáveis; não inferir SLA, backup restaurável ou conformidade integral apenas do deploy. |
-| Testes complementares | Suítes e builds reportados na release #232. | [#213](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/213): desempenho, regressão ponta a ponta e UAT ainda sem comprovação integral. Os identificadores históricos de RNFs devem ser reconciliados com o catálogo vigente. |
+| Testes complementares | [PR #233](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233): benchmark de sete endpoints com 20 requisições por rota e roteiro de UAT. | O benchmark é evidência complementar. RNF01 refere-se à operação offline; RNF05 exige medição do cálculo de fechamento sob carga nominal. UAT final ainda não realizado. |
 
 !!! warning "UAT final e Termo de Aceite pendentes"
     A sessão conjunta dos Incrementos 1 e 2 de 22/11/2026 ([Ata 08](../governanca/atas/reuniao-08.md)) teve alcance parcial. A sessão final do MVP não pôde ser realizada até a consolidação do PC4 por indisponibilidade de agenda da cliente. Os resultados técnicos não substituem a homologação sociotécnica nem o aceite formal. A situação está registrada na [Entrega 4](../entregas/entrega-4.md).
@@ -744,6 +744,7 @@ A [release de contenção #232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `1.5` | 30/11/2026 | Registro da release #232, dos limites de evidência por requisito e da homologação final pendente; preservação do histórico de testes. | Gustavo Bonifácio | — |
+| `1.6` | 30/11/2026 | Reconciliação das evidências de integração e benchmark dos PRs #233 e #234. | Gustavo Bonifácio | — |
 | `1.4` | 30/11/2026 | Reestruturação completa no padrão de cards por Incremento (idêntico ao Planejamento de Semana do Cronograma), integrando cada requisito com sua data, PR, descrição e fotos comprobatórias diretamente dentro do respectivo card. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.2` | 30/11/2026 | Reorganização do DoD por Incremento (Incremento 2 e Incremento 3), consolidando as evidências visuais dos PRs `#185`, `#189`, `#220`, `#221`, `#223`, `#227` e `#229`. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 29/11/2026 | Separação do estado parcial de RF14 e RF24 das verificações ainda pendentes para conclusão do DoD. | Matheus Saraiva | Matheus Ribeiro |

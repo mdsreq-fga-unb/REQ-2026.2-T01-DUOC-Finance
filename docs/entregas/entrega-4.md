@@ -113,7 +113,9 @@ A aprovação dos testes constitui evidência de conformidade com os cenários e
 
 A [release de contenção #232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232), integrada à `main` em 30/11/2026, registra 43 suítes de backend (467/467 testes), 9 suítes de frontend (82/82 testes), lint, build e compilação estrita do MkDocs aprovados. O [registro de fechamento do DoD](../mvp/dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) apresenta os resultados, as limitações e os critérios ainda sem comprovação integral.
 
-A adaptação do ambiente à Vercel e ao Supabase foi documentada no [PR #224](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224), com evidências de healthcheck e login publicado. O ambiente publicado não substitui a comprovação de upload, persistência ponta a ponta, RNFs operacionais ou aceite. A integração de colaboradores/RVT ([#208](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/208)) e os testes complementares/UAT ([#213](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/213)) permanecem registrados como pendências da release.
+A adaptação do ambiente à Vercel e ao Supabase foi documentada no [PR #224](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224), com evidências de healthcheck e login publicado. O ambiente publicado não substitui a comprovação de upload, persistência ponta a ponta, RNFs operacionais ou aceite. Posteriormente, o [PR #234](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234) integrou o cadastro de colaboradores e o RVT ao PostgreSQL, corrigiu o vínculo do colaborador no JWT e eliminou o fallback silencioso para persistência local no ambiente remoto. O PR registra 476 testes de backend e 85 de frontend aprovados, sem substituir a validação ponta a ponta em Staging.
+
+O [PR #233](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233) documentou o benchmark de latência de sete endpoints, com 20 requisições por rota, além do [roteiro preparatório de UAT](../governanca/atas/reuniao-09.md). Essas medições constituem evidência complementar de desempenho, sem comprovar integralmente os RNFs aplicáveis.
 
 A linha de corte de 31 RFs no MVP foi preservada. RF15, RF16 e RF21 tiveram implementação antecipada, com as respectivas limitações de verificação, sem reclassificação automática do escopo. A [reconciliação de rastreabilidade](../requisitos/rastreabilidade.md#reconciliacao-do-escopo-e-da-execucao-no-pc4) detalha essa distinção.
 
@@ -126,7 +128,7 @@ A participação da empresa parceira ocorreu em diferentes momentos do ciclo de 
 | 24/09/2026 | Validação da priorização e do escopo preliminar | Alinhamento das prioridades de negócio e decisões relativas ao escopo inicial do MVP, com ressalvas registradas. | [Ata 05](../governanca/atas/reuniao-05.md) |
 | 02/10/2026 | Validação do protótipo | Avaliação e aceite do protótipo navegável desenvolvido no Figma. | [Ata 06](../governanca/atas/reuniao-06.md) |
 | 22/11/2026 | Homologação dos Incrementos 1 e 2 | Demonstração das funcionalidades disponíveis naquele momento, sem novos pedidos de alteração durante a sessão, respeitadas as limitações registradas. | [Ata 08](../governanca/atas/reuniao-08.md) |
-| — | Homologação final do MVP | Pendente devido à indisponibilidade de agenda da representante da empresa parceira. | Pendente |
+| — | Homologação final do MVP | Pendente devido à indisponibilidade de agenda da representante da empresa parceira. | [Roteiro — Reunião 09](../governanca/atas/reuniao-09.md) |
 
 As validações anteriores constituem evidências relevantes da participação da cliente e do alinhamento progressivo da solução às necessidades identificadas. Entretanto, seus resultados estão limitados aos artefatos e funcionalidades efetivamente avaliados em cada sessão.
 
@@ -197,3 +199,4 @@ O encerramento acadêmico do projeto consolida os resultados técnicos e metodol
 | `1.0` | 30/11/2026 | Consolidação da Entrega 4, registro dos artefatos finais, atividades de V&V, ressalva sobre a homologação final e autoavaliação crítica do projeto. | Gustavo Bonifácio | — |
 | `1.1` | 30/11/2026 | Atualização das evidências da release #232, dos limites técnicos, do escopo e da retrospectiva final. | Gustavo Bonifácio | — |
 | `1.2` | 30/11/2026 | Remoção da seção de vídeo e reorganização das seções do PC4. | Gustavo Bonifácio | — |
+| `1.3` | 30/11/2026 | Incorporação das evidências dos PRs #233 e #234 e do roteiro de UAT final. | Gustavo Bonifácio | — |

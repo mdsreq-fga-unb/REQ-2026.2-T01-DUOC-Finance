@@ -889,7 +889,7 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
         <div class="ciclo-col-box is-pending">
           <div class="ciclo-col-title">Pendentes &amp; Pós-MVP</div>
           <ul>
-            <li>Homologação final e Termo de Aceite pendentes por indisponibilidade de agenda da cliente. Sem nova data confirmada;<br>Integração de colaboradores e RVT (Issue #208), testes complementares (Issue #213) e critérios ainda sem comprovação, conforme <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a>;</li>
+            <li>Homologação final e Termo de Aceite pendentes por indisponibilidade de agenda da cliente. Sem nova data confirmada;<br>Integração de colaboradores e RVT implementada no PR #234 e benchmark executado no PR #233; permanecem a verificação ponta a ponta em Staging, os critérios ainda sem comprovação integral e o UAT final, conforme <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a>;</li>
             <li>Conectores evolutivos CAR-09 (Shifton) e CAR-10 (contábil) seguem para a Fase 2 (Pós-MVP).</li>
           </ul>
         </div>
@@ -1020,3 +1020,4 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
 | :---: | :---: | :--- | :--- | :--- |
 | `1.0` | 30/11/2026 | Separação do detalhamento semanal e dos cards de Ciclos RAD em página própria, desacoplada do calendário mensal do Cronograma. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 30/11/2026 | Atualização do Ciclo 4 com a release de contenção, limites de deploy e homologação final pendente. | Gustavo Bonifácio | — |
+| `1.2` | 30/11/2026 | Reconciliação das pendências efetivas do Cutover após os PRs #233 e #234. | Gustavo Bonifácio | — |

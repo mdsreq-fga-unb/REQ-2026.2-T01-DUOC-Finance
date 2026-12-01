@@ -105,6 +105,10 @@ A [linha de corte consolidada](priorizacao.md#linha-de-corte-do-mvp) preserva **
 
 Os identificadores utilizados na [Issue #213](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/213) também exigem leitura conforme o catálogo vigente: RNF01 refere-se à operação offline e RNF02 ao tempo de resposta da consulta cadastral; os rótulos históricos de carga/regressão da issue não alteram essas definições. A evidência de desempenho ou responsividade deve ser vinculada ao critério específico efetivamente medido.
 
+O [PR #233](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233) acrescentou medições de latência de sete endpoints. Essas medições não comprovam o modo offline do RNF01 nem, isoladamente, a execução do cálculo financeiro sob a carga nominal definida pelo RNF05.
+
+O [PR #234](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234) acrescentou evidências de integração dos requisitos RF01, RF02, RF03, RF04, RF32 e RF35 (CAR-01 e CAR-02). A incorporação técnica não implica homologação integral nem altera a linha de corte planejada do MVP.
+
 O [Catálogo](index.md) distingue escopo de execução; o [DoD](../mvp/dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) concentra as evidências e limites técnicos. Não houve UAT final nem formalização do Termo de Aceite no fechamento acadêmico.
 
 ---
@@ -118,3 +122,4 @@ O [Catálogo](index.md) distingue escopo de execução; o [DoD](../mvp/dod.md#co
 | `4.3` | 10/11/2026 | Recálculo da coluna de Requisitos Não Funcionais da Matriz-Síntese (visão geral e módulos) a partir dos vínculos reconciliados dos cards de RF, incluindo os RNFs dos requisitos de integração e exportação (CAR-09 e CAR-10) e padronizando um rótulo por RNF (RNF20 passa a "Validação de payload"); vínculos de RNs e RNFs da Pirâmide Interativa sincronizados com o catálogo. | Paulo Nery | — |
 | `4.4` | 27/11/2026 | Atendimento à Issue #193: reconciliação dos identificadores históricos dos PRs #172 e #185 e da Issue #181 com o catálogo vigente, registro da consolidação dos papéis canônicos e esclarecimento dos limites das evidências de verificação. | Gustavo Bonifácio | — |
 | `4.5` | 30/11/2026 | Reconciliação do escopo de 31 RFs com as funcionalidades pós-MVP antecipadas e os limites das evidências do PC4. | Gustavo Bonifácio | — |
+| `4.6` | 30/11/2026 | Reconciliação das evidências adicionais e dos critérios canônicos de desempenho. | Gustavo Bonifácio | — |

@@ -291,7 +291,7 @@ O **DoR** é o acordo de prontidão para iniciar a construção da lógica de ne
         </div>
         <div class="req-evidence-media-card">
           <img src="../../assets/images/terminal-teste-benchmark.png" alt="Benchmark de latência e regressão" loading="lazy">
-          <span class="req-evidence-media-caption">Benchmark de latência e regressão (RNF01/RNF05)</span>
+          <span class="req-evidence-media-caption">Benchmark de latência e regressão — evidência complementar de verificação</span>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@ O **DoR** é o acordo de prontidão para iniciar a construção da lógica de ne
 
 ## Fechamento do DoR e exceções do PC4
 
-A integração posterior de funcionalidades não comprova retroativamente a prontidão que deveria ter sido registrada antes do desenvolvimento. Permanecem os registros de exceção temporal dos incrementos anteriores. Para RF34, RF39 e RF40, o estado documentado neste DoR é de refinamento pendente, sem evidência suficiente para afirmar prontidão integral ou conclusão técnica. RF25 e RF26 também permanecem sem comprovação de conclusão no catálogo.
+A integração posterior de funcionalidades não comprova retroativamente a prontidão que deveria ter sido registrada antes do desenvolvimento. Permanecem os registros de exceção temporal dos incrementos anteriores. Para RF34, RF39 e RF40, o estado documentado neste DoR é de refinamento pendente, sem evidência suficiente para afirmar prontidão integral ou conclusão técnica. RF25 e RF26 receberam evidências relacionadas à integração cadastral no PR #234, ainda sem comprovação integral dos respectivos critérios.
 
 A reunião final não ocorreu até a consolidação da entrega acadêmica. Não se registra aceite retroativo nem alteração do escopo de 31 RFs por esse motivo. Consultar a [consolidação do DoD no PC4](dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) para os resultados técnicos e as pendências de saída.
 
@@ -333,6 +333,7 @@ A reunião final não ocorreu até a consolidação da entrega acadêmica. Não 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `1.5` | 30/11/2026 | Registro de fechamento do DoR, preservação das exceções temporais e distinção entre prontidão e aceite final. | Gustavo Bonifácio | — |
+| `1.6` | 30/11/2026 | Atualização das referências às evidências posteriores, sem atribuição retroativa de prontidão. | Gustavo Bonifácio | — |
 | `1.4` | 30/11/2026 | Reestruturação completa no padrão de cards por Incremento (idêntico ao Planejamento de Semana do Cronograma), integrando critérios, datas, PRs, evidências visuais e retorno direto ao Cronograma e DoD. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.2` | 29/11/2026 | Reconciliação individual de prontidão dos RFs dos Incrementos 2 e 3, registrando ausência de DoR prévio, exceção retrospectiva e não retroatividade da Issue #182. | Giovana Ferreira Santos | — |
 | `1.1` | 27/11/2026 | Registro da exceção coletiva ao DoR do Incremento 1, seus itens, riscos e prazo. | Giovana Ferreira Santos | — |
