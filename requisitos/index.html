@@ -1854,6 +1854,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../governanca/atas/reuniao-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 09 (Roteiro UAT) — Homologação Incr. 3 e Cutover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2011,6 +2039,7 @@
 <h1 id="catalogo-geral-de-requisitos-de-software">Catálogo Geral de Requisitos de Software<a class="headerlink" href="#catalogo-geral-de-requisitos-de-software" title="Permanent link">¶</a></h1>
 <p>Este capítulo consolida o <strong>Catálogo Geral de Requisitos de Software</strong> do sistema <strong><em>DUOC Finance</em></strong>, unificando a especificação detalhada dos <strong>Requisitos Funcionais (RF01 a RF40)</strong>, das <strong>Regras de Negócio (RN01 a RN31)</strong> e dos <strong>Requisitos Não Funcionais (RNF01 a RNF20)</strong> em torno dos quatro <strong>Objetivos Específicos (OE)</strong> e suas respectivas <strong>Características (CAR)</strong>, definidas na <a href="../visao-produto/solucao-proposta/#oe1-padronizar-e-unificar-os-dados">Solução Proposta</a>.</p>
 <p>Todos os elementos estão interligados por <strong>vínculos bidirecionais navegáveis</strong>: ao consultar um Requisito Funcional, é possível transicionar diretamente para suas Regras de Negócio e Requisitos Não Funcionais condicionantes e, a partir de qualquer regra ou métrica, retornar imediatamente aos requisitos que a executam.</p>
+<p><strong>Escopo e execução no PC4.</strong> A linha de corte planejada permanece em 31 RFs no MVP e 9 no pós-MVP. RF15, RF16 e RF21 foram antecipados tecnicamente, sem alteração formal do corte ou aceite da cliente. Os filtros de execução não equivalem à aprovação integral dos critérios de aceitação: o status parcial indica implementação ou evidência insuficiente para afirmar conclusão. Os resultados da release #232 são históricos e devem ser lidos em conjunto com a <a href="rastreabilidade/#reconciliacao-do-escopo-e-da-execucao-no-pc4">reconciliação do escopo</a> e o <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a>.</p>
 <p><strong>Organização do backlog.</strong> Este catálogo é o backlog do produto. Cada requisito funcional corresponde a uma história de usuário (US01 a US40, relação 1:1 com RF01 a RF40), agrupada por Objetivo Específico (OE) e Característica (CAR), com prioridade (quadrante da Matriz 4 × 4), destinação (MVP ou Pós-MVP) e status de execução por incremento. A equipe não mantém um User Story Map separado: a leitura por jornada, com atividades, perfis e histórias por incremento, está em <a href="priorizacao/#organizacao-do-backlog-por-jornada">Organização do Backlog</a>, e a ordem de execução considerando as dependências entre requisitos está em <a href="priorizacao/#ordem-de-execucao">Ordem de Execução</a>.</p>
 <p><a id="catalogo-funcionais"></a><a id="especificacao-modular-dos-requisitos"></a><a id="catalogo-geral-consolidado"></a><a id="atores-do-sistema-e-matriz-canonica-de-papeis-rbac"></a>
 Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicamente entre os <strong>91 Itens Estruturantes</strong> do catálogo (<strong>40 Requisitos Funcionais</strong>, <strong>31 Regras de Negócio</strong> e <strong>20 Requisitos Não Funcionais</strong>). Cada card consolida a especificação oficial, critérios de aceitação DoR/DoD e rastreabilidade direta com os <strong>elementos estruturantes do projeto</strong> como <a href="../visao-produto/solucao-proposta/#oe1-padronizar-e-unificar-os-dados" class="req-tag req-tag-oe"># OEs ↗</a>, <a href="../visao-produto/solucao-proposta/#23-caracteristicas-do-produto-car" class="req-tag req-tag-car"># CARs ↗</a>, <a href="priorizacao/#matriz-4-x-4-valor-de-negocio-x-esforco-tecnico" class="req-tag req-tag-matrix"># Matriz 4 × 4 ↗</a>, <a href="governanca-conformidade/" class="req-tag req-tag-law"># Governança &amp; CLT/LGPD ↗</a>, <a href="#catalogo-regras-de-negocio" class="req-tag req-tag-rn"># RNs ↗</a> e <a href="#catalogo-nao-funcionais" class="req-tag req-tag-rnf"># RNFs ↗</a>.</p>
@@ -2052,16 +2081,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       </div>
       <div class="req-filter-tab-pane" data-filter-pane="mvp">
         <button class="req-filter-pill active" data-filter-type="mvp" data-filter="all">Todo o Escopo (40 RFs, 31 RNs, 20 RNFs)</button>
-        <button class="req-filter-pill" data-filter-type="mvp" data-filter="mvp">Escopo MVP (34 RFs, 31 RNs, 18 RNFs)</button>
-        <button class="req-filter-pill" data-filter-type="mvp" data-filter="pos-mvp">Pós-MVP / Rel. 2 (6 RFs, 2 RNFs)</button>
+        <button class="req-filter-pill" data-filter-type="mvp" data-filter="mvp">Escopo MVP (31 RFs, 31 RNs, 18 RNFs)</button>
+        <button class="req-filter-pill" data-filter-type="mvp" data-filter="pos-mvp">Pós-MVP / Rel. 2 (9 RFs, 2 RNFs)</button>
       </div>
       <div class="req-filter-tab-pane" data-filter-pane="exec">
         <button class="req-filter-pill active" data-filter-type="exec" data-filter="all">Todos os Status (40 RFs, 31 RNs, 20 RNFs)</button>
-        <button class="req-filter-pill" data-filter-type="exec" data-filter="concluido">Concluído (29 RFs)</button>
+        <button class="req-filter-pill" data-filter-type="exec" data-filter="concluido">Concluído (19 RFs)</button>
         <button class="req-filter-pill" data-filter-type="exec" data-filter="dev">Em Dev (0 RFs)</button>
-        <button class="req-filter-pill" data-filter-type="exec" data-filter="pronto">Pronto para Dev (3 RFs)</button>
-        <button class="req-filter-pill" data-filter-type="exec" data-filter="aguardando">Aguardando / Parcial (2 RFs)</button>
-        <button class="req-filter-pill" data-filter-type="exec" data-filter="pos-mvp">Pós-MVP (6 RFs)</button>
+        <button class="req-filter-pill" data-filter-type="exec" data-filter="pronto">Pronto para Dev (0 RFs)</button>
+        <button class="req-filter-pill" data-filter-type="exec" data-filter="aguardando">Aguardando / Parcial (15 RFs)</button>
+        <button class="req-filter-pill" data-filter-type="exec" data-filter="pos-mvp">Pós-MVP sem execução registrada (6 RFs)</button>
       </div>
       <div class="req-filter-tab-pane" data-filter-pane="prioridade">
         <button class="req-filter-pill active" data-filter-type="quad" data-filter="all">Todas as Prioridades (40 RFs, 31 RNs, 20 RNFs)</button>
@@ -2089,11 +2118,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   <p class="req-no-results-hint">Tente limpar os filtros ou buscar por outro termo ou código (ex: RF01, RN15, RNF03).</p>
 </div>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf01" data-type="rf" data-rf="RF01" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-role="ADMIN_FINANCEIRO" data-text="rf01 cadastrar colaborador oe1 car-01 admin_financeiro mvp q1 ct-m1-01 us01 como **administrador financeiro**, quero cadastrar um novo colaborador com seus dados pessoais, bancários e trabalhistas, para que exista uma base única e validada por cpf que sustente os apontamentos e os pagamentos de diárias. rn01 rn03 rn22 rn23 rnf02 rnf03 rnf18 rnf19 rnf20 concluido concluído · incr. 1 issue #154 pr #167" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe1" id="rf01" data-type="rf" data-rf="RF01" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-role="ADMIN_FINANCEIRO" data-text="rf01 cadastrar colaborador oe1 car-01 admin_financeiro mvp q1 ct-m1-01 us01 como **administrador financeiro**, quero cadastrar um novo colaborador com seus dados pessoais, bancários e trabalhistas, para que exista uma base única e validada por cpf que sustente os apontamentos e os pagamentos de diárias. rn01 rn03 rn22 rn23 rnf02 rnf03 rnf18 rnf19 rnf20 aguardando parcial issue #154 pr #167" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/154" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #154 no GitHub">Issue #154 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #167 no GitHub">PR #167 ↗</a>
     </div>
     <div class="req-title-row">
@@ -2130,10 +2159,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -2151,7 +2180,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -2168,15 +2197,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> O PR #234 implementou o CRUD de colaboradores com persistência PostgreSQL e validações cadastrais. A verificação integral dos critérios de aceitação e o UAT final permanecem pendentes. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; DoR/DoD Comprovados</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Telas de cadastro validadas + tsc -b 0 erros + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e no <a href="../mvp/dod/#incremento-1">Checklist DoR/DoD do Incremento 1</a>.</p>
             </div>
           </div>
@@ -2296,11 +2326,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf02" data-type="rf" data-rf="RF02" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-role="ADMIN_FINANCEIRO" data-text="rf02 atualizar cadastro de colaborador oe1 car-01 admin_financeiro mvp q1 ct-m1-02 us02 como **administrador financeiro**, quero atualizar os dados cadastrais e bancários de um colaborador ativo, para que todos os módulos passem a usar imediatamente as informações corretas, sem perder a versão anterior da ficha. rn01 rn23 rnf02 rnf03 rnf19 concluido concluído · incr. 1 issue #154 pr #167" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe1" id="rf02" data-type="rf" data-rf="RF02" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-role="ADMIN_FINANCEIRO" data-text="rf02 atualizar cadastro de colaborador oe1 car-01 admin_financeiro mvp q1 ct-m1-02 us02 como **administrador financeiro**, quero atualizar os dados cadastrais e bancários de um colaborador ativo, para que todos os módulos passem a usar imediatamente as informações corretas, sem perder a versão anterior da ficha. rn01 rn23 rnf02 rnf03 rnf19 aguardando parcial issue #154 pr #167" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/154" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #154 no GitHub">Issue #154 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #167 no GitHub">PR #167 ↗</a>
     </div>
     <div class="req-title-row">
@@ -2337,10 +2367,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -2358,7 +2388,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -2375,15 +2405,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> O PR #234 implementou atualização cadastral integrada e versionamento de dados bancários. A cobertura integral do histórico cadastral e da propagação para os módulos financeiros ainda requer comprovação específica. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; DoR/DoD Comprovados</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>No Incremento 1, a edição cadastral foi implementada, com build TypeScript sem erros e 18/18 testes frontend aprovados. Os registros desta entrega não comprovam a preservação da versão anterior da ficha nem a propagação em menos de 500 ms para fechamento e apropriação de custos. A validação da integração com esses módulos depende dos incrementos futuros. Evidências: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e <a href="../mvp/dod/#incremento-1">Checklist DoR/DoD do Incremento 1</a>.</p>
             </div>
           </div>
@@ -2499,11 +2530,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf03" data-type="rf" data-rf="RF03" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-role="ADMIN_FINANCEIRO" data-text="rf03 registrar movimentação funcional oe1 car-01 admin_financeiro mvp q1 ct-m1-03 us03 como **administrador financeiro**, quero registrar afastamentos, férias e desligamentos de um colaborador, para que sua situação funcional fique atualizada e o acesso de campo seja revogado, evitando pagamentos indevidos. rn04 rnf02 rnf03 rnf19 concluido concluído · incr. 1 issue #154 pr #167" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe1" id="rf03" data-type="rf" data-rf="RF03" data-oe="oe1" data-car="car-01" data-mvp="mvp" data-quad="q1" data-role="ADMIN_FINANCEIRO" data-text="rf03 registrar movimentação funcional oe1 car-01 admin_financeiro mvp q1 ct-m1-03 us03 como **administrador financeiro**, quero registrar afastamentos, férias e desligamentos de um colaborador, para que sua situação funcional fique atualizada e o acesso de campo seja revogado, evitando pagamentos indevidos. rn04 rnf02 rnf03 rnf19 aguardando parcial issue #154 pr #167" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/154" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #154 no GitHub">Issue #154 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #167 no GitHub">PR #167 ↗</a>
     </div>
     <div class="req-title-row">
@@ -2540,7 +2571,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
           <div class="req-check-box" title="Verificação integral pendente">
@@ -2578,15 +2609,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> O PR #234 implementou a movimentação funcional integrada e a revogação de contas e sessões em afastamentos ou desligamentos. A validação ponta a ponta em Staging e o aceite final permanecem pendentes. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; DoR/DoD Comprovados</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Movimentação funcional (ModalAfastamento) + 18/18 testes frontend. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener">PR #167 (Issue #154) ↗</a> e no <a href="../mvp/dod/#incremento-1">Checklist DoR/DoD do Incremento 1</a>.</p>
             </div>
           </div>
@@ -2702,11 +2734,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf04" data-type="rf" data-rf="RF04" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q2" data-role="TECNICO_CAMPO" data-text="rf04 submeter apontamento de campo oe1 car-02 tecnico_campo mvp q2 ct-m1-04 us04 como **técnico de campo**, quero enviar pelo dispositivo móvel as horas trabalhadas e o escopo executado ao final da jornada, para que meu apontamento chegue à supervisão sem depender de planilhas ou mensagens de whatsapp. rn02 rnf01 rnf04 rnf07 rnf18 rnf19 rnf20 concluido concluído · incr. 1 issue #59 pr #170" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe1" id="rf04" data-type="rf" data-rf="RF04" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q2" data-role="TECNICO_CAMPO" data-text="rf04 submeter apontamento de campo oe1 car-02 tecnico_campo mvp q2 ct-m1-04 us04 como **técnico de campo**, quero enviar pelo dispositivo móvel as horas trabalhadas e o escopo executado ao final da jornada, para que meu apontamento chegue à supervisão sem depender de planilhas ou mensagens de whatsapp. rn02 rnf01 rnf04 rnf07 rnf18 rnf19 rnf20 aguardando parcial issue #59 pr #170" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q2"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Planejado</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/59" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #59 no GitHub">Issue #59 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #170 no GitHub">PR #170 ↗</a>
     </div>
     <div class="req-title-row">
@@ -2743,7 +2775,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
           <div class="req-check-box" title="Verificação integral pendente">
@@ -2781,15 +2813,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> O PR #234 integrou o RVT à API remota, corrigiu o vínculo do colaborador no JWT e eliminou o fallback silencioso no ambiente remoto. Permanecem as ressalvas relativas à verificação ponta a ponta e ao UAT final. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; DoR/DoD Comprovados</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>RvtController/Service + 36 testes Vitest de RVT/DTO/Evidências + prints no PR. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170" target="_blank" rel="noopener">PR #170 (Issue #156) ↗</a> e no <a href="../mvp/dod/#incremento-1">Checklist DoR/DoD do Incremento 1</a>.</p>
             </div>
           </div>
@@ -4829,11 +4862,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe4" id="rf15" data-type="rf" data-rf="RF15" data-oe="oe4" data-car="car-08" data-mvp="mvp" data-quad="q4" data-role="ADMIN_SISTEMA / ADMIN_FINANCEIRO" data-text="rf15 consultar trilha de auditoria oe4 car-08 admin_sistema / admin_financeiro mvp concluido incr 3 ct-m4-03 us15 como **administrador do sistema ou administrador financeiro**, quero pesquisar a trilha de auditoria por período, usuário, operação e módulo, para que eu identifique quem executou cada operação sensível e quando. rn17 rn18 rn19 rnf15 rnf16 rnf17 pr #223" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe4" id="rf15" data-type="rf" data-rf="RF15" data-oe="oe4" data-car="car-08" data-mvp="pos-mvp" data-quad="q4" data-role="ADMIN_SISTEMA / ADMIN_FINANCEIRO" data-text="rf15 consultar trilha de auditoria oe4 car-08 admin_sistema / admin_financeiro pós-mvp aguardando parcial incr 3 ct-m4-03 us15 como **administrador do sistema ou administrador financeiro**, quero pesquisar a trilha de auditoria por período, usuário, operação e módulo, para que eu identifique quem executou cada operação sensível e quando. rn17 rn18 rn19 rnf15 rnf16 rnf17 pr #223" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
-      <span class="req-pill req-pill-priority req-quad-q4"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Antecipado p/ MVP</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 3</span>
+      <span class="req-pill req-pill-priority req-quad-q4"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Pós-MVP antecipado</span></span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #223 no GitHub">PR #223 ↗</a>
     </div>
     <div class="req-title-row">
@@ -4870,10 +4903,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 3)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -4891,7 +4924,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -4908,15 +4941,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
-          <span class="req-evidence-badge">Concluído · Incr. 3</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> PR #223: consulta e filtros de auditoria implementados; filtro específico por faixa de valor financeiro não localizado no serviço consultado. Escopo original pós-MVP. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; Validação (Concluído · Incr. 3)</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Implementado e verificado no PR #223 (Issue #212): tabela append-only trilha_auditoria, tela /auditoria com filtros e testes Vitest/Supertest (303 backend + 62 frontend). <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223" target="_blank" rel="noopener">Ver PR #223 ↗</a> • <a href="../mvp/dod/#incremento-3">Evidências no DoD ↗</a></p>
             </div>
           </div>
@@ -5020,11 +5054,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe4" id="rf16" data-type="rf" data-rf="RF16" data-oe="oe4" data-car="car-08" data-mvp="mvp" data-quad="q4" data-role="ADMIN_SISTEMA" data-text="rf16 exportar relatório de auditoria oe4 car-08 admin_sistema mvp concluido incr 3 ct-m4-04 us16 como **administrador do sistema**, quero exportar um dossiê em pdf/csv com o histórico imutável das operações auditadas, para que a duoc comprove conformidade legal e trabalhista (clt art. 11). rn17 rn18 rn19 rnf15 rnf16 rnf17 pr #223" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe4" id="rf16" data-type="rf" data-rf="RF16" data-oe="oe4" data-car="car-08" data-mvp="pos-mvp" data-quad="q4" data-role="ADMIN_SISTEMA" data-text="rf16 exportar relatório de auditoria oe4 car-08 admin_sistema pós-mvp aguardando parcial incr 3 ct-m4-04 us16 como **administrador do sistema**, quero exportar um dossiê em pdf/csv com o histórico imutável das operações auditadas, para que a duoc comprove conformidade legal e trabalhista (clt art. 11). rn17 rn18 rn19 rnf15 rnf16 rnf17 pr #223" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
-      <span class="req-pill req-pill-priority req-quad-q4"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Antecipado p/ MVP</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 3</span>
+      <span class="req-pill req-pill-priority req-quad-q4"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Pós-MVP antecipado</span></span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #223 no GitHub">PR #223 ↗</a>
     </div>
     <div class="req-title-row">
@@ -5061,10 +5095,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 3)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -5082,7 +5116,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -5099,15 +5133,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
-          <span class="req-evidence-badge">Concluído · Incr. 3</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> PR #223: exportação CSV/JSON. O serviço consultado rejeita PDF, previsto no requisito PDF/CSV. Escopo original pós-MVP. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; Validação (Concluído · Incr. 3)</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Implementado e verificado no PR #223 (Issue #212): endpoint GET /api/auditoria/exportar e botões Exportar CSV/JSON respeitando os filtros aplicados. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223" target="_blank" rel="noopener">Ver PR #223 ↗</a> • <a href="../mvp/dod/#incremento-3">Evidências no DoD ↗</a></p>
             </div>
           </div>
@@ -5207,11 +5242,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe4" id="rf17" data-type="rf" data-rf="RF17" data-oe="oe4" data-car="car-07" data-mvp="mvp" data-quad="q1" data-role="TODOS OS USUÁRIOS" data-text="rf17 ativar acesso inicial e recuperar credenciais oe4 car-07 todos os usuários mvp q1 ct-m4-09 us17 como **colaborador que esqueceu a senha**, quero receber no e-mail corporativo um link de redefinição de uso único, para que eu recupere o acesso sem depender de *reset* manual pela gestão. rn15 rnf14 concluido concluído · incr. 1 issue #154 pr #167" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe4" id="rf17" data-type="rf" data-rf="RF17" data-oe="oe4" data-car="car-07" data-mvp="mvp" data-quad="q1" data-role="TODOS OS USUÁRIOS" data-text="rf17 ativar acesso inicial e recuperar credenciais oe4 car-07 todos os usuários mvp q1 ct-m4-09 us17 como **colaborador que esqueceu a senha**, quero receber no e-mail corporativo um link de redefinição de uso único, para que eu recupere o acesso sem depender de *reset* manual pela gestão. rn15 rnf14 aguardando parcial issue #154 pr #167" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 1</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/154" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #154 no GitHub">Issue #154 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #167 no GitHub">PR #167 ↗</a>
 
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/155" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #155 no GitHub">Issue #155 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #172 no GitHub">PR #172 ↗</a>
@@ -5250,10 +5285,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 1)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -5271,7 +5306,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -5288,15 +5323,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> PR #232: geração de token, validade de 30 minutos e redefinição disponíveis. O serviço consultado retorna o link de demonstração fora de produção e não realiza o envio efetivo de e-mail corporativo. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; DoR/DoD Comprovados</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Fluxo de senha e troca obrigatória (auth.service.spec.ts: 25 testes) + PR #167. Evidência registrada em <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172" target="_blank" rel="noopener">PR #172 (Issue #155) ↗</a> e no <a href="../mvp/dod/#incremento-1">Checklist DoR/DoD do Incremento 1</a>.</p>
             </div>
           </div>
@@ -6009,11 +6045,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe2" id="rf21" data-type="rf" data-rf="RF21" data-oe="oe2" data-car="car-03" data-mvp="mvp" data-quad="q4" data-role="ADMIN_FINANCEIRO" data-text="rf21 estornar fechamento financeiro oe2 car-03 admin_financeiro mvp concluido incr 3 ct-m2-09 us21 como **administrador financeiro**, quero estornar um fechamento já homologado mediante justificativa formal, para que inconsistências sejam corrigidas sem apagar o histórico do fechamento original. rn17 rnf05 rnf06 rnf08 pr #227" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe2" id="rf21" data-type="rf" data-rf="RF21" data-oe="oe2" data-car="car-03" data-mvp="pos-mvp" data-quad="q4" data-role="ADMIN_FINANCEIRO" data-text="rf21 estornar fechamento financeiro oe2 car-03 admin_financeiro pós-mvp aguardando parcial incr 3 ct-m2-09 us21 como **administrador financeiro**, quero estornar um fechamento já homologado mediante justificativa formal, para que inconsistências sejam corrigidas sem apagar o histórico do fechamento original. rn17 rnf05 rnf06 rnf08 pr #227" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
-      <span class="req-pill req-pill-priority req-quad-q4"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Antecipado p/ MVP</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 3</span>
+      <span class="req-pill req-pill-priority req-quad-q4"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Pós-MVP antecipado</span></span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #227 no GitHub">PR #227 ↗</a>
     </div>
     <div class="req-title-row">
@@ -6050,10 +6086,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Técnicos Verificados (Incr. 3)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -6071,7 +6107,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -6088,15 +6124,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
-          <span class="req-evidence-badge">Concluído · Incr. 3</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> PRs #227 e #229: estorno auditável implementado; homologação e estorno com abatimentos ponta a ponta não comprovados no PR #229. Escopo original pós-MVP, conforme Ata 05. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; Validação (Concluído · Incr. 3)</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Implementado e verificado por testes automatizados no PR #227 (estorno formal com justificativa obrigatória e preservação da trilha auditável). <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227" target="_blank" rel="noopener">Ver PR #227 ↗</a> • <a href="../mvp/dod/#incremento-3">Evidências no DoD ↗</a></p>
             </div>
           </div>
@@ -8103,11 +8140,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf32" data-type="rf" data-rf="RF32" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf32 deliberar apontamento de campo oe1 car-02 gestor_obras mvp q1 ct-m1-15 us32 como **gestor operacional de obras**, quero homologar ou rejeitar os apontamentos de campo pendentes dos contratos sob minha responsabilidade, com parecer obrigatório na rejeição, para que apenas horas validadas sigam para o fechamento financeiro e o autor seja informado da decisão. rn02 rn05 rn30 rnf04 dev em dev · incr. 2 issue #59" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe1" id="rf32" data-type="rf" data-rf="RF32" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf32 deliberar apontamento de campo oe1 car-02 gestor_obras mvp q1 ct-m1-15 us32 como **gestor operacional de obras**, quero homologar ou rejeitar os apontamentos de campo pendentes dos contratos sob minha responsabilidade, com parecer obrigatório na rejeição, para que apenas horas validadas sigam para o fechamento financeiro e o autor seja informado da decisão. rn02 rn05 rn30 rnf04 dev em dev · incr. 2 issue #59" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 2</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/59" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #59 no GitHub">Issue #59 ↗</a>
      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/179" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #179 no GitHub">PR #179 ↗</a>
     </div>
@@ -8145,10 +8182,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Verificados (Incr. 2 · UAT 22/11)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8166,7 +8203,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8183,15 +8220,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
-          <span class="req-evidence-badge">Concluído · Incr. 2</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> Deliberação demonstrada em 22/11. O PR #234 consolidou a integração de colaboradores e apontamentos com o backend. A validação ponta a ponta em Staging e o aceite integral permanecem pendentes. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; Validação (Concluído · Incr. 2)</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Validado tecnicamente no PR #179 (fila de homologação do Gestor de Obras e parecer obrigatório RN30) e demonstrado na sessão de 22/11/2026 (Ata 08). <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/179" target="_blank" rel="noopener">Ver PR #179 ↗</a> • <a href="../mvp/dod/#incremento-2">Evidências no DoD (Incr. 2) ↗</a> • <a href="../governanca/atas/reuniao-08/">Homologação UAT (Ata 08 · 22/11) ↗</a></p>
             </div>
           </div>
@@ -8483,11 +8521,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe3" id="rf34" data-type="rf" data-rf="RF34" data-oe="oe3" data-car="car-06" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf34 cadastrar centro de custo de obra oe3 car-06 gestor_obras mvp q1 ct-m3-12 us34 como **gestor operacional de obras**, quero cadastrar centros de custo vinculados a contratos de obras ativos, para que as despesas operacionais sejam classificadas e apropriadas à estrutura de custos correta. rn09 rn11 rnf09 rnf10 pronto pronto (dor) · incr. 3 issue #62 pr #144" data-exec="pronto">
+<details class="req-card req-card-rf req-card-oe3" id="rf34" data-type="rf" data-rf="RF34" data-oe="oe3" data-car="car-06" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf34 cadastrar centro de custo de obra oe3 car-06 gestor_obras mvp q1 ct-m3-12 us34 como **gestor operacional de obras**, quero cadastrar centros de custo vinculados a contratos de obras ativos, para que as despesas operacionais sejam classificadas e apropriadas à estrutura de custos correta. rn09 rn11 rnf09 rnf10 aguardando em refinamento ciclo 4 issue #62 pr #144" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-pronto">Pronto (DoR) · Incr. 3</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Em refinamento · Ciclo 4</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/62" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #62 no GitHub">Issue #62 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/144" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #144 no GitHub">PR #144 ↗</a>
     </div>
     <div class="req-title-row">
@@ -8524,11 +8562,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">DoR Aprovado · DoD Pendente</span>
-          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
+          <span class="req-checklist-badge">DoR em refinamento · DoD pendente</span>
+          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">Verificação integral pendente</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8537,7 +8575,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8546,7 +8584,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box pending">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8563,8 +8601,9 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Em refinamento · Ciclo 4</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> DoR do Incremento 3 registra este requisito em refinamento, sem comprovação de integração. Não há evidência suficiente para afirmar prontidão integral ou DoD concluído. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -8672,11 +8711,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe1" id="rf35" data-type="rf" data-rf="RF35" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="TECNICO_CAMPO" data-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar um apontamento pendente ou rejeitado dentro do prazo aplicável, para corrigir os dados e reenviá-lo para homologação. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-exec="concluido">
+<details class="req-card req-card-rf req-card-oe1" id="rf35" data-type="rf" data-rf="RF35" data-oe="oe1" data-car="car-02" data-mvp="mvp" data-quad="q1" data-role="TECNICO_CAMPO" data-text="rf35 retificar apontamento de campo oe1 car-02 tecnico_campo mvp q1 ct-m1-16 us35 como **técnico de campo**, quero retificar um apontamento pendente ou rejeitado dentro do prazo aplicável, para corrigir os dados e reenviá-lo para homologação. rn02 rn30 rnf01 rnf04 rnf07 dev em dev · incr. 2 issue #59" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-concluido">Concluído · Incr. 2</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Parcial · Verificação pendente</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/59" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #59 no GitHub">Issue #59 ↗</a>
      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/179" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #179 no GitHub">PR #179 ↗</a>
     </div>
@@ -8750,10 +8789,10 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">3/3 Critérios Verificados (Incr. 2 · UAT 22/11)</span>
+          <span class="req-checklist-badge">Verificação parcial · PC4</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8771,7 +8810,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -8788,15 +8827,16 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, PRs e Registro de Validação</span>
-          <span class="req-evidence-badge">Concluído · Incr. 2</span>
+          <span class="req-evidence-badge">Parcial · Verificação pendente</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> Retificação possui evidências de implementação e testes, com integração complementada pelo PR #234. A demonstração anterior não equivale ao aceite integral da versão consolidada. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> • <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div class="req-evidence-content">
-              <strong>Execução, Testes &amp; Validação (Concluído · Incr. 2)</strong>
+              <strong>Evidências de implementação e testes</strong>
               <p>Validado tecnicamente no PR #179 (janela de retificação de 5 dias úteis RN02 e histórico de eventos) e demonstrado na sessão de 22/11/2026 (Ata 08). <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/179" target="_blank" rel="noopener">Ver PR #179 ↗</a> • <a href="../mvp/dod/#incremento-2">Evidências no DoD (Incr. 2) ↗</a> • <a href="../governanca/atas/reuniao-08/">Homologação UAT (Ata 08 · 22/11) ↗</a></p>
             </div>
           </div>
@@ -9448,11 +9488,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe3" id="rf39" data-type="rf" data-rf="RF39" data-oe="oe3" data-car="car-06" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf39 atualizar centro de custo de obra oe3 car-06 gestor_obras mvp q1 ct-m3-15 us39 como **gestor operacional de obras**, quero atualizar nomenclaturas e parâmetros de centros de custo ativos, para que a estrutura de custos permaneça alinhada à evolução do canteiro sem quebrar vínculos históricos. rn09 rn11 rnf09 rnf10 pronto pronto (dor) · incr. 3 issue #62 pr #144" data-exec="pronto">
+<details class="req-card req-card-rf req-card-oe3" id="rf39" data-type="rf" data-rf="RF39" data-oe="oe3" data-car="car-06" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf39 atualizar centro de custo de obra oe3 car-06 gestor_obras mvp q1 ct-m3-15 us39 como **gestor operacional de obras**, quero atualizar nomenclaturas e parâmetros de centros de custo ativos, para que a estrutura de custos permaneça alinhada à evolução do canteiro sem quebrar vínculos históricos. rn09 rn11 rnf09 rnf10 aguardando em refinamento ciclo 4 issue #62 pr #144" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-pronto">Pronto (DoR) · Incr. 3</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Em refinamento · Ciclo 4</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/62" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #62 no GitHub">Issue #62 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/144" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #144 no GitHub">PR #144 ↗</a>
     </div>
     <div class="req-title-row">
@@ -9489,11 +9529,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">DoR Aprovado · DoD Pendente</span>
-          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
+          <span class="req-checklist-badge">DoR em refinamento · DoD pendente</span>
+          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">Verificação integral pendente</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -9502,7 +9542,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -9511,7 +9551,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box pending">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -9528,8 +9568,9 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Em refinamento · Ciclo 4</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> DoR do Incremento 3 registra este requisito em refinamento, sem comprovação de integração. Não há evidência suficiente para afirmar prontidão integral ou DoD concluído. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -9633,11 +9674,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
   </div>
 </details>
 
-<details class="req-card req-card-rf req-card-oe3" id="rf40" data-type="rf" data-rf="RF40" data-oe="oe3" data-car="car-06" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf40 definir tetos orçamentários de obra oe3 car-06 gestor_obras mvp q1 ct-m3-16 us40 como **gestor operacional de obras**, quero estipular tetos monetários orçados por categoria de despesa em cada contrato, para que o sistema monitore limites e acione alertas preventivos de estouro orçamentário. rn13 rn29 rnf09 rnf10 pronto pronto (dor) · incr. 3 issue #62 pr #144" data-exec="pronto">
+<details class="req-card req-card-rf req-card-oe3" id="rf40" data-type="rf" data-rf="RF40" data-oe="oe3" data-car="car-06" data-mvp="mvp" data-quad="q1" data-role="GESTOR_OBRAS" data-text="rf40 definir tetos orçamentários de obra oe3 car-06 gestor_obras mvp q1 ct-m3-16 us40 como **gestor operacional de obras**, quero estipular tetos monetários orçados por categoria de despesa em cada contrato, para que o sistema monitore limites e acione alertas preventivos de estouro orçamentário. rn13 rn29 rnf09 rnf10 aguardando em refinamento ciclo 4 issue #62 pr #144" data-exec="aguardando">
   <summary class="req-card-summary">
     <div class="req-summary-chips">
       <span class="req-pill req-pill-priority req-quad-q1"><svg class="req-priority-flag" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg><span>Alta Prioridade</span></span>
-      <span class="req-pill req-pill-exec req-pill-exec-pronto">Pronto (DoR) · Incr. 3</span>
+      <span class="req-pill req-pill-exec req-pill-exec-aguardando">Em refinamento · Ciclo 4</span>
       <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/62" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir Issue #62 no GitHub">Issue #62 ↗</a> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/144" target="_blank" rel="noopener" class="req-gh-pill" title="Abrir PR #144 no GitHub">PR #144 ↗</a>
     </div>
     <div class="req-title-row">
@@ -9674,11 +9715,11 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-checklist-container">
         <div class="req-checklist-header">
           <span class="req-checklist-title">Critérios Oficiais e Processo de Verificação (DoR / DoD)</span>
-          <span class="req-checklist-badge">DoR Aprovado · DoD Pendente</span>
-          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">1 de 3 em Verificação (Ciclos RAD)</span>
+          <span class="req-checklist-badge">DoR em refinamento · DoD pendente</span>
+          <span class="req-checklist-badge" style="background: rgba(218, 165, 32, 0.12); color: var(--duoc-gold); border-color: rgba(218, 165, 32, 0.3);">Verificação integral pendente</span>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -9687,7 +9728,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box verified">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -9696,7 +9737,7 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
           </div>
         </div>
         <div class="req-checklist-item">
-          <div class="req-check-box pending">
+          <div class="req-check-box" title="Verificação integral pendente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           </div>
           <div class="req-check-body">
@@ -9713,8 +9754,9 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
       <div class="req-evidence-container">
         <div class="req-evidence-header">
           <span class="req-evidence-title">Evidências, Atas e Registros de Validação Sociotécnica</span>
-          <span class="req-evidence-badge">Ciclo RAD</span>
+          <span class="req-evidence-badge">Em refinamento · Ciclo 4</span>
         </div>
+        <p><strong>Ressalva PC4:</strong> DoR do Incremento 3 registra este requisito em refinamento, sem comprovação de integração. Não há evidência suficiente para afirmar prontidão integral ou DoD concluído. <a href="../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">Consultar DoD final</a>.</p>
         <div class="req-evidence-grid">
           <div class="req-evidence-card">
             <div class="req-evidence-icon">
@@ -13112,6 +13154,20 @@ Utilize a barra de pesquisa e os filtros rápidos abaixo para navegar dinamicame
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: center;"><code>4.10</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Reconciliação do corte do MVP, dos status de execução e das evidências parciais identificadas no fechamento do PC4.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>4.11</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Atualização das evidências de RF01, RF02, RF03, RF04, RF32 e RF35 após o PR #234.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
+</tr>
 <tr>
 <td style="text-align: center;"><code>4.9</code></td>
 <td style="text-align: center;">30/11/2026</td>

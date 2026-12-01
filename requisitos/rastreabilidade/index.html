@@ -1104,6 +1104,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reconciliacao-do-escopo-e-da-execucao-no-pc4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconciliação do escopo e da execução no PC4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#historico-de-versao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1904,6 +1915,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governanca/atas/reuniao-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 09 (Roteiro UAT) — Homologação Incr. 3 e Cutover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2074,6 +2113,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reconciliacao-do-escopo-e-da-execucao-no-pc4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconciliação do escopo e da execução no PC4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#historico-de-versao" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2230,6 +2280,39 @@ Atributos de segurança, desempenho, disponibilidade e conformidade CLT/LGPD.</p
 </ul>
 <p>Os papéis <code>GESTOR_OPERACIONAL</code> e <code>AUDITOR_EXTERNO</code> mencionados no PR #172 são referências históricas. O tratamento desses papéis legados está documentado na matriz de governança vigente.</p>
 <hr>
+<h2 id="reconciliacao-do-escopo-e-da-execucao-no-pc4">Reconciliação do escopo e da execução no PC4<a class="headerlink" href="#reconciliacao-do-escopo-e-da-execucao-no-pc4" title="Permanent link">¶</a></h2>
+<p>A <a href="../priorizacao/#linha-de-corte-do-mvp">linha de corte consolidada</a> preserva <strong>31 RFs no MVP e 9 no pós-MVP</strong>, com correspondência 1:1 entre os 40 requisitos funcionais e as histórias de usuário. A release <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">#232</a> consolidou os incrementos que incluem os itens abaixo, originalmente previstos no pós-MVP. A execução antecipada não constitui alteração formal do escopo acordado nem comprova o aceite da versão final.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">RF / característica</th>
+<th style="text-align: left;">Evidência de implementação</th>
+<th style="text-align: left;">Limites e situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../#rf15">RF15</a> / CAR-08</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223">PR #223</a>: trilha de auditoria e consulta por filtros.</td>
+<td style="text-align: left;">Pós-MVP antecipado; a faixa de valor financeiro não está comprovada no serviço consultado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../#rf16">RF16</a> / CAR-08</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223">PR #223</a>: exportação CSV/JSON.</td>
+<td style="text-align: left;">Pós-MVP antecipado; a especificação prevê PDF/CSV, não havendo exportação PDF no serviço consultado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../#rf21">RF21</a> / CAR-03</td>
+<td style="text-align: left;"><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227">PR #227</a> e integração <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/229">#229</a>: estorno auditável e preservação do histórico.</td>
+<td style="text-align: left;">Pós-MVP antecipado; não substitui a decisão registrada na <a href="../../governanca/atas/reuniao-05/#decisao-d2-rf21">Ata 05</a>. Fluxo com abatimentos e validação com a cliente ainda pendentes.</td>
+</tr>
+</tbody>
+</table>
+<p>Os identificadores utilizados na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/issues/213">Issue #213</a> também exigem leitura conforme o catálogo vigente: RNF01 refere-se à operação offline e RNF02 ao tempo de resposta da consulta cadastral; os rótulos históricos de carga/regressão da issue não alteram essas definições. A evidência de desempenho ou responsividade deve ser vinculada ao critério específico efetivamente medido.</p>
+<p>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233">PR #233</a> acrescentou medições de latência de sete endpoints. Essas medições não comprovam o modo offline do RNF01 nem, isoladamente, a execução do cálculo financeiro sob a carga nominal definida pelo RNF05.</p>
+<p>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a> acrescentou evidências de integração dos requisitos RF01, RF02, RF03, RF04, RF32 e RF35 (CAR-01 e CAR-02). A incorporação técnica não implica homologação integral nem altera a linha de corte planejada do MVP.</p>
+<p>O <a href="../">Catálogo</a> distingue escopo de execução; o <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD</a> concentra as evidências e limites técnicos. Não houve UAT final nem formalização do Termo de Aceite no fechamento acadêmico.</p>
+<hr>
 <h2 id="historico-de-versao">Histórico de Versão<a class="headerlink" href="#historico-de-versao" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -2267,6 +2350,20 @@ Atributos de segurança, desempenho, disponibilidade e conformidade CLT/LGPD.</p
 <td style="text-align: center;"><code>4.4</code></td>
 <td style="text-align: center;">27/11/2026</td>
 <td style="text-align: left;">Atendimento à Issue #193: reconciliação dos identificadores históricos dos PRs #172 e #185 e da Issue #181 com o catálogo vigente, registro da consolidação dos papéis canônicos e esclarecimento dos limites das evidências de verificação.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>4.5</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Reconciliação do escopo de 31 RFs com as funcionalidades pós-MVP antecipadas e os limites das evidências do PC4.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>4.6</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Reconciliação das evidências adicionais e dos critérios canônicos de desempenho.</td>
 <td style="text-align: left;">Gustavo Bonifácio</td>
 <td style="text-align: left;">—</td>
 </tr>

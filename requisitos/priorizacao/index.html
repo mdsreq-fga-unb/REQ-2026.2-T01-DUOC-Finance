@@ -2037,6 +2037,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governanca/atas/reuniao-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 09 (Roteiro UAT) — Homologação Incr. 3 e Cutover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2396,6 +2424,10 @@
 
 <hr>
 <h2 id="jornada-demonstravel-na-entrega-3">Jornada demonstrável na Entrega 3<a class="headerlink" href="#jornada-demonstravel-na-entrega-3" title="Permanent link">¶</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Contextualização histórica — PC3</p>
+<p>A seção abaixo retrata as condições de demonstração da Unidade 3, não o estado final do produto. A integração posterior de colaboradores e RVT foi implementada no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a>. Consulte a <a href="../../entregas/entrega-4/">Entrega 4</a> e o <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a> para as evidências mais recentes e respectivas limitações.</p>
+</div>
 <p>O recorte consolidado de <strong>31 RFs</strong> é o escopo planejado do MVP; ele <strong>não representa, por si só, uma jornada financeira completa já entregue</strong> na Unidade 3. Nesta entrega, a demonstração disponível hoje combina fluxos já integrados ao backend NestJS + PostgreSQL — login e controle de acesso por perfil (<strong>RBAC</strong>, <code>/api/auth/*</code>), operação de <strong>RVT</strong> (<code>/api/rvt/*</code>, quando executada com <code>VITE_USE_REMOTE_API=true</code>) e submissão/deliberação de <strong>reembolsos</strong> (<code>/api/reembolsos/*</code>) — com o <strong>cadastro de colaboradores operando em persistência local no navegador (<code>localStorage</code> + dados sintéticos)</strong>, uma vez que o endpoint <code>/api/colaboradores</code> e a entidade de colaboradores no banco ainda dependem do Ciclo 3. A execução integrada requer Docker Compose local ou Staging com PostgreSQL, backend e frontend ativos, além de contas e contratos sintéticos previamente cadastrados no banco.</p>
 <p>Os dados usados nas demonstrações e nos testes são sintéticos ou de homologação e não representam dados reais de colaboradores da DUOC. Nomes, contratos, despesas e documentos mostrados pela interface devem ser tratados como dados fictícios. As telas que operam com persistência local ou valores estáticos — como o <strong>cadastro de colaboradores</strong> (<code>localStorage</code> com <code>SEED_COLABORADORES</code>), o <strong>RVT sem <code>VITE_USE_REMOTE_API=true</code></strong> (<code>localStorage</code> com seeds) e os <strong>indicadores numéricos do Dashboard</strong> (<code>DashboardPage.tsx</code>) — precisam permanecer explicitamente identificadas durante a apresentação, sem serem confundidas com persistência integrada em banco ou operação real.</p>
 <table>
@@ -3621,6 +3653,13 @@
 <td style="text-align: center;">29/11/2026</td>
 <td style="text-align: left;">Restauração e detalhamento das decisões validadas com a cliente na Ata 05 (<code>24/09/2026</code>), Ata 06 (<code>02/10/2026</code>) e sessão de homologação de <code>22/11/2026</code> (<code>#182</code>), com data, ressalvas e efeitos sobre campo e correções pós-fechamento.</td>
 <td style="text-align: left;">Giovana Ferreira</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>4.5</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Contextualização do estado histórico do PC3 diante das evidências do PC4.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
 <td style="text-align: left;">—</td>
 </tr>
 </tbody>

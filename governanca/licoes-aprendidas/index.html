@@ -10,7 +10,7 @@
       
       
       
-        <link rel="prev" href="../atas/reuniao-08/">
+        <link rel="prev" href="../atas/reuniao-09/">
       
       
         <link rel="next" href="../referencias/">
@@ -1776,6 +1776,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas/reuniao-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reunião 09 (Roteiro UAT) — Homologação Incr. 3 e Cutover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2209,34 +2237,36 @@
 </tbody>
 </table>
 <hr>
+<p><a id="retrospectiva-unidade-4"></a></p>
 <h2 id="marco-avaliativo-4-unidade-4-construcao-final-vv-uat-e-transicao-cutover">Marco Avaliativo 4: Unidade 4 (Construção Final, V&amp;V, UAT e Transição / Cutover)<a class="headerlink" href="#marco-avaliativo-4-unidade-4-construcao-final-vv-uat-e-transicao-cutover" title="Permanent link">¶</a></h2>
-<p><em>(Seção a ser consolidada ao término das entregas e da retrospectiva da Unidade 4).</em></p>
+<p>Na Unidade 4, a equipe Cascata Ágil concentrou seus esforços na integração dos incrementos funcionais, na construção do núcleo financeiro e na revisão dos artefatos de Engenharia de Requisitos, a partir das correções solicitadas na Unidade 3. A <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">release de contenção (PR #232)</a> consolidou o código dos Incrementos 1 a 3 e os resultados de 467 testes de backend e 82 de frontend, além das verificações de lint, build e documentação. As experiências do ciclo evidenciaram a importância de distinguir implementação, verificação dos critérios, aceitação pelo usuário e disponibilização operacional. A reunião final de homologação não pôde ser realizada até a consolidação do PC4 devido à indisponibilidade de agenda da cliente, permanecendo pendentes o UAT final e a formalização do aceite.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Dimensão de Avaliação</th>
-<th style="text-align: left;">Diagnóstico Previsto</th>
-<th style="text-align: left;">Ação de Melhoria Técnica</th>
+<th style="text-align: left;">Diagnóstico Realizado pela Equipe</th>
+<th style="text-align: left;">Ação de Melhoria Técnica Proposta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Pontos Fortes</strong></td>
-<td style="text-align: left;"><em>A registrar ao final do ciclo da Unidade 4.</em></td>
-<td style="text-align: left;"><em>A definir.</em></td>
+<td style="text-align: left;"><strong>Pontos Fortes (O que funcionou bem)</strong></td>
+<td style="text-align: left;">A integração dos módulos de fechamento de diárias e comissões, adiantamentos, contratos, rateio e auditoria demonstrou a evolução da construção incremental. A revisão em PRs, o versionamento colaborativo e as suítes automatizadas permitiram registrar evidências da execução. A consolidação do DoR e do DoD por incremento tornou mais acessíveis os vínculos entre requisitos, entregas e evidências.</td>
+<td style="text-align: left;">Preservar a integração contínua, os testes associados aos critérios de aceitação e o registro das evidências nos artefatos canônicos, vinculando-os à versão efetivamente avaliada.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Pontos Fracos</strong></td>
-<td style="text-align: left;"><em>A registrar ao final do ciclo da Unidade 4.</em></td>
-<td style="text-align: left;"><em>A definir.</em></td>
+<td style="text-align: left;"><strong>Pontos Fracos (Gargalos e Dificuldades)</strong></td>
+<td style="text-align: left;">A concentração da integração e das correções documentais no fim do semestre reduziu a margem para regressão e homologação. Os feedbacks docentes evidenciaram divergências entre identificadores históricos dos PRs e requisitos vigentes, assim como declarações de atendimento integral apoiadas em evidências parciais. As dependências entre cadastro, apontamentos e fechamento dificultaram a demonstração integrada. A indisponibilidade da cliente impediu a realização da homologação final dentro do prazo acadêmico.</td>
+<td style="text-align: left;">Planejar janelas antecipadas de integração e validação, reservar capacidade para correções, revisar os vínculos de rastreabilidade a cada alteração e prever alternativas de validação assíncrona previamente acordadas com a cliente. Registrar explicitamente os critérios e dependências que permanecem pendentes.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Lições Aprendidas</strong></td>
-<td style="text-align: left;"><em>A registrar ao final do ciclo da Unidade 4.</em></td>
-<td style="text-align: left;"><em>A definir.</em></td>
+<td style="text-align: left;"><strong>Lições Aprendidas (Aprendizado Prático)</strong></td>
+<td style="text-align: left;">A aprovação das suítes de testes não equivale à comprovação de todos os critérios de aceitação nem à validação do produto pela cliente. A existência de telas e protótipos não garante persistência integrada ou funcionamento ponta a ponta. A implementação antecipada de funcionalidades originalmente previstas para o pós-MVP não altera automaticamente o escopo acordado. A experiência do projeto demonstrou que o planejamento deve considerar dependências técnicas, disponibilidade dos stakeholders e condições do ambiente de execução, preservando a distinção entre resultado técnico, aceite e impacto sociotécnico.</td>
+<td style="text-align: left;">Vincular cada critério à evidência pertinente, distinguir o escopo aprovado do escopo efetivamente construído e registrar separadamente as verificações técnicas, o UAT e a entrada em operação. Em projetos futuros, instituir marcos de validação incremental com contingência para indisponibilidade de agenda e critérios de transição verificáveis.</td>
 </tr>
 </tbody>
 </table>
+<p>A síntese acima constitui uma retrospectiva documental do ciclo, baseada nos acontecimentos e evidências registrados no <a href="../../mvp/dor/">DoR</a>, no <a href="../../mvp/dod/">DoD</a>, na <a href="../../requisitos/rastreabilidade/">rastreabilidade</a> e na <a href="../../entregas/entrega-4/">Entrega 4</a>. As ações de melhoria são propostas para a continuidade do produto ou para projetos futuros, e não atividades já executadas.</p>
 <hr>
 <h2 id="historico-de-versao">Histórico de Versão<a class="headerlink" href="#historico-de-versao" title="Permanent link">¶</a></h2>
 <table>
@@ -2291,6 +2321,13 @@
 <td style="text-align: left;">Consolidação do Marco Avaliativo 3 (Unidade 3 / PC3) com pontos fortes, gargalos de transição e lições aprendidas sobre evidências de DoR/DoD, Docker/Incremento 1 e sincronização do cronograma.</td>
 <td style="text-align: left;">Matheus Ribeiro Szervinsk</td>
 <td style="text-align: left;">Equipe Cascata Ágil</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1.6</code></td>
+<td style="text-align: center;">30/11/2026</td>
+<td style="text-align: left;">Consolidação da retrospectiva da Unidade 4 com base nas evidências de integração, V&amp;V e pendência de homologação.</td>
+<td style="text-align: left;">Gustavo Bonifácio</td>
+<td style="text-align: left;">—</td>
 </tr>
 </tbody>
 </table>
