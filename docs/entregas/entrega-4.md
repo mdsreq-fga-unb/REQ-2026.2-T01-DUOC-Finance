@@ -80,20 +80,11 @@ A rastreabilidade dessas implementações está registrada nos Pull Requests [#2
 
 ---
 
-## 3. Vídeo da Apresentação da Entrega 4
-
-!!! info "Gravação da Apresentação Final"
-    Espaço reservado para a disponibilização da gravação oficial do Ponto de Controle 4, contemplando a demonstração do MVP e a apresentação dos resultados alcançados pela equipe.
-
-<!-- Inserir o vídeo oficial e a distribuição dos temas por integrante, caso a apresentação seja gravada. -->
-
----
-
-## 4. Verificação e Validação (V&V)
+## 3. Verificação e Validação (V&V)
 
 As atividades de Verificação e Validação foram conduzidas ao longo do desenvolvimento do DUOC Finance, considerando tanto a qualidade das especificações quanto a conformidade técnica do software implementado e sua adequação às necessidades da empresa parceira.
 
-### 4.1. Verificação dos Requisitos
+### 3.1. Verificação dos Requisitos
 
 A verificação dos requisitos compreendeu a revisão interna das especificações, a avaliação em pares e o tratamento dos feedbacks recebidos durante as unidades anteriores.
 
@@ -101,7 +92,7 @@ Esse processo permitiu identificar inconsistências, ambiguidades, divergências
 
 Os resultados dessas atividades encontram-se registrados na página de [Avaliação por Pares e Feedback](../requisitos/feedback.md) e nos respectivos artefatos de requisitos.
 
-### 4.2. Verificação Técnica do Software
+### 3.2. Verificação Técnica do Software
 
 A verificação técnica do software foi conduzida mediante a execução de testes automatizados de frontend e backend, revisão de código, validação das regras de negócio e inspeção das evidências associadas aos incrementos.
 
@@ -118,7 +109,7 @@ As suítes executadas, seus resultados e as evidências visuais encontram-se dis
 
 A aprovação dos testes constitui evidência de conformidade com os cenários efetivamente verificados, não implicando, isoladamente, a comprovação integral de todos os requisitos ou a aceitação do produto pela cliente.
 
-### 4.2.1. Resultado consolidado da release final
+### 3.2.1. Resultado consolidado da release final
 
 A [release de contenção #232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232), integrada à `main` em 30/11/2026, registra 43 suítes de backend (467/467 testes), 9 suítes de frontend (82/82 testes), lint, build e compilação estrita do MkDocs aprovados. O [registro de fechamento do DoD](../mvp/dod.md#consolidacao-da-release-e-limites-de-verificacao-pc4) apresenta os resultados, as limitações e os critérios ainda sem comprovação integral.
 
@@ -126,7 +117,7 @@ A adaptação do ambiente à Vercel e ao Supabase foi documentada no [PR #224](h
 
 A linha de corte de 31 RFs no MVP foi preservada. RF15, RF16 e RF21 tiveram implementação antecipada, com as respectivas limitações de verificação, sem reclassificação automática do escopo. A [reconciliação de rastreabilidade](../requisitos/rastreabilidade.md#reconciliacao-do-escopo-e-da-execucao-no-pc4) detalha essa distinção.
 
-### 4.3. Histórico de Validação com a Cliente
+### 3.3. Histórico de Validação com a Cliente
 
 A participação da empresa parceira ocorreu em diferentes momentos do ciclo de desenvolvimento, contribuindo para a definição, priorização e avaliação da solução.
 
@@ -139,7 +130,7 @@ A participação da empresa parceira ocorreu em diferentes momentos do ciclo de 
 
 As validações anteriores constituem evidências relevantes da participação da cliente e do alinhamento progressivo da solução às necessidades identificadas. Entretanto, seus resultados estão limitados aos artefatos e funcionalidades efetivamente avaliados em cada sessão.
 
-### 4.4. Homologação Final e Termo de Aceite
+### 3.4. Homologação Final e Termo de Aceite
 
 !!! warning "Homologação Final Pendente"
     A reunião de homologação final não pôde ser realizada até a consolidação do Ponto de Controle 4, em razão da indisponibilidade de horários na agenda profissional da representante da empresa parceira.
@@ -156,7 +147,7 @@ Essa pendência não invalida as atividades técnicas realizadas ou as validaç�
 
 ---
 
-## 5. Transição e Encerramento do Projeto (Cutover)
+## 4. Transição e Encerramento do Projeto (Cutover)
 
 A fase de Transição da abordagem RAD representa o encerramento do ciclo de construção e a preparação da solução para sua disponibilização à organização parceira.
 
@@ -170,13 +161,13 @@ As funcionalidades destinadas ao Pós-MVP e as demais pendências técnicas perm
 
 ---
 
-## 6. Considerações Finais e Autoavaliação
+## 5. Considerações Finais e Autoavaliação
 
 O desenvolvimento do DUOC Finance possibilitou a aplicação prática dos conceitos de Engenharia de Requisitos em um contexto organizacional real, abrangendo atividades de elicitação, análise, especificação, priorização, rastreabilidade, gerenciamento, verificação e validação.
 
 Ao longo do semestre, a equipe Cascata Ágil evoluiu de uma compreensão inicial dos problemas operacionais da DUOC Arquitetura e Engenharia para a construção incremental de uma solução voltada à centralização das informações administrativas, operacionais e financeiras.
 
-### 6.1. Autoavaliação Crítica
+### 5.1. Autoavaliação Crítica
 
 | Dimensão | Avaliação |
 | :--- | :--- |
@@ -188,7 +179,7 @@ Ao longo do semestre, a equipe Cascata Ágil evoluiu de uma compreensão inicial
 
 A retrospectiva documental da Unidade 4 e as propostas de melhoria estão consolidadas em [Lições Aprendidas](../governanca/licoes-aprendidas.md#retrospectiva-unidade-4).
 
-### 6.2. Considerações sobre o Impacto Sociotécnico
+### 5.2. Considerações sobre o Impacto Sociotécnico
 
 A solução desenvolvida busca reduzir a fragmentação das informações administrativas e financeiras, ampliar a rastreabilidade das operações e proporcionar maior controle sobre os custos associados aos contratos da organização.
 
@@ -205,3 +196,4 @@ O encerramento acadêmico do projeto consolida os resultados técnicos e metodol
 | `0.1` | 07/09/2026 | Criação da página com alerta de documento em desenvolvimento | Matheus Ribeiro | Eric Araújo |
 | `1.0` | 30/11/2026 | Consolidação da Entrega 4, registro dos artefatos finais, atividades de V&V, ressalva sobre a homologação final e autoavaliação crítica do projeto. | Gustavo Bonifácio | — |
 | `1.1` | 30/11/2026 | Atualização das evidências da release #232, dos limites técnicos, do escopo e da retrospectiva final. | Gustavo Bonifácio | — |
+| `1.2` | 30/11/2026 | Remoção da seção de vídeo e reorganização das seções do PC4. | Gustavo Bonifácio | — |
