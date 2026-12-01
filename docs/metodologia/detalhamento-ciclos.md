@@ -855,7 +855,7 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
           <span class="ciclo-rad-badge">Ciclo 4 • Cutover</span>
           <span class="ciclo-card-title">Semana 13 — Ciclo 4 / Cutover &amp; Entrega Final</span>
         </div>
-        <span class="status-pill andamento">Em Andamento</span>
+        <span class="status-pill andamento">Em fechamento · UAT pendente</span>
       </div>
       <div class="ciclo-metrics-strip">
         <div class="ciclo-metric-box">
@@ -879,23 +879,23 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
         <div class="ciclo-col-box is-work">
           <div class="ciclo-col-title">Escopo &amp; Atividades (Transição &amp; Aceite)</div>
           <ul>
-            <li><strong>27–28/11:</strong> Janela de correção pós-UAT, estabilização em Supabase/Staging e <strong>deploy em produção</strong> (28/11);</li>
-            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 (<code>#220</code>–<code>#229</code>), recuperação de acesso (<code>RF17</code>), atualização de DoR/DoD com evidências e validação final;</li>
-            <li><strong>01/12:</strong> Fecho do Cutover &amp; DoD Final, publicação do Ponto de Controle 4 (PC4) e Apresentação Final do MVP;</li>
+            <li><strong>27–28/11:</strong> Janela originalmente prevista para correções e estabilização. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224">PR #224</a> foi integrado em 29/11 com adaptação Vercel/Supabase e evidências de healthcheck/login; validação integral do ambiente permanece pendente;</li>
+            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 e integração da <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">release #232</a> à main em 30/11: testes, build, lint e documentação aprovados conforme o PR. RF17: fluxo de recuperação disponível parcialmente; envio efetivo de e-mail não comprovado;</li>
+            <li><strong>01/12:</strong> Marco acadêmico previsto: publicação do PC4 e apresentação final; não implica conclusão do UAT ou assinatura do aceite;</li>
             <li><strong>03/12:</strong> Encerramento oficial da disciplina.</li>
           </ul>
         </div>
         <div class="ciclo-col-box is-pending">
           <div class="ciclo-col-title">Pendentes &amp; Pós-MVP</div>
           <ul>
-            <li>Homologação Final, Termo de Aceite e publicação da Entrega 4 / PC4 (01/12);</li>
+            <li>Homologação final e Termo de Aceite pendentes por indisponibilidade de agenda da cliente. Sem nova data confirmada;<br>Integração de colaboradores e RVT (Issue #208), testes complementares (Issue #213) e critérios ainda sem comprovação, conforme <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a>;</li>
             <li>Conectores evolutivos CAR-09 (Shifton) e CAR-10 (contábil) seguem para a Fase 2 (Pós-MVP).</li>
           </ul>
         </div>
       </div>
       <div class="ciclo-trace-strip">
         <span class="ciclo-trace-item"><span class="ciclo-trace-label">DoR:</span> <a href="../../mvp/dor/#incremento-3">Critérios de Entrada Cutover (RF34/RF39/RF40)</a></span>
-        <span class="ciclo-trace-item"><span class="ciclo-trace-label">DoD:</span> <a href="../../mvp/dod/#pendencias-pos-mvp">DoD Final, Pendências &amp; Termo de Aceite (01/12)</a></span>
+        <span class="ciclo-trace-item"><span class="ciclo-trace-label">DoD:</span> <a href="../../mvp/dod/#pendencias-pos-mvp">DoD, evidências e pendências de aceite</a></span>
         <span class="ciclo-trace-item"><span class="ciclo-trace-label">Requisitos / Evidências:</span> <a href="../../entregas/entrega-4/">Entrega 4 (PC4)</a> • <a href="../../requisitos/rastreabilidade/">Matriz Bidirecional</a></span>
       </div>
     </div>
@@ -1018,3 +1018,4 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 | :---: | :---: | :--- | :--- | :--- |
 | `1.0` | 30/11/2026 | Separação do detalhamento semanal e dos cards de Ciclos RAD em página própria, desacoplada do calendário mensal do Cronograma. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
+| `1.1` | 30/11/2026 | Atualização do Ciclo 4 com a release de contenção, limites de deploy e homologação final pendente. | Gustavo Bonifácio | — |
