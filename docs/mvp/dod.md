@@ -593,7 +593,16 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
         <span><strong>PRs:</strong> <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/220">#220</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223">#223</a></span>
       </div>
       <div class="incr-req-desc">
-        <strong>O que foi verificado:</strong> Execução das suítes automatizadas de backend e frontend, <code>lint</code>, <code>build</code> e suítes dedicadas de RBAC e Trilha de Auditoria sem falhas.
+        <strong>O que foi verificado:</strong> Execução integral das suítes automatizadas de regressão (<strong>467 testes backend</strong> em 43 arquivos + <strong>82 testes frontend</strong> em 9 arquivos), <code>lint</code>, <code>build</code> e benchmark real de latência contra a API NestJS + Supabase (<code>n = 20</code> requisições por endpoint em 30/11/2026):
+        <ul style="margin: 6px 0 0; padding-left: 1.2rem;">
+          <li><code>GET /api/health</code>: <code>p50 = 46,6 ms</code> · <code>p95 = 55,4 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/contratos</code>: <code>p50 = 183,7 ms</code> · <code>p95 = 231,1 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/contratos/indicadores</code>: <code>p50 = 179,1 ms</code> · <code>p95 = 187,1 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/reembolsos</code>: <code>p50 = 196,8 ms</code> · <code>p95 = 199,8 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/diarias/cargos</code>: <code>p50 = 146,7 ms</code> · <code>p95 = 151,6 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/auditoria</code>: <code>p50 = 149,4 ms</code> · <code>p95 = 156,6 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/fechamentos/quinzena</code>: <code>p50 = 297,3 ms</code> · <code>p95 = 524,5 ms</code> (<code>HTTP 200</code>, abaixo do teto de <code>5,0 s</code> do <code>RNF05</code>)</li>
+        </ul>
       </div>
             <div class="req-evidence-media-grid">
         <div class="req-evidence-media-card">
@@ -628,6 +637,14 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
           <img src="../../assets/images/evidencias-final/testes-lint-back-front-final.png" alt="Lint e Build finais aprovados (Backend + Frontend)" loading="lazy">
           <span class="req-evidence-media-caption">Lint e Build finais aprovados (Backend + Frontend)</span>
         </div>
+        <div class="req-evidence-media-card">
+          <img src="../../assets/images/benchmark-script.png" alt="Script de benchmark de latência (RNF01/RNF05)" loading="lazy">
+          <span class="req-evidence-media-caption">Script de benchmark de latência (<code>scripts/benchmark_rotas.py</code>)</span>
+        </div>
+        <div class="req-evidence-media-card">
+          <img src="../../assets/images/terminal-teste-benchmark.png" alt="Resultado do benchmark de latência das rotas críticas" loading="lazy">
+          <span class="req-evidence-media-caption">Benchmark de latência em execução (<code>HTTP 200</code> · <code>RNF01</code>/<code>RNF05</code>)</span>
+        </div>
       </div>
     </div>
   </div>
@@ -636,6 +653,7 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
     <span class="ciclo-trace-item"><span class="ciclo-trace-label">Fluxo de retorno:</span> <a href="../../metodologia/detalhamento-ciclos/#ciclo-3">← Voltar ao Ciclo 3 (Cronograma)</a></span>
     <span class="ciclo-trace-item"><span class="ciclo-trace-label">Entrada:</span> <a href="../dor/#incremento-3">Ver DoR do Incr. 3</a></span>
     <span class="ciclo-trace-item"><span class="ciclo-trace-label">Catálogo:</span> <a href="../../requisitos/">Ver todos os RFs no Catálogo</a></span>
+    <span class="ciclo-trace-item"><span class="ciclo-trace-label">Roteiro UAT:</span> <a href="../../governanca/atas/reuniao-09/">Reunião 09 (Rascunho UAT)</a></span>
   </div>
 </div>
 

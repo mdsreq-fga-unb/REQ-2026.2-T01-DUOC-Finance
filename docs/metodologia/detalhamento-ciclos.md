@@ -880,7 +880,7 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
           <div class="ciclo-col-title">Escopo &amp; Atividades (Transição &amp; Aceite)</div>
           <ul>
             <li><strong>27–28/11:</strong> Janela de correção pós-UAT, estabilização em Supabase/Staging e <strong>deploy em produção</strong> (28/11);</li>
-            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 (<code>#220</code>–<code>#229</code>), recuperação de acesso (<code>RF17</code>), atualização de DoR/DoD com evidências e validação final;</li>
+            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 (<code>#220</code>–<code>#229</code>), recuperação de acesso (<code>RF17</code>), execução dos testes de regressão (<code>467</code> backend + <code>82</code> frontend) e benchmark de latência (<code>scripts/benchmark_rotas.py</code>), atualização de DoR/DoD com evidências e roteiro UAT (<a href="../../governanca/atas/reuniao-09/">Reunião 09</a>);</li>
             <li><strong>01/12:</strong> Fecho do Cutover &amp; DoD Final, publicação do Ponto de Controle 4 (PC4) e Apresentação Final do MVP;</li>
             <li><strong>03/12:</strong> Encerramento oficial da disciplina.</li>
           </ul>
