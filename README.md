@@ -37,6 +37,16 @@ O **DUOC Finance** é uma solução digital desenvolvida para a empresa **DUOC A
 - 🎨 **Figma / Prototipagem:** [Link do Projeto no Figma](https://figma.com/)
 - 🤝 **Cliente Parceiro:** DUOC Arquitetura e Engenharia (Representante: Maria Beatryz Vieira de Sousa | CNPJ: `53.616.784/0001-43`)
 - 🌐 **Site da Empresa:** [https://www.duoc.eng.br/](https://www.duoc.eng.br/)
+- 🌐 **Sistema da DuoC Finance:** [https://www.finance.duoc.eng.br/]
+
+### Credenciais de acesso (provisório para acesso):
+
+| Perfil | Email | Senha |
+| :--- | :--- | :--- |
+| Administrador do Sistema (`ADMIN_SISTEMA`) | contateste01@duoc.com.br | `contateste27` |
+| Administrador Financeiro (`ADMIN_FINANCEIRO`) | financeiro.teste@duoc.com.br | `financeiro2027` |
+| Gestor de Obras (`GESTOR_OBRAS`) | gestor.teste@duoc.com.br | `gestorobras27` |
+| Técnico de Campo (`TECNICO_CAMPO`) | tecnico.rbac.teste@duoc.com.br | `testetecnico27` |
 
 ---
 
