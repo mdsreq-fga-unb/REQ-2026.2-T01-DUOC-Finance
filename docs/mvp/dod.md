@@ -595,13 +595,13 @@ O **DoD** é o portão de saída que confirma que um incremento está funcional,
       <div class="incr-req-desc">
         <strong>O que foi verificado:</strong> Execução integral das suítes automatizadas de regressão (<strong>467 testes backend</strong> em 43 arquivos + <strong>82 testes frontend</strong> em 9 arquivos), <code>lint</code>, <code>build</code> e benchmark real de latência contra a API NestJS + Supabase (<code>n = 20</code> requisições por endpoint em 30/11/2026):
         <ul style="margin: 6px 0 0; padding-left: 1.2rem;">
-          <li><code>GET /api/health</code>: <code>p50 = 46,6 ms</code> · <code>p95 = 55,4 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/contratos</code>: <code>p50 = 183,7 ms</code> · <code>p95 = 231,1 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/contratos/indicadores</code>: <code>p50 = 179,1 ms</code> · <code>p95 = 187,1 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/reembolsos</code>: <code>p50 = 196,8 ms</code> · <code>p95 = 199,8 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/diarias/cargos</code>: <code>p50 = 146,7 ms</code> · <code>p95 = 151,6 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/auditoria</code>: <code>p50 = 149,4 ms</code> · <code>p95 = 156,6 ms</code> (<code>HTTP 200</code>)</li>
-          <li><code>GET /api/fechamentos/quinzena</code>: <code>p50 = 297,3 ms</code> · <code>p95 = 524,5 ms</code> (<code>HTTP 200</code>, abaixo do teto de <code>5,0 s</code> do <code>RNF05</code>)</li>
+          <li><code>GET /api/health</code>: <code>min = 43,4 ms</code> · <code>p50 = 45,4 ms</code> · <code>p95 = 49,2 ms</code> · <code>max = 49,3 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/contratos</code>: <code>min = 175,8 ms</code> · <code>p50 = 180,3 ms</code> · <code>p95 = 186,7 ms</code> · <code>max = 187,8 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/contratos/indicadores</code>: <code>min = 178,6 ms</code> · <code>p50 = 185,0 ms</code> · <code>p95 = 202,9 ms</code> · <code>max = 434,5 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/reembolsos</code>: <code>min = 182,3 ms</code> · <code>p50 = 187,7 ms</code> · <code>p95 = 197,4 ms</code> · <code>max = 197,5 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/diarias/cargos</code>: <code>min = 133,6 ms</code> · <code>p50 = 139,2 ms</code> · <code>p95 = 143,0 ms</code> · <code>max = 145,2 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/auditoria</code>: <code>min = 136,3 ms</code> · <code>p50 = 142,4 ms</code> · <code>p95 = 150,0 ms</code> · <code>max = 151,6 ms</code> (<code>HTTP 200</code>)</li>
+          <li><code>GET /api/fechamentos/quinzena?ano=2026&amp;mes=11&amp;quinzena=2</code>: <code>min = 284,3 ms</code> · <code>p50 = 293,4 ms</code> · <code>p95 = 430,6 ms</code> · <code>max = 468,0 ms</code> (<code>HTTP 200</code>, abaixo do teto de <code>5,0 s</code> do <code>RNF05</code>)</li>
         </ul>
       </div>
             <div class="req-evidence-media-grid">
