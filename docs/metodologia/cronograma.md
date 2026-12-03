@@ -2299,7 +2299,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Homologação UAT &amp; Revisão Final</span>
                 <span class="tooltip-chip-meta">Ciclo 4 / Cutover · 30/11</span>
-                <span class="tooltip-chip-desc">Consolidação da release #232, regressão automatizada (467 testes backend + 82 frontend), benchmark de latência (PR #233), atualização das evidências de DoR/DoD e roteiro preparatório de UAT (Reunião 09). Recuperação de acesso parcialmente implementada. Homologação final pendente por indisponibilidade de agenda da cliente, sem nova data confirmada.</span>
+                <span class="tooltip-chip-desc">Consolidação da release #232, regressão automatizada (467 testes backend + 82 frontend), benchmark de latência (PR #233), integração de colaboradores/RVT (PR #234) e preparação do UAT. Homologação final dos Incrementos 1, 2 e 3 concluída em 01/12/2026 (Ata 09).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>
@@ -2364,7 +2364,7 @@ O planejamento metodológico, as folgas e o método de atualização de requisit
               <span class="uui-chip-tooltip">
                 <span class="tooltip-chip-title">Ponto de Controle 4 (PC4)</span>
                 <span class="tooltip-chip-meta">Marco Avaliativo</span>
-                <span class="tooltip-chip-desc">Marco avaliativo final previsto: entrega acadêmica e visão consolidada, com ressalvas de verificação e homologação pendente.</span>
+                <span class="tooltip-chip-desc">Marco avaliativo final: entrega do MVP consolidada e homologação final dos Incrementos 1, 2 e 3 concluída em 01/12/2026 (Ata 09).</span>
                 <span class="tooltip-chip-action">Clique para ver o detalhamento da semana ↗</span>
               </span>
             </a>

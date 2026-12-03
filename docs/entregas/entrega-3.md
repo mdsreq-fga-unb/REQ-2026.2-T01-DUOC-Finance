@@ -6,12 +6,12 @@
     * **Projeto:** DUOC Finance (Gestão Financeira, Operacional e RH de Obras)
     * **Cliente Parceira:** Maria Beatryz Vieira de Sousa (Auxiliar Administrativa e Ponto Focal do Cliente na DUOC Arquitetura e Engenharia)
     * **Data de Fechamento do Marco:** 17 de Novembro de 2026 (publicação no GitHub Pages até as 08h; apresentações em 17 e 19/11/2026)
-    * **Status da Entrega:** <span class="status-pill concluido">Concluído com homologação pendente</span>
+    * **Status da Entrega:** <span class="status-pill concluido">Concluído · Homologado (Atas 08 e 09)</span>
     * **Fase do Ciclo RAD:** *Fase 3: Construção Rápida (Rapid Construction) — Incrementos 1 e 2*
     * **Gravação da Apresentação:** [Assistir à Apresentação da Entrega 3 no YouTube (youtu.be/U_35Or_Tm7M)](#3-video-da-apresentacao-da-entrega-3)
 
 <div class="ciclo-debt-note" style="margin: 1rem 0;">
-  <strong>Débito Técnico — Prorrogação da Validação com a Cliente (Sessão Realizada em 22/11/2026):</strong> na data de fechamento do Ponto de Controle 3 (<code>17/11/2026</code>), o marco foi entregue com a homologação formal junto à cliente pendente, tendo sido prorrogada para o dia <strong>22/11/2026</strong>. A sessão de demonstração conjunta dos Incrementos 1 e 2 foi realizada em 22/11/2026 com Maria Beatryz sem novos pedidos de alteração naquele momento (<a href="../../governanca/atas/reuniao-08/">Ata da Reunião 08</a>), permanecendo, contudo, as limitações de alcance e a ressalva de que o aceite formal e integral dos critérios ainda não está inequivocamente documentado, conforme registrado no <a href="../../mvp/dod/#homologacao-incrementos-1-e-2">DoD</a> e no <a href="../../metodologia/cronograma/#semana-10">Cronograma</a>.
+  <strong>Registro Histórico — Homologação Posterior Concluída (Atas 08 e 09):</strong> na data de fechamento do Ponto de Controle 3 (<code>17/11/2026</code>), o marco foi entregue com a homologação junto à cliente pendente, tendo sido prorrogada para <strong>22/11/2026</strong> (<a href="../../governanca/atas/reuniao-08/">Ata da Reunião 08</a>) e formalmente concluída com a homologação final dos Incrementos 1, 2 e 3 em <strong>01/12/2026</strong> (<a href="../../governanca/atas/reuniao-09/">Ata da Reunião 09</a>).
 </div>
 
 ---

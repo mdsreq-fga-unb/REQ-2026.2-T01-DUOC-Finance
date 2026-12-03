@@ -29,6 +29,7 @@ Todas as atas seguem a mesma estrutura, de modo a garantir a rastreabilidade aud
 | **Reunião 06** | 02/10/2026 | Validação do Protótipo no Figma — Design do Usuário do Incremento 1 (com a cliente, presencial) | Eric Araújo e Maria Beatryz | Telas de Colaboradores, Visão Geral, Análise de Custos e Perfis e Permissões aprovadas sem alterações; frontend navegável como próximo passo | [Acessar Ata](reuniao-06.md) |
 | **Reunião 07** | 16/11/2026 | Gravação da Apresentação do Ponto de Controle 3 (interna, gravada) | Equipe Cascata Ágil | Alinhamento final do portal, demonstração do Incremento 1, organização Cap. 12, Boas Práticas GitHub e gravação da Entrega 3 | [Acessar Ata](reuniao-07.md) |
 | **Reunião 08** | 22/11/2026 | Sessão de Homologação dos Incrementos 1 e 2 (com a cliente, gravada) | Equipe Cascata Ágil e Maria Beatryz | Homologação conjunta dos Incrementos 1 e 2 (quatro perfis de acesso, gestão de colaboradores, apontamentos e reembolsos), sem pendências apontadas pela cliente; início do Incremento 3 e orientações de conexão com o banco | [Acessar Ata](reuniao-08.md) |
+| **Reunião 09** | 01/12/2026 | Homologação Final — Incrementos 1, 2 e 3 (com a cliente, gravada) | Eric Araújo e Maria Beatryz | Homologação final dos Incrementos 1, 2 e 3 (4 perfis RBAC, colaboradores, reembolsos, diárias, fechamento e auditoria); postergação de arquivos de contratação e integração de ponto para o Pós-MVP; autorização de encerramento da entrega | [Acessar Ata](reuniao-09.md) |
 
 ---
 
@@ -76,6 +77,11 @@ Todas as atas seguem a mesma estrutura, de modo a garantir a rastreabilidade aud
     ---
     Sessão síncrona com a cliente Maria Beatryz para homologação conjunta dos Incrementos 1 e 2: autenticação com quatro perfis, gestão de colaboradores, homologação de apontamentos e reembolsos. Encerra os Ciclos 1 e 2 e marca o início do Incremento 3.
 
+-   :material-certificate-outline: **[Reunião 09 — Homologação Final · Incrementos 1, 2 e 3 (01/12/2026)](reuniao-09.md)**
+
+    ---
+    Sessão final de UAT com a cliente Maria Beatryz validando os quatro perfis RBAC, colaboradores, reembolsos, diárias, fechamento financeiro e auditoria. Homologa os Incrementos 1, 2 e 3, registra pendências para o Pós-MVP e autoriza o encerramento da entrega.
+
 </div>
 
 ---
@@ -90,3 +96,4 @@ Todas as atas seguem a mesma estrutura, de modo a garantir a rastreabilidade aud
 | `1.3` | 25/09/2026 | Atualização do registro da Reunião 05 com as deliberações de priorização MoSCoW, matriz 4x4, ajustes de RFs/RNFs e alinhamento do MVP na Vercel | Matheus Ribeiro Szervinsk | Lucas Zanetti |
 | `1.4` | 28/10/2026 | Inclusão da Reunião 06 (02/10/2026 — validação presencial do protótipo no Figma com a cliente) no quadro resumo e no acesso rápido às atas. | Paulo Nery | — |
 | `1.5` | 29/11/2026 | Inclusão da Reunião 08 (22/11/2026 — sessão de homologação dos Incrementos 1 e 2 com a cliente) no quadro resumo e no acesso rápido às atas. | Eric Araújo | — |
+| `1.6` | 02/12/2026 | Inclusão da Reunião 09 (01/12/2026 — homologação final dos Incrementos 1, 2 e 3 com a cliente) no quadro resumo e no acesso rápido às atas. | Eric Araújo | — |

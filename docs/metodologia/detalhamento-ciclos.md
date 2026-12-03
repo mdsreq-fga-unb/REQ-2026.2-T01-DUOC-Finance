@@ -15,7 +15,7 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
 | **Ciclo 1 / Incr. 1** | 10/11 – 16/11 | Cadastro (`CAR-01`), Auth/RBAC (`CAR-07`) e RVT (`CAR-02`) | PRs [#167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/167), [#168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/168), [#170](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/170), [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/172) | **Concluído** |
 | **Ciclo 2 / Incr. 2** | 16/11 – 22/11 | Homologação/Retificação RVT, Reembolsos (`CAR-04`) e RBAC (`RF14`) | Entrega 3 (PC3), PRs [#179](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/179), [#185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/185), [#189](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/189), [Ata 08](../governanca/atas/reuniao-08.md) | **Concluído** |
 | **Ciclo 3 / Incr. 3** | 22/11 – 26/11 | Fechamento (`CAR-03`), Adiantamentos (`CAR-04`), Rateio (`CAR-05`) e Auditoria (`CAR-08`) | PRs [#220](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/220), [#221](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/221), [#223](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/223), [#227](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/227), [#229](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/229) | **Concluído Tecnicamente** |
-| **Ciclo 4 / Cutover** | 26/11 – 03/12 | Estabilização, Regressão, Manual, Aceite Final e PC4 | Entrega 4 (PC4), Termo de Aceite e Apresentação Final | **Em Andamento** |
+| **Ciclo 4 / Cutover** | 26/11 – 03/12 | Estabilização, Regressão, Manual, Homologação Final e PC4 | Entrega 4 (PC4), Homologação Final (Ata 09) e Apresentação Final | **Concluído** |
 
 <div class="iteration-roadmap">
   <div class="roadmap-header">
@@ -855,7 +855,7 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
           <span class="ciclo-rad-badge">Ciclo 4 • Cutover</span>
           <span class="ciclo-card-title">Semana 13 — Ciclo 4 / Cutover &amp; Entrega Final</span>
         </div>
-        <span class="status-pill andamento">Em fechamento · UAT pendente</span>
+        <span class="status-pill concluido">Concluído · Homologado (01/12)</span>
       </div>
       <div class="ciclo-metrics-strip">
         <div class="ciclo-metric-box">
@@ -880,17 +880,17 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
           <div class="ciclo-col-title">Escopo &amp; Atividades (Transição &amp; Aceite)</div>
           <ul>
             <li><strong>27–28/11:</strong> Janela originalmente prevista para correções e estabilização. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224">PR #224</a> foi integrado em 29/11, com adaptação Vercel/Supabase e evidências de healthcheck e login; validação integral do ambiente permanece pendente;</li>
-            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 e integração da <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">release #232</a> à main, com 467 testes backend e 82 frontend aprovados, lint, build e documentação. Recuperação de acesso (RF17) parcialmente implementada; envio efetivo de e-mail não comprovado. Execução do benchmark de latência (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233">PR #233</a>), atualização das evidências de DoR/DoD e elaboração do roteiro de UAT (<a href="../../governanca/atas/reuniao-09/">Reunião 09</a>);</li>
-            <li><strong>Fechamento técnico:</strong> Integração de colaboradores e RVT com PostgreSQL (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a>), com 476 testes backend e 85 frontend aprovados conforme o PR. Validação ponta a ponta em Staging e homologação final ainda pendentes;</li>
-            <li><strong>01/12:</strong> Marco acadêmico previsto para publicação do PC4 e apresentação final, sem implicar conclusão do UAT ou assinatura do Termo de Aceite;</li>
+            <li><strong>29–30/11:</strong> Consolidação dos PRs do Ciclo 3 e integração da <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/232">release #232</a> à main, com 467 testes backend e 82 frontend aprovados, lint, build e documentação. Execução do benchmark de latência (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233">PR #233</a>), atualização das evidências de DoR/DoD e elaboração do roteiro de UAT (<a href="../../governanca/atas/reuniao-09/">Reunião 09</a>);</li>
+            <li><strong>Fechamento técnico:</strong> Integração de colaboradores e RVT com PostgreSQL (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a>), com 476 testes backend e 85 frontend aprovados;</li>
+            <li><strong>01/12:</strong> Publicação do PC4, Apresentação Final e realização da sessão de <strong>Homologação Final (UAT)</strong> dos Incrementos 1, 2 e 3 com Maria Beatryz às 21h00 (<a href="../../governanca/atas/reuniao-09/">Ata da Reunião 09</a>);</li>
             <li><strong>03/12:</strong> Encerramento oficial da disciplina.</li>
           </ul>
         </div>
-        <div class="ciclo-col-box is-pending">
-          <div class="ciclo-col-title">Pendentes &amp; Pós-MVP</div>
+        <div class="ciclo-col-box is-done">
+          <div class="ciclo-col-title">Entregues &amp; Pós-MVP</div>
           <ul>
-            <li>Homologação final e Termo de Aceite pendentes por indisponibilidade de agenda da cliente. Sem nova data confirmada;<br>Integração de colaboradores e RVT implementada no PR #234 e benchmark executado no PR #233; permanecem a verificação ponta a ponta em Staging, os critérios ainda sem comprovação integral e o UAT final, conforme <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a>;</li>
-            <li>Conectores evolutivos CAR-09 (Shifton) e CAR-10 (contábil) seguem para a Fase 2 (Pós-MVP).</li>
+            <li>Homologação final dos Incrementos 1, 2 e 3 concluída em 01/12/2026 (<a href="../../governanca/atas/reuniao-09/">Ata 09</a>), autorizando a transição para o Pós-MVP; integração de colaboradores/RVT (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234">PR #234</a>) e benchmark (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233">PR #233</a>) consolidados no <a href="../../mvp/dod/#consolidacao-da-release-e-limites-de-verificacao-pc4">DoD final</a>;</li>
+            <li>Conectores evolutivos CAR-09 (Shifton / ponto) e CAR-10 (contábil) e área de documentos/arquivos de contratação seguem para a Fase 2 (Pós-MVP, <a href="../../governanca/atas/reuniao-09/#32-decisoes-tomadas">Decisão D2 — Ata 09</a>).</li>
           </ul>
         </div>
       </div>
@@ -1020,4 +1020,5 @@ Para facilitar a leitura sem fragmentar o conteúdo em páginas separadas, a tab
 | :---: | :---: | :--- | :--- | :--- |
 | `1.0` | 30/11/2026 | Separação do detalhamento semanal e dos cards de Ciclos RAD em página própria, desacoplada do calendário mensal do Cronograma. | Matheus Ribeiro Szervinsk | Equipe Cascata Ágil |
 | `1.1` | 30/11/2026 | Atualização do Ciclo 4 com a release de contenção, limites de deploy e homologação final pendente. | Gustavo Bonifácio | — |
+| `1.2` | 02/12/2026 | Atualização do Ciclo 4 para concluído após a homologação final dos Incrementos 1, 2 e 3 em 01/12/2026 ([Ata 09](../governanca/atas/reuniao-09.md)). | Eric Araújo | — |
 | `1.2` | 30/11/2026 | Reconciliação das pendências efetivas do Cutover após os PRs #233 e #234. | Gustavo Bonifácio | — |

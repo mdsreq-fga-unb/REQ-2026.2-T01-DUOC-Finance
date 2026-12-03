@@ -7,11 +7,11 @@
     * **Projeto:** DUOC Finance (Gestão Financeira, Operacional e RH de Obras)
     * **Cliente Parceira:** Maria Beatryz Vieira de Sousa — DUOC Arquitetura e Engenharia
     * **Data Prevista de Fechamento do Marco:** 01 de dezembro de 2026
-    * **Status da Entrega:** <span class="status-pill andamento">Entrega acadêmica consolidada — Homologação final pendente</span>
+    * **Status da Entrega:** <span class="status-pill concluido">Concluída — Homologação Final Realizada (01/12/2026)</span>
     * **Fase do Ciclo RAD:** *Fase 4: Transição (Cutover)*
 
 <div class="ciclo-debt-note" style="margin: 1rem 0;">
-  <strong>Ressalva — Homologação Final com a Cliente:</strong> a sessão final de homologação do MVP não pôde ser realizada até a consolidação desta entrega devido à indisponibilidade de horários na agenda profissional da representante da empresa parceira. As atividades de verificação técnica e as evidências produzidas pela equipe encontram-se documentadas nos respectivos artefatos. Entretanto, o teste de aceitação final (UAT) e a formalização do Termo de Aceite permanecem pendentes, não sendo substituídos pelos resultados dos testes internos ou pelas validações realizadas nas unidades anteriores.
+  <strong>Registro — Homologação Final Concluída (01/12/2026):</strong> a sessão de homologação final (UAT) dos <strong>Incrementos 1, 2 e 3</strong> foi realizada em <strong>01/12/2026 às 21h00</strong> com a representante da empresa parceira, Maria Beatryz Vieira de Sousa, conforme registrado na <a href="../../governanca/atas/reuniao-09/">Ata da Reunião 09</a>. A cliente homologou os quatro perfis de acesso e os fluxos operacionais e financeiros entregues, autorizando o encerramento da entrega do MVP e a transição para a fase Pós-MVP (com postergação do módulo de documentos de contratação e integração de ponto para o Pós-MVP).
 </div>
 
 ---
@@ -115,7 +115,7 @@ A [release de contenção #232](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01
 
 A adaptação do ambiente à Vercel e ao Supabase foi documentada no [PR #224](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/224), com evidências de healthcheck e login publicado. O ambiente publicado não substitui a comprovação de upload, persistência ponta a ponta, RNFs operacionais ou aceite. Posteriormente, o [PR #234](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/234) integrou o cadastro de colaboradores e o RVT ao PostgreSQL, corrigiu o vínculo do colaborador no JWT e eliminou o fallback silencioso para persistência local no ambiente remoto. O PR registra 476 testes de backend e 85 de frontend aprovados, sem substituir a validação ponta a ponta em Staging.
 
-O [PR #233](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233) documentou o benchmark de latência de sete endpoints, com 20 requisições por rota, além do [roteiro preparatório de UAT](../governanca/atas/reuniao-09.md). Essas medições constituem evidência complementar de desempenho, sem comprovar integralmente os RNFs aplicáveis.
+O [PR #233](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-DUOC-Finance/pull/233) documentou o benchmark de latência de sete endpoints, com 20 requisições por rota, além do roteiro de UAT consolidado na [Ata da Reunião 09](../governanca/atas/reuniao-09.md). Essas medições constituem evidência complementar de desempenho, sem comprovar integralmente os RNFs aplicáveis.
 
 A linha de corte de 31 RFs no MVP foi preservada. RF15, RF16 e RF21 tiveram implementação antecipada, com as respectivas limitações de verificação, sem reclassificação automática do escopo. A [reconciliação de rastreabilidade](../requisitos/rastreabilidade.md#reconciliacao-do-escopo-e-da-execucao-no-pc4) detalha essa distinção.
 
@@ -128,24 +128,21 @@ A participação da empresa parceira ocorreu em diferentes momentos do ciclo de 
 | 24/09/2026 | Validação da priorização e do escopo preliminar | Alinhamento das prioridades de negócio e decisões relativas ao escopo inicial do MVP, com ressalvas registradas. | [Ata 05](../governanca/atas/reuniao-05.md) |
 | 02/10/2026 | Validação do protótipo | Avaliação e aceite do protótipo navegável desenvolvido no Figma. | [Ata 06](../governanca/atas/reuniao-06.md) |
 | 22/11/2026 | Homologação dos Incrementos 1 e 2 | Demonstração das funcionalidades disponíveis naquele momento, sem novos pedidos de alteração durante a sessão, respeitadas as limitações registradas. | [Ata 08](../governanca/atas/reuniao-08.md) |
-| — | Homologação final do MVP | Pendente devido à indisponibilidade de agenda da representante da empresa parceira. | [Roteiro — Reunião 09](../governanca/atas/reuniao-09.md) |
+| 01/12/2026 | Homologação final do MVP (Incrementos 1, 2 e 3) | Homologação final concluída com a cliente Maria Beatryz (4 perfis RBAC, colaboradores, reembolsos, diárias, fechamento financeiro e auditoria), autorizando o encerramento da entrega e a transição para o Pós-MVP. | [Ata 09](../governanca/atas/reuniao-09.md) |
 
-As validações anteriores constituem evidências relevantes da participação da cliente e do alinhamento progressivo da solução às necessidades identificadas. Entretanto, seus resultados estão limitados aos artefatos e funcionalidades efetivamente avaliados em cada sessão.
+As validações anteriores constituem evidências relevantes da participação da cliente e do alinhamento progressivo da solução às necessidades identificadas.
 
 ### 3.4. Homologação Final e Termo de Aceite
 
-!!! warning "Homologação Final Pendente"
-    A reunião de homologação final não pôde ser realizada até a consolidação do Ponto de Controle 4, em razão da indisponibilidade de horários na agenda profissional da representante da empresa parceira.
+!!! success "Homologação Final Concluída (01/12/2026 — Ata 09)"
+    A reunião de homologação final (UAT) foi realizada em **01/12/2026 às 21h00**, com participação de **Eric Araújo** (PO) e **Maria Beatryz Vieira de Sousa** (DUOC Arquitetura e Engenharia), conforme registrado na [Ata da Reunião 09](../governanca/atas/reuniao-09.md).
 
-A sessão final de homologação tinha como finalidade apresentar a versão consolidada do MVP, executar os cenários de aceitação do usuário e obter o parecer da cliente quanto à adequação da solução aos processos operacionais da organização.
+Na sessão, foram validados os quatro perfis de acesso (`ADMIN_SISTEMA`, `ADMIN_FINANCEIRO`, `GESTOR_OBRAS` e `TECNICO_CAMPO`), o cadastro de colaboradores com validação de CPF/CLT/PJ/dados bancários/Pix, a gestão de reembolsos com comprovantes, a aprovação de diárias, o fechamento financeiro com relatório técnico e a trilha de auditoria.
 
-Como consequência da impossibilidade de realização dessa reunião, permanecem pendentes:
+Como resultado da homologação final:
 
-* A execução do UAT final com a representante da empresa parceira.
-* O registro de eventuais ressalvas ou solicitações de ajuste referentes à versão consolidada.
-* A formalização do Termo de Aceite do produto.
-
-Essa pendência não invalida as atividades técnicas realizadas ou as validações anteriores, mas impede que a equipe declare o aceite formal e integral da versão final do MVP.
+* Os **Incrementos 1, 2 e 3 foram formalmente homologados** pela cliente, autorizando o encerramento da entrega do MVP ([Decisão D1 — Ata 09](../governanca/atas/reuniao-09.md#32-decisoes-tomadas)).
+* Foram registradas como demandas **Pós-MVP** ([Decisão D2 — Ata 09](../governanca/atas/reuniao-09.md#32-decisoes-tomadas)): (i) área de departamento de documentos e arquivos de contratação; e (ii) integração com o sistema de cadastro de ponto dos empregados (`CAR-09` / *Shifton*).
 
 ---
 
@@ -175,7 +172,7 @@ Ao longo do semestre, a equipe Cascata Ágil evoluiu de uma compreensão inicial
 | :--- | :--- |
 | **Pontos Fortes** | Evolução incremental do produto, utilização de práticas colaborativas de desenvolvimento, rastreabilidade entre requisitos e implementação e documentação de evidências técnicas. |
 | **Desafios Encontrados** | Necessidade de conciliar desenvolvimento, integração dos módulos, correções documentais e disponibilidade dos envolvidos nas atividades de validação. |
-| **Limitações** | Impossibilidade de realização da homologação final com a cliente dentro do período de consolidação da entrega e ausência de aceite formal da versão final. |
+| **Limitações** | Postergação para o Pós-MVP do módulo de documentos/arquivos de contratação e da integração com o sistema de registro de ponto, conforme acordado na homologação final ([Ata 09](../governanca/atas/reuniao-09.md)). |
 | **Lições Aprendidas** | Importância da validação contínua, da manutenção de evidências verificáveis, da consistência entre requisitos e implementação e do planejamento antecipado das atividades dependentes de stakeholders externos. |
 | **Oportunidades de Melhoria** | Estabelecimento de janelas alternativas de homologação, adoção de mecanismos assíncronos de validação quando acordados com a cliente e manutenção contínua da rastreabilidade. |
 
@@ -200,3 +197,4 @@ O encerramento acadêmico do projeto consolida os resultados técnicos e metodol
 | `1.1` | 30/11/2026 | Atualização das evidências da release #232, dos limites técnicos, do escopo e da retrospectiva final. | Gustavo Bonifácio | — |
 | `1.2` | 30/11/2026 | Remoção da seção de vídeo e reorganização das seções do PC4. | Gustavo Bonifácio | — |
 | `1.3` | 30/11/2026 | Incorporação das evidências dos PRs #233 e #234 e do roteiro de UAT final. | Gustavo Bonifácio | — |
+| `1.4` | 02/12/2026 | Atualização do status da Entrega 4 para concluída após a homologação final dos Incrementos 1, 2 e 3 em 01/12/2026, com referência à Ata da Reunião 09. | Eric Araújo | — |
